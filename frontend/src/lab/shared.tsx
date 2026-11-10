@@ -5,16 +5,37 @@ import type { Explanation, ModelKind, SentimentLang, SentimentPrediction, TokenT
 
 export const LANG_COLOR: Record<string, string> = {
   en: '#a5b4fc', kn: '#22d3ee', kn_rom: '#22d3ee', ta: '#fbbf24', ta_rom: '#fbbf24', ml: '#34d399', ml_rom: '#34d399',
-  hi: '#f472b6', hi_rom: '#f472b6', univ: '#64748b', other: '#ef4444',
+  hi: '#f472b6', hi_rom: '#f472b6',
+  te: '#fb923c', te_rom: '#fb923c',
+  mr: '#c084fc', mr_rom: '#c084fc',
+  gu: '#a3e635', gu_rom: '#a3e635',
+  pa: '#f87171', pa_rom: '#f87171',
+  bn: '#2dd4bf', bn_rom: '#2dd4bf',
+  ur: '#e879f9', ur_rom: '#e879f9',
+  sd: '#facc15', sd_rom: '#facc15',
+  si: '#60a5fa', si_rom: '#60a5fa',
+  univ: '#64748b', other: '#ef4444',
 }
 export const LANG_LABEL: Record<string, string> = {
   en: 'English', kn: 'Kannada', kn_rom: 'Kannada (Rom.)', ta: 'Tamil', ta_rom: 'Tamil (Rom.)', ml: 'Malayalam', ml_rom: 'Malayalam (Rom.)',
-  hi: 'Hindi', hi_rom: 'Hindi (Rom.)', univ: 'Language-independent', other: 'Unsupported',
+  hi: 'Hindi', hi_rom: 'Hindi (Rom.)',
+  te: 'Telugu', te_rom: 'Telugu (Rom.)',
+  mr: 'Marathi', mr_rom: 'Marathi (Rom.)',
+  gu: 'Gujarati', gu_rom: 'Gujarati (Rom.)',
+  pa: 'Punjabi', pa_rom: 'Punjabi (Rom.)',
+  bn: 'Bengali', bn_rom: 'Bengali (Rom.)',
+  ur: 'Urdu', ur_rom: 'Urdu (Rom.)',
+  sd: 'Sindhi', sd_rom: 'Sindhi (Rom.)',
+  si: 'Sinhala', si_rom: 'Sinhala (Rom.)',
+  univ: 'Language-independent', other: 'Unsupported',
 }
 export const SENT_COLOR: Record<string, string> = { positive: '#34d399', negative: '#fb7185', neutral: '#a5b4fc' }
 
 export const EXAMPLES = [
   'Yeno hengidiyaa',
+  'nan office ge hogbeku today',
+  'meeru ela unnaru',
+  'tumi kemon acho',
   'Neenga epdi irukeenga',
   'Sukham ano',
   'How are you?',
@@ -77,7 +98,7 @@ export function TokenStrip({ tokens, showConf = true }: { tokens: TokenTag[]; sh
 export function LangLegend() {
   return (
     <div className="flex flex-wrap gap-3 text-[11px] text-mist">
-      {['en', 'kn', 'ta', 'ml', 'hi', 'univ'].map((k) => <span key={k} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: LANG_COLOR[k] }} />{LANG_LABEL[k]}</span>)}
+      {['en', 'kn', 'ta', 'ml', 'te', 'hi', 'mr', 'gu', 'pa', 'bn', 'ur', 'sd', 'si', 'univ'].map((k) => <span key={k} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: LANG_COLOR[k] }} />{LANG_LABEL[k]}</span>)}
       <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded border border-dashed border-mist" />uncertain (&lt;60%)</span>
     </div>
   )

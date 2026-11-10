@@ -12,8 +12,8 @@ from __future__ import annotations
 
 from collections import Counter
 
-BASE = {"en": "en", "kn": "kn", "kn_rom": "kn", "ta": "ta", "ta_rom": "ta",
-        "ml": "ml", "ml_rom": "ml", "hi": "hi", "hi_rom": "hi"}
+INDIC_LANGS = ("kn", "ta", "ml", "te", "hi", "mr", "gu", "pa", "bn", "ur", "sd", "si")
+BASE = {"en": "en", **{l: l for l in INDIC_LANGS}, **{f"{l}_rom": l for l in INDIC_LANGS}}
 
 
 def stats(tags: list[str]) -> dict:

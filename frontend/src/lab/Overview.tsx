@@ -24,7 +24,7 @@ export function Overview() {
       {res.loading ? <Loading /> : res.error ? <ErrorState error={res.error} onRetry={res.reload} /> : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat label="Romanized LID accuracy" value={pct(lid?.sentence_model.test_overall.accuracy)} hint={`${lid?.sentence_model.test_overall.n.toLocaleString()} held-out sentences, 5 classes`} />
+            <Stat label="Romanized LID accuracy" value={pct(lid?.sentence_model.test_overall.accuracy)} hint={`${lid?.sentence_model.test_overall.n.toLocaleString()} held-out sentences, 13 classes`} />
             <Stat label="Off-the-shelf langid.py" value={pct(lid?.langid_baseline.test_overall.accuracy)} hint="Same test set; cannot output Romanized Indic" />
             <Stat label="Best Malayalam macro-F1" value={best('ml')?.test.macro_f1.toFixed(3) ?? '—'} hint={best('ml') ? `${best('ml')!.config} · ${best('ml')!.model}` : ''} />
             <Stat label="Best Kannada macro-F1" value={best('kn')?.test.macro_f1.toFixed(3) ?? '—'} hint={best('kn') ? `${best('kn')!.config} · ${best('kn')!.model}` : ''} />
@@ -35,7 +35,7 @@ export function Overview() {
 
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         <Pillar to="/lab/language" icon={<Languages className="size-5" />} title="A · Romanized language identification"
-          body="Unicode script rules for native scripts, character n-gram models for Latin script: English vs Romanized Kannada, Tamil, Malayalam (and Hindi), at sentence and word level." />
+          body="Unicode script rules for native scripts, character n-gram models for Latin script: English and 12 Romanized South Asian languages, at sentence and word level." />
         <Pillar to="/lab/code-mixing" icon={<Layers className="size-5" />} title="B · Code-mixed text intelligence"
           body="Word-level language tags, switch points, Code-Mixing Index, M-index and I-index, script mixing, and language-aware spelling normalisation." />
         <Pillar to="/lab/sentiment" icon={<Smile className="size-5" />} title="C · Explainable sentiment"

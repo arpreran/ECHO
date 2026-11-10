@@ -4,7 +4,7 @@ import { api, type LIDResult } from '../lib/api'
 import { PageHeader } from './LabLayout'
 import { LANG_COLOR, LangLegend, ProbBars, TextInput, TokenStrip } from './shared'
 
-const SCRIPT_COLOR: Record<string, string> = { Latin: '#a5b4fc', Kannada: '#22d3ee', Tamil: '#fbbf24', Malayalam: '#34d399', Devanagari: '#f472b6' }
+const SCRIPT_COLOR: Record<string, string> = { Latin: '#a5b4fc', Kannada: '#22d3ee', Tamil: '#fbbf24', Malayalam: '#34d399', Devanagari: '#f472b6', Telugu: '#fb923c', Gujarati: '#a3e635', Gurmukhi: '#f87171', Bengali: '#2dd4bf', Arabic: '#e879f9', Sinhala: '#60a5fa' }
 
 export function LanguageDetector() {
   const [text, setText] = useState('Yeno hengidiyaa')
@@ -19,7 +19,7 @@ export function LanguageDetector() {
     <div>
       <PageHeader eyebrow="Pillar A" title="Romanized Language Detector">
         Native scripts are identified deterministically from Unicode blocks. Latin-script text is classified by a character 1–4-gram TF-IDF + Logistic
-        Regression model into English or Romanized Kannada, Tamil, Malayalam or Hindi. Probabilities are the model’s softmax outputs; predictions
+        Regression model into English or one of 12 Romanized South Asian languages: Kannada, Tamil, Malayalam, Telugu, Hindi, Marathi, Gujarati, Punjabi, Bengali, Urdu, Sindhi and Sinhala. Probabilities are the model’s softmax outputs; predictions
         below 60% are flagged as uncertain. Short inputs (1–3 words) are much less reliable; see Research Analytics.
       </PageHeader>
       <TextInput value={text} onChange={setText} onSubmit={run} loading={loading} submitLabel="Identify" />
@@ -51,7 +51,7 @@ export function LanguageDetector() {
             <div className="eyebrow mb-2 mt-6">Word-level tags</div>
             <TokenStrip tokens={res.tokens} />
             <div className="mt-3"><LangLegend /></div>
-            <p className="mt-3 text-[11px] text-mist">Each Latin word chooses between English and the sentence’s Indic language (sentence-constrained decoding). Hover a word for the unconstrained word-model probabilities.</p>
+            <p className="mt-3 text-[11px] text-mist">A word shared by several languages takes its language from the rest of the sentence: it picks among the languages the sentence contains, or English. Hover a word for the unconstrained word-model probabilities.</p>
           </Panel>
         </div>
       )}

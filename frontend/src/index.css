@@ -21,7 +21,7 @@
   --color-warn: #fbbf24;
 
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Sans Gujarati", "Noto Sans Sinhala", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --shadow-glow: 0 0 0 1px rgb(34 211 238 / 0.25), 0 8px 40px -12px rgb(34 211 238 / 0.35);

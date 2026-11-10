@@ -19,7 +19,7 @@ export function CodeMixing() {
       <PageHeader eyebrow="Pillar B" title="Code-Mixing Intelligence">
         Word-level language tags (script rules + word LID) feed standard code-mixing measures: the Code-Mixing Index (Das & Gambäck, 2014),
         the M-index (Barnett et al., 2000) and the I-index (Guzmán et al., 2017). Script and language are separated: “ನಾನು” and “naanu”
-        are the same language in different scripts. Word-level LID accuracy on held-out dictionary words is about 72%, so treat tags as estimates.
+        are the same language in different scripts. A word shared by several languages takes its language from the rest of the sentence. Single words are hard to identify (about 60% accuracy on held-out words across 13 languages), so treat tags as estimates.
       </PageHeader>
       <TextInput value={text} onChange={setText} onSubmit={run} loading={loading} />
       {err != null && <div className="mt-6"><ErrorState error={err} onRetry={run} /></div>}

@@ -35,7 +35,9 @@ from nlp_lab.script import token_script, tokenize  # noqa: E402
 
 DAK = DATASETS_DIR / "raw" / "dakshina" / "dakshina_dataset_v1.0"
 TATOEBA = DATASETS_DIR / "raw" / "tatoeba" / "eng_sentences.tsv.bz2"
-INDIC = {"kn": "kn_rom", "ta": "ta_rom", "ml": "ml_rom", "hi": "hi_rom"}
+# Languages whose Dakshina lexicons are available; the others get word lists from romanized sentences.
+LEXICON_LANGS = ("kn", "ta", "ml", "hi")
+INDIC = {l: f"{l}_rom" for l in ("kn", "ta", "ml", "te", "hi", "mr", "gu", "pa", "bn", "ur", "sd", "si")}
 ALPHA = re.compile(r"^[a-z]+$")
 rng = np.random.default_rng(SEED)
 
@@ -54,7 +56,8 @@ def load_tatoeba() -> list[str]:
 
 def word_data(eng_sents: list[str]) -> pd.DataFrame:
     rows = []
-    for lang, tag in INDIC.items():
+    for lang in LEXICON_LANGS:
+        tag = INDIC[lang]
         for split in ("train", "dev", "test"):
             df = pd.read_csv(DAK / lang / "lexicons" / f"{lang}.translit.sampled.{split}.tsv", sep="\t",
                              header=None, names=["native", "roman", "count"], quoting=3, dtype=str)
@@ -64,6 +67,12 @@ def word_data(eng_sents: list[str]) -> pd.DataFrame:
             rows += [{"word": w, "lang": tag, "split": split, "source": "dakshina-lexicon"} for w in words]
     counts = Counter(w for s in eng_sents for w in re.findall(r"[a-z]+", s.lower()))
     eng = [w for w, c in counts.items() if c >= 3 and len(w) >= 2]
+    # Words humans typed in the dev sentences only, so the sentence test set stays unseen by this model.
+    # These sentences are full of English loanwords, which must not become evidence for an Indic language.
+    for lang in sorted(set(INDIC) - set(LEXICON_LANGS)):
+        with open(DAK / lang / "romanized" / f"{lang}.romanized.rejoined.dev.roman.txt", encoding="utf-8") as f:
+            words = sorted({w for line in f for w in re.findall(r"[a-z]+", line.lower()) if len(w) >= 2} - set(eng))
+        rows += [{"word": w, "lang": INDIC[lang], "split": hash_split(w), "source": "dakshina-sentences"} for w in words]
     rows += [{"word": w, "lang": "en", "split": hash_split(w), "source": "tatoeba-vocab"} for w in eng]
     return pd.DataFrame(rows)
 
@@ -124,11 +133,11 @@ def evaluate(y_true, y_pred, labels) -> dict:
 def langid_baseline(texts: list[str]) -> list[str]:
     """Off-the-shelf langid.py (Lui & Baldwin, 2012), mapped to our classes.
 
-    langid outputs ISO codes; anything that is not kn/ta/ml/hi/en is 'other'.
-    It cannot output a 'romanized' variant, so kn/ta/ml/hi map to *_rom.
+    langid outputs ISO codes; anything that is not English or one of our Indic
+    languages is 'other'. It cannot output a 'romanized' variant, so those map to *_rom.
     """
     import langid
-    mapping = {"en": "en", "kn": "kn_rom", "ta": "ta_rom", "ml": "ml_rom", "hi": "hi_rom"}
+    mapping = {"en": "en", **INDIC}
     return [mapping.get(langid.classify(t)[0], "other") for t in texts]
 
 
@@ -210,6 +219,7 @@ def main() -> None:
     lid = LIDSystem(word_model, sent_model)
     probes = ["Yeno hengidiyaa", "Neenga epdi irukeenga", "Sukham ano", "How are you?",
               "Naan office ge hogbeku today.", "Bro, kal college jaana hai.", "Today college ge hogalla.",
+              "nan office ge hogbeku today", "meeru ela unnaru", "tumi kemon acho", "tu kasa aahes",
               "ಇವತ್ತು class ತುಂಬಾ boring ide."]
     results["qualitative_probes"] = [
         {"text": p, "primary": (r := lid.identify(p))["primary_language"], "confidence": r["confidence"],

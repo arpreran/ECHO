@@ -3,9 +3,9 @@
 Two classical models, both character n-gram TF-IDF + multinomial Logistic
 Regression:
 
-* WordLID     - classifies a single Latin-script token as en / kn_rom / ta_rom /
-                ml_rom / hi_rom. Trained on Dakshina attested romanisations
-                (Roark et al., 2020) and English vocabulary from Tatoeba.
+* WordLID     - classifies a single Latin-script token as English or one of 12
+                Romanized South Asian languages. Trained on Dakshina attested
+                romanisations (Roark et al., 2020) and Tatoeba English vocabulary.
 * SentenceLID - classifies a Latin-script sentence into the same classes.
                 Trained on Dakshina romanised sentences, DravidianCodeMix
                 Latin-script comments (train split only) and Tatoeba English.
@@ -23,34 +23,57 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
+from .codemix import BASE
 from .paths import MODELS_DIR, SEED
 from .script import NATIVE_SCRIPT_LANG, script_profile, token_script, tokenize
 
-LATIN_CLASSES = ["en", "kn_rom", "ta_rom", "ml_rom", "hi_rom"]
+LATIN_CLASSES = ["en", "kn_rom", "ta_rom", "ml_rom", "te_rom", "hi_rom", "mr_rom", "gu_rom", "pa_rom", "bn_rom",
+                 "ur_rom", "sd_rom", "si_rom"]
 LANG_NAMES = {
     "en": "English",
     "kn_rom": "Romanized Kannada",
     "ta_rom": "Romanized Tamil",
     "ml_rom": "Romanized Malayalam",
+    "te_rom": "Romanized Telugu",
     "hi_rom": "Romanized Hindi",
+    "mr_rom": "Romanized Marathi",
+    "gu_rom": "Romanized Gujarati",
+    "pa_rom": "Romanized Punjabi",
+    "bn_rom": "Romanized Bengali",
+    "ur_rom": "Romanized Urdu",
+    "sd_rom": "Romanized Sindhi",
+    "si_rom": "Romanized Sinhala",
     "kn": "Kannada (native script)",
     "ta": "Tamil (native script)",
     "ml": "Malayalam (native script)",
-    "hi": "Hindi (Devanagari)",
+    "te": "Telugu (native script)",
+    "hi": "Hindi or Marathi (Devanagari)",
+    "gu": "Gujarati (native script)",
+    "pa": "Punjabi (Gurmukhi)",
+    "bn": "Bengali (native script)",
+    "ur": "Urdu or Sindhi (Arabic script)",
+    "si": "Sinhala (native script)",
     "univ": "Language-independent (number, emoji, punctuation, URL)",
     "other": "Unsupported script",
 }
-INDIC_OF = {"kn_rom": "kn", "ta_rom": "ta", "ml_rom": "ml", "hi_rom": "hi",
-            "kn": "kn", "ta": "ta", "ml": "ml", "hi": "hi"}
+INDIC_OF = {k: v for k, v in BASE.items() if k != "en"}
 
 UNCERTAIN_THRESHOLD = 0.6
 SHORT_TEXT_MAX_WORDS = 3
+# Sentence-context decoding (values chosen on held-out sentences by experiments/context_lid.py).
+# A word shows that the sentence also contains a second language if its best Indic language
+# reaches ANCHOR_MIN and the sentence model gives that language at least ANCHOR_SENTENCE_MIN.
+ANCHOR_MIN = 0.8
+ANCHOR_SENTENCE_MIN = 0.05
+# A word is English if English beats its sentence's languages and reaches this floor. Without
+# the floor, a shared Indic word the model barely knows in this language (nan) becomes English.
+ENGLISH_MIN = 0.005
 
 
 def make_word_pipeline(C: float = 3.0) -> Pipeline:
     return Pipeline([
         ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(1, 5), lowercase=True,
-                                  sublinear_tf=True, min_df=2)),
+                                  sublinear_tf=True, min_df=2, max_features=400_000)),
         ("clf", LogisticRegression(C=C, max_iter=2000, class_weight="balanced", random_state=SEED)),
     ])
 
@@ -71,6 +94,15 @@ class TokenTag:
     confidence: float | None
     uncertain: bool
     probabilities: dict[str, float] | None
+
+
+@dataclass
+class SentenceContext:
+    native: list[str]        # Romanized class of each native script present in the text
+    fallback: str | None     # the sentence model's most likely Indic language
+    fallback_prob: float
+    english_sentence: bool   # the sentence model's top class is English
+    probs: dict[str, float] | None = None  # sentence-model probabilities (no native script in the text)
 
 
 class LIDSystem:
@@ -113,34 +145,21 @@ class LIDSystem:
         return self.tag_token_list(tokens, context_text=text)
 
     def tag_token_list(self, tokens: list[str], context_text: str | None = None,
-                       indic: str | None = None, word_probs: dict | None = None) -> list[TokenTag]:
+                       context: SentenceContext | None = None, word_probs: dict | None = None) -> list[TokenTag]:
         scripts = [token_script(t) for t in tokens]
         latin_idx = [i for i, s in enumerate(scripts) if s == "Latin"]
         out: list[TokenTag | None] = [None] * len(tokens)
 
-        # Sentence-constrained decoding: code-mixed text is usually English plus
-        # ONE Indic language, so each Latin token chooses between English and
-        # the Indic language implied by the sentence (native script present,
-        # else the sentence-level LID).
-        if indic is None:
-            indic = self.context_indic(context_text if context_text is not None else " ".join(tokens))
-
+        if context is None:
+            context = self.sentence_context(context_text if context_text is not None else " ".join(tokens))
         if latin_idx:
             if word_probs is None:
                 rows = self.word_model.predict_proba([tokens[i] for i in latin_idx])
             else:
                 rows = [word_probs[tokens[i].lower()] for i in latin_idx]
-            for row, i in zip(rows, latin_idx):
-                full = {c: float(v) for c, v in zip(self.word_classes, row)}
-                if indic in full:
-                    pe, pi = full["en"], full[indic]
-                    z = pe + pi
-                    lang, conf = ("en", pe / z) if pe >= pi else (indic, pi / z)
-                else:
-                    lang = max(full, key=full.get)
-                    conf = full[lang]
-                out[i] = TokenTag(tokens[i], "Latin", lang, round(conf, 4), conf < UNCERTAIN_THRESHOLD,
-                                  {k: round(v, 4) for k, v in full.items()})
+            fulls = [{c: float(v) for c, v in zip(self.word_classes, row)} for row in rows]
+            for i, tag in zip(latin_idx, self.decode_latin([tokens[i] for i in latin_idx], fulls, context)):
+                out[i] = tag
         for i, (tok, s) in enumerate(zip(tokens, scripts)):
             if out[i] is not None:
                 continue
@@ -152,13 +171,59 @@ class LIDSystem:
                 out[i] = TokenTag(tok, s, "other", None, True, None)
         return out  # type: ignore[return-value]
 
-    def context_indic(self, text: str) -> str | None:
+    def decode_latin(self, tokens: list[str], fulls: list[dict[str, float]], ctx: SentenceContext) -> list[TokenTag]:
+        """Tag Latin words using the languages the rest of the sentence contains.
+
+        Many short romanized words are shared between languages ("nan" is "I" in
+        Kannada, Tamil and others), so the word alone cannot decide. The sentence's
+        languages are the sentence model's best Indic language (or the native
+        scripts present), plus any second language that a word is sure of and the
+        sentence model also finds plausible. Every other word picks, among those,
+        the one its own letters favour. So "nan" is Kannada in Kannada-English
+        text, and Tamil in Kannada-Tamil text, where Tamil is the likelier of the
+        two for that spelling.
+        """
+        evidence = [self.anchor_language(f, ctx) for f in fulls]
+        out = []
+        for k, (tok, full) in enumerate(zip(tokens, fulls)):
+            others = set(ctx.native) | {e for j, e in enumerate(evidence) if e and j != k}
+            candidates = sorted(others | ({ctx.fallback} if ctx.fallback else set())) or [c for c in full if c != "en"]
+            best = max(candidates, key=full.get)
+            pe = full["en"]
+            if evidence[k]:
+                lang, conf = evidence[k], full[evidence[k]]
+            elif ctx.english_sentence and not others:
+                lang, conf = "en", ctx.probs["en"]
+            elif pe >= max(full[best], ENGLISH_MIN):
+                lang, conf = "en", pe / (pe + sum(full[c] for c in candidates))
+            else:
+                lang = best
+                conf = (1 - pe) * full[best] / sum(full[c] for c in candidates)
+                if best not in others and ctx.fallback:
+                    conf *= ctx.fallback_prob  # only the sentence model vouches for this language
+            # A word on its own has no sentence to say which language it belongs to.
+            out.append(TokenTag(tok, "Latin", lang, round(conf, 4), conf < UNCERTAIN_THRESHOLD or len(tokens) == 1,
+                                {c: round(v, 4) for c, v in full.items()}))
+        return out
+
+    @staticmethod
+    def anchor_language(full: dict[str, float], ctx: SentenceContext) -> str | None:
+        """The word's language if the word is sure of it and the sentence model does not rule it out."""
+        if ctx.native or not ctx.probs:
+            return None  # native-script words already say which language the sentence is in
+        top = max((c for c in full if c != "en"), key=full.get)
+        return top if full[top] >= ANCHOR_MIN and ctx.probs[top] >= ANCHOR_SENTENCE_MIN else None
+
+    def sentence_context(self, text: str, sp: dict[str, float] | None = None) -> SentenceContext:
         prof = script_profile(text)
-        native = [s for s in prof["distribution"] if s in NATIVE_SCRIPT_LANG]
+        native = [NATIVE_SCRIPT_LANG[s] + "_rom" for s in prof["distribution"] if s in NATIVE_SCRIPT_LANG]
         if native:
-            return NATIVE_SCRIPT_LANG[native[0]] + "_rom"
-        sp = self.sentence_probs(text)
-        return max((c for c in sp if c != "en"), key=sp.get) if sp else None
+            return SentenceContext(native, None, 0.0, False)
+        sp = sp if sp is not None else self.sentence_probs(text)
+        if not sp:
+            return SentenceContext([], None, 0.0, False)
+        top = max((c for c in sp if c != "en"), key=sp.get)
+        return SentenceContext([], top, sp[top], max(sp, key=sp.get) == "en", sp)
 
     def tag_tokens(self, tokens: list[str]) -> list[str]:
         """Tags only; used by language-aware normalisation."""
@@ -178,16 +243,8 @@ class LIDSystem:
         word_probs = dict(zip(vocab, self.word_model.predict_proba(vocab))) if vocab else {}
         out = []
         for i, toks in enumerate(token_lists):
-            prof = script_profile(contexts[i])
-            native = [s for s in prof["distribution"] if s in NATIVE_SCRIPT_LANG]
-            if native:
-                indic = NATIVE_SCRIPT_LANG[native[0]] + "_rom"
-            elif i in sent_p:
-                sp = sent_p[i]
-                indic = max((c for c in sp if c != "en"), key=sp.get)
-            else:
-                indic = None
-            out.append(self.tag_token_list(toks, indic=indic, word_probs=word_probs))
+            ctx = self.sentence_context(contexts[i], sent_p.get(i, {}))
+            out.append(self.tag_token_list(toks, context=ctx, word_probs=word_probs))
         return out
 
     # ---------------------------------------------------------- analysis
@@ -223,7 +280,8 @@ class LIDSystem:
             "confidence": None if primary_conf is None else round(primary_conf, 4),
             "decision_source": source,
             "sentence_probabilities": None if sp is None else {k: round(v, 4) for k, v in sp.items()},
-            "uncertain": unsupported or (primary_conf is not None and primary_conf < UNCERTAIN_THRESHOLD),
+            "uncertain": unsupported or (primary_conf is not None and primary_conf < UNCERTAIN_THRESHOLD)
+            or sum(token_script(t) == "Latin" for t in tokenize(text)) == 1 and prof["text_type"] == "romanized",
             "unsupported": unsupported,
             "tokens": [t.__dict__ for t in tags],
             "word_language_counts": counts,

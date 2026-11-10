@@ -9,123 +9,485 @@
     2.0,
     3.0
   ],
-  "selected_alpha": 0.25,
-  "validation_short_n": 406,
+  "selected_alpha": 0.5,
+  "validation_short_n": 841,
   "validation": {
     "0.0": {
-      "accuracy": 0.798,
-      "macro_f1": 0.7828
+      "accuracy": 0.6195,
+      "macro_f1": 0.5912,
+      "by_source": {
+        "dakshina": 0.5632,
+        "dravidiancodemix": 0.8532,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.8055
     },
     "0.25": {
-      "accuracy": 0.8177,
-      "macro_f1": 0.8034
+      "accuracy": 0.6314,
+      "macro_f1": 0.6012,
+      "by_source": {
+        "dakshina": 0.579,
+        "dravidiancodemix": 0.844,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.8077
     },
     "0.5": {
-      "accuracy": 0.8128,
-      "macro_f1": 0.798
+      "accuracy": 0.6457,
+      "macro_f1": 0.6168,
+      "by_source": {
+        "dakshina": 0.5977,
+        "dravidiancodemix": 0.8349,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.8109
     },
     "1.0": {
-      "accuracy": 0.798,
-      "macro_f1": 0.782
+      "accuracy": 0.6623,
+      "macro_f1": 0.6407,
+      "by_source": {
+        "dakshina": 0.6279,
+        "dravidiancodemix": 0.7706,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.7995
     },
     "1.5": {
-      "accuracy": 0.7906,
-      "macro_f1": 0.772
+      "accuracy": 0.673,
+      "macro_f1": 0.6539,
+      "by_source": {
+        "dakshina": 0.6494,
+        "dravidiancodemix": 0.7156,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.7883
     },
     "2.0": {
-      "accuracy": 0.7709,
-      "macro_f1": 0.7542
+      "accuracy": 0.6659,
+      "macro_f1": 0.6513,
+      "by_source": {
+        "dakshina": 0.6509,
+        "dravidiancodemix": 0.6514,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.7674
     },
     "3.0": {
-      "accuracy": 0.7365,
-      "macro_f1": 0.7229
+      "accuracy": 0.6742,
+      "macro_f1": 0.667,
+      "by_source": {
+        "dakshina": 0.6724,
+        "dravidiancodemix": 0.578,
+        "tatoeba": 1.0
+      },
+      "mean_source_accuracy": 0.7501
     }
   },
-  "test_short_n": 2642,
+  "test_short_n": 6764,
   "test_short_by_source_n": {
-    "dakshina": 2366,
+    "dakshina": 6488,
     "tatoeba": 149,
     "dravidiancodemix": 127
   },
   "test_base": {
-    "accuracy": 0.7279,
-    "macro_f1": 0.736,
+    "accuracy": 0.5826,
+    "macro_f1": 0.5662,
     "confusion_matrix": [
       [
-        133,
-        9,
+        136,
+        2,
+        0,
         2,
         2,
-        3
+        1,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
       ],
       [
-        10,
-        427,
-        17,
-        30,
-        32
-      ],
-      [
+        6,
+        331,
         9,
-        85,
-        581,
-        104,
-        42
-      ],
-      [
-        12,
-        74,
-        69,
-        494,
-        57
-      ],
-      [
+        14,
+        53,
         11,
+        36,
+        19,
+        4,
+        15,
+        8,
+        5,
+        5
+      ],
+      [
+        3,
+        35,
+        532,
+        66,
+        69,
+        8,
+        32,
+        12,
+        6,
+        18,
+        24,
+        7,
+        8
+      ],
+      [
+        5,
+        26,
+        45,
+        404,
         85,
+        20,
+        45,
+        9,
+        4,
+        20,
+        21,
+        8,
+        10
+      ],
+      [
+        6,
+        48,
+        25,
+        44,
+        615,
+        13,
+        54,
+        25,
+        14,
+        34,
+        20,
+        4,
+        13
+      ],
+      [
+        7,
+        16,
+        9,
+        8,
+        25,
+        131,
+        101,
+        18,
+        25,
+        32,
+        51,
+        10,
+        12
+      ],
+      [
+        5,
+        23,
+        13,
+        13,
+        43,
+        55,
+        493,
+        14,
+        30,
+        37,
+        41,
+        3,
+        11
+      ],
+      [
+        3,
+        23,
+        6,
+        13,
+        41,
+        17,
+        29,
+        194,
+        8,
+        18,
+        20,
+        5,
+        7
+      ],
+      [
+        3,
+        18,
+        7,
+        8,
+        30,
+        33,
+        43,
+        22,
+        101,
+        22,
+        34,
+        6,
+        2
+      ],
+      [
+        8,
+        16,
+        6,
+        9,
+        13,
+        24,
+        52,
+        8,
+        10,
+        259,
+        55,
+        4,
+        7
+      ],
+      [
+        16,
+        23,
+        10,
+        10,
+        25,
+        23,
+        40,
+        8,
+        18,
+        31,
+        405,
+        26,
+        4
+      ],
+      [
+        3,
+        5,
+        3,
+        3,
+        5,
+        5,
+        16,
+        10,
+        9,
+        11,
+        58,
+        80,
+        2
+      ],
+      [
+        2,
+        19,
+        16,
+        10,
+        25,
+        11,
         27,
-        39,
-        288
+        5,
+        4,
+        11,
+        11,
+        2,
+        260
       ]
     ]
   },
   "test_fused": {
-    "accuracy": 0.7419,
-    "macro_f1": 0.7458,
+    "accuracy": 0.6171,
+    "macro_f1": 0.5964,
     "confusion_matrix": [
       [
-        139,
-        5,
+        144,
+        0,
+        0,
+        0,
         1,
         1,
-        3
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
       ],
       [
-        13,
-        422,
+        16,
+        338,
+        8,
+        15,
+        36,
         14,
         29,
-        38
+        21,
+        4,
+        14,
+        9,
+        6,
+        6
       ],
       [
         12,
-        73,
-        597,
-        91,
-        48
+        27,
+        552,
+        57,
+        62,
+        15,
+        23,
+        11,
+        9,
+        16,
+        19,
+        8,
+        9
       ],
       [
-        16,
-        69,
-        65,
-        495,
-        61
-      ],
-      [
-        16,
-        66,
+        15,
+        19,
+        43,
+        421,
+        58,
+        28,
+        39,
+        13,
+        5,
+        15,
         25,
+        7,
+        14
+      ],
+      [
+        21,
+        32,
+        20,
+        32,
+        630,
+        17,
+        51,
+        26,
+        13,
+        34,
+        21,
+        5,
+        13
+      ],
+      [
+        11,
+        12,
+        7,
+        8,
+        18,
+        146,
+        96,
+        19,
+        27,
+        33,
+        48,
+        9,
+        11
+      ],
+      [
+        13,
+        21,
+        10,
+        14,
+        34,
+        55,
+        506,
+        13,
+        33,
+        35,
+        33,
+        3,
+        11
+      ],
+      [
+        5,
+        16,
+        6,
+        11,
+        20,
+        23,
+        29,
+        217,
+        8,
+        20,
+        17,
+        4,
+        8
+      ],
+      [
+        9,
+        11,
+        5,
+        8,
+        23,
+        37,
+        33,
+        25,
+        121,
+        20,
+        26,
+        9,
+        2
+      ],
+      [
+        20,
+        10,
+        4,
+        8,
+        7,
+        26,
+        38,
+        7,
+        10,
+        294,
+        41,
+        2,
+        4
+      ],
+      [
+        26,
+        14,
+        10,
+        9,
+        17,
+        26,
         36,
-        307
+        5,
+        21,
+        30,
+        418,
+        23,
+        4
+      ],
+      [
+        4,
+        2,
+        3,
+        0,
+        2,
+        6,
+        12,
+        9,
+        8,
+        12,
+        49,
+        102,
+        1
+      ],
+      [
+        6,
+        16,
+        11,
+        8,
+        22,
+        9,
+        16,
+        4,
+        2,
+        12,
+        8,
+        4,
+        285
       ]
     ]
   },
@@ -134,30 +496,38 @@
     "kn_rom",
     "ta_rom",
     "ml_rom",
-    "hi_rom"
+    "te_rom",
+    "hi_rom",
+    "mr_rom",
+    "gu_rom",
+    "pa_rom",
+    "bn_rom",
+    "ur_rom",
+    "sd_rom",
+    "si_rom"
   ],
   "fused_vs_base": {
-    "delta_accuracy": 0.014,
+    "delta_accuracy": 0.0344,
     "ci95": [
-      0.0072,
-      0.0204
+      0.0287,
+      0.0404
     ]
   },
   "by_source": {
     "dakshina": {
-      "n": 2366,
-      "base_accuracy": 0.713,
-      "fused_accuracy": 0.7261
+      "n": 6488,
+      "base_accuracy": 0.5715,
+      "fused_accuracy": 0.6067
     },
     "dravidiancodemix": {
       "n": 127,
-      "base_accuracy": 0.811,
-      "fused_accuracy": 0.811
+      "base_accuracy": 0.7638,
+      "fused_accuracy": 0.7402
     },
     "tatoeba": {
       "n": 149,
-      "base_accuracy": 0.8926,
-      "fused_accuracy": 0.9329
+      "base_accuracy": 0.9128,
+      "fused_accuracy": 0.9664
     }
   },
   "note": "alpha selected on validation short inputs only; test evaluated once with the final models."

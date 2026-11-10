@@ -12,17 +12,29 @@ from collections import Counter
 
 # (name, first code point, last code point)
 SCRIPT_BLOCKS: tuple[tuple[str, int, int], ...] = (
+    ("Arabic", 0x0600, 0x06FF),
     ("Devanagari", 0x0900, 0x097F),
+    ("Bengali", 0x0980, 0x09FF),
+    ("Gurmukhi", 0x0A00, 0x0A7F),
+    ("Gujarati", 0x0A80, 0x0AFF),
     ("Tamil", 0x0B80, 0x0BFF),
+    ("Telugu", 0x0C00, 0x0C7F),
     ("Kannada", 0x0C80, 0x0CFF),
     ("Malayalam", 0x0D00, 0x0D7F),
+    ("Sinhala", 0x0D80, 0x0DFF),
 )
 
 NATIVE_SCRIPT_LANG = {
     "Kannada": "kn",
     "Tamil": "ta",
     "Malayalam": "ml",
-    "Devanagari": "hi",
+    "Devanagari": "hi",  # also used for Marathi; script alone cannot separate them
+    "Telugu": "te",
+    "Bengali": "bn",
+    "Gurmukhi": "pa",
+    "Gujarati": "gu",
+    "Sinhala": "si",
+    "Arabic": "ur",      # also used for Sindhi; script alone cannot separate them
 }
 
 # Joiners are part of Indic orthography and must not split a word.
@@ -31,7 +43,7 @@ JOINERS = {"‌", "‍"}
 TOKEN_RE = re.compile(
     r"https?://\S+|www\.\S+"          # URLs
     r"|@\w+|#\w+"                       # mentions / hashtags
-    r"|[\w‌‍ऀ-ൿ']+"  # words incl. Indic marks and joiners
+    r"|[\w‌‍\u0900-\u0DFF\u0610-\u061A\u064B-\u065F\u0670']+"  # words incl. Indic marks and joiners
     r"|[^\w\s]",                        # single punctuation / emoji / symbols
     re.UNICODE,
 )
@@ -44,6 +56,8 @@ def char_script(ch: str) -> str:
     cp = ord(ch)
     for name, lo, hi in SCRIPT_BLOCKS:
         if lo <= cp <= hi:
+            if name == "Arabic" and not unicodedata.category(ch).startswith(("L", "M")):
+                break  # Arabic-block punctuation and digits are not letters of the script
             return name
     if ch.isascii() and ch.isalpha():
         return "Latin"

@@ -47,3 +47,52 @@ def test_dataset_line_parsing_and_labels():
     assert map_label("unknown_state") == "neutral"
     assert map_label("Mixed_feelings") is None
     assert map_label("not-kannada") is None
+
+
+def _word(**probs):
+    from nlp_lab.lid import LATIN_CLASSES
+    return {c: probs.get(c, 0.0) for c in LATIN_CLASSES}
+
+
+def _context(**probs):
+    from nlp_lab.lid import SentenceContext
+    top = max((c for c in probs if c != "en"), key=probs.get)
+    return SentenceContext([], top, probs[top], max(probs, key=probs.get) == "en", probs)
+
+
+def _decode(words, ctx):
+    from nlp_lab.lid import LIDSystem
+    lid = object.__new__(LIDSystem)  # decode_latin needs no trained model
+    return [t.lang for t in lid.decode_latin([w for w, _ in words], [f for _, f in words], ctx)]
+
+
+NAN = _word(ta_rom=0.44, hi_rom=0.44, kn_rom=0.01, en=0.003)
+HOGBEKU = _word(kn_rom=0.95)
+PANRINGA = _word(ta_rom=0.95)
+
+
+def test_shared_word_follows_a_kannada_english_sentence():
+    ctx = _context(kn_rom=0.8, ta_rom=0.01, en=0.1)
+    assert _decode([("nan", NAN), ("hogbeku", HOGBEKU)], ctx) == ["kn_rom", "kn_rom"]
+
+
+def test_shared_word_picks_its_likelier_language_in_a_kannada_tamil_sentence():
+    ctx = _context(kn_rom=0.5, ta_rom=0.4, en=0.05)
+    tags = _decode([("nan", NAN), ("hogbeku", HOGBEKU), ("panringa", PANRINGA)], ctx)
+    assert tags == ["ta_rom", "kn_rom", "ta_rom"]
+
+
+def test_language_the_sentence_rules_out_is_not_evidence():
+    ctx = _context(kn_rom=0.9, si_rom=0.001, en=0.05)
+    assert _decode([("nan", NAN), ("ge", _word(si_rom=0.95, kn_rom=0.01))], ctx) == ["kn_rom", "kn_rom"]
+
+
+def test_english_word_stays_english_in_an_indic_sentence():
+    ctx = _context(kn_rom=0.8, en=0.1)
+    assert _decode([("office", _word(en=0.6, kn_rom=0.05))], ctx) == ["en"]
+
+
+def test_new_native_scripts_decide_the_language():
+    from nlp_lab.script import NATIVE_SCRIPT_LANG, token_script
+    for word, lang in [("తెలుగు", "te"), ("বাংলা", "bn"), ("ਪੰਜਾਬੀ", "pa"), ("ગુજરાતી", "gu"), ("සිංහල", "si"), ("اردو", "ur")]:
+        assert NATIVE_SCRIPT_LANG[token_script(word)] == lang

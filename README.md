@@ -86,6 +86,7 @@ Trained models and experiment results are included. To rebuild them from scratch
 
 ```powershell
 .venv\Scripts\python experiments\train_lid.py
+.venv\Scripts\python experiments\context_lid.py
 .venv\Scripts\python experiments\short_text_lid.py
 .venv\Scripts\python experiments\run_sentiment.py
 ```
@@ -218,10 +219,10 @@ npm --prefix frontend run build
 
 ## Known limitations
 
-* **Short inputs:** sentence-level language ID reaches 96.6–99.7% on inputs of four or more words, but 72.8% on 1–3-word inputs.
+* **Short inputs:** sentence-level language ID across 13 languages reaches 93.9–99.5% on inputs of four or more words, but 58.3% on 1–3-word inputs (61.7% with word-level fusion). A single word typed alone is always flagged as uncertain.
   * The app adds word-model evidence for short inputs, with the weight chosen on validation data (`experiments/short_text_lid.py`). This raises held-out short-input accuracy to 74.2%.
   * Informal Kannada such as "Yeno hengidiyaa" is still identified as Romanized Tamil, because those spellings are absent from the training data.
-* **Word-level LID:** 72% accuracy on held-out dictionary words. No gold word-level annotation of code-mixed sentences was available, so in-context word tagging is not evaluated.
+* **Word-level LID:** 60% accuracy on held-out words across 13 languages. No gold word-level annotation of code-mixed sentences was available, so in-context word tagging is evaluated only on synthetic sentences (`experiments/context_lid.py`).
 * **Sentiment domain and data:** the models are trained on YouTube movie comments and are not evaluated on chat. Kannada has only 561 test comments.
 * **Companion with local `qwen3:8b`:** live conversations were tested in English, Kannada–English and Hindi–English, including context and storage.
   * English and Hindi–English work well. Hindi–English replies tend to restate the user's line first.

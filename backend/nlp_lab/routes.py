@@ -86,8 +86,8 @@ def datasets(request: Request):
             {"name": "DravidianCodeMix-2020", "use": "Sentiment (Kannada, Tamil, Malayalam)",
              "licence": "CC BY 4.0", "url": "https://zenodo.org/record/4750858",
              "citation": "Chakravarthi et al. (2022), Language Resources and Evaluation, doi:10.1007/s10579-022-09583-7"},
-            {"name": "Dakshina v1.0", "use": "Romanized LID: attested romanization lexicons and romanized sentences "
-                                             "(kn, ta, ml, hi)",
+            {"name": "Dakshina v1.0", "use": "Romanized LID: attested romanization lexicons (kn, ta, ml, hi) and "
+                                             "romanized sentences (12 South Asian languages)",
              "licence": "CC BY-SA 4.0", "url": "https://github.com/google-research-datasets/dakshina",
              "citation": "Roark et al. (2020), LREC"},
             {"name": "Tatoeba English sentences", "use": "English class for LID",

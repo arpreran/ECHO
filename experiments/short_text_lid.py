@@ -8,7 +8,8 @@ Protocol (no test data is used for any choice):
   * The sentence/test data and the 90/10 train/validation split are rebuilt
     exactly as in train_lid.py (same seed, same RNG call order).
   * A sentence model is fitted on the 90% part with train_lid's selected C;
-    alpha is chosen on the short inputs of the 10% validation part.
+    alpha is chosen on the short inputs of the 10% validation part, by the
+    mean accuracy over data sources.
   * The FINAL sentence model (models/lid) with the chosen alpha is then
     evaluated once on the short inputs of the held-out test set, with a paired
     bootstrap CI against alpha = 0.
@@ -82,10 +83,15 @@ def main():
     val = {}
     for a in ALPHAS:
         p = fused_predict(val_model, final.word_model, vb.text.tolist(), a)
+        by_source = {src: float(accuracy_score(vb.lang[vb.source == src], p[(vb.source == src).values]))
+                     for src in sorted(vb.source.unique())}
         val[a] = {"accuracy": round(float(accuracy_score(vb.lang, p)), 4),
-                  "macro_f1": round(float(f1_score(vb.lang, p, average="macro")), 4)}
+                  "macro_f1": round(float(f1_score(vb.lang, p, average="macro")), 4),
+                  "by_source": {k: round(v, 4) for k, v in by_source.items()},
+                  "mean_source_accuracy": round(float(np.mean(list(by_source.values()))), 4)}
         print("val alpha", a, val[a], flush=True)
-    best = max(ALPHAS, key=lambda a: (val[a]["macro_f1"], -a))
+    # Each source counts equally: formal Dakshina text is most of the data, but people type like the comments.
+    best = max(ALPHAS, key=lambda a: (val[a]["mean_source_accuracy"], -a))
 
     ts = short(te)
     base = fused_predict(final.sentence_model, final.word_model, ts.text.tolist(), 0.0)

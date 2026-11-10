@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from .script import JOINERS, token_script, tokenize
+from .script import JOINERS, NATIVE_SCRIPT_LANG, token_script, tokenize
 
 URL_RE = re.compile(r"^(https?://|www\.)", re.I)
 ELONGATION_RE = re.compile(r"(.)\1{2,}")
@@ -71,7 +71,8 @@ def strip_joiners(tok: str) -> str:
     return "".join(c for c in tok if c not in JOINERS)
 
 
-ROMANIZED_INDIC = {"kn_rom", "ta_rom", "ml_rom", "hi_rom"}
+ROMANIZED_INDIC = {"kn_rom", "ta_rom", "ml_rom", "te_rom", "hi_rom", "mr_rom", "gu_rom", "pa_rom", "bn_rom",
+                   "ur_rom", "sd_rom", "si_rom"}
 
 
 def language_aware_tokens(text: str, word_tagger) -> list[str]:
@@ -85,7 +86,7 @@ def language_aware_tokens(text: str, word_tagger) -> list[str]:
     for tok, tag in zip(toks, tags):
         if tag in ROMANIZED_INDIC:
             out.append(romanized_fold(tok))
-        elif token_script(tok) in ("Kannada", "Tamil", "Malayalam", "Devanagari"):
+        elif token_script(tok) in NATIVE_SCRIPT_LANG:
             out.append(strip_joiners(tok))
         else:
             out.append(tok)

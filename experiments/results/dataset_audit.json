@@ -28,10 +28,9 @@
         "mixed_feelings": 691
       },
       "text_type": {
-        "romanized": 5553,
-        "native": 1183,
-        "mixed_script": 931,
-        "other": 4
+        "romanized": 5550,
+        "native": 1187,
+        "mixed_script": 934
       }
     },
     "ml": {
@@ -49,10 +48,10 @@
         "mixed_feelings": 1162
       },
       "text_type": {
-        "romanized": 11654,
-        "native": 4642,
-        "mixed_script": 3310,
-        "other": 10
+        "romanized": 11650,
+        "native": 4648,
+        "mixed_script": 3314,
+        "other": 4
       }
     },
     "ta": {
@@ -71,10 +70,10 @@
         "": 1
       },
       "text_type": {
-        "romanized": 35504,
-        "native": 6387,
-        "mixed_script": 2071,
-        "other": 58
+        "romanized": 35485,
+        "native": 6433,
+        "mixed_script": 2090,
+        "other": 12
       }
     }
   },
@@ -168,32 +167,32 @@
   },
   "clean_text_type_distribution": {
     "kn": {
-      "romanized": 3800,
+      "romanized": 3799,
       "native": 976,
-      "mixed_script": 800
+      "mixed_script": 801
     },
     "ml": {
-      "romanized": 8808,
+      "romanized": 8807,
       "native": 4347,
-      "mixed_script": 3029,
+      "mixed_script": 3030,
       "other": 2
     },
     "ta": {
-      "romanized": 29389,
-      "native": 5502,
-      "mixed_script": 1730,
-      "other": 4
+      "romanized": 29382,
+      "native": 5503,
+      "mixed_script": 1737,
+      "other": 3
     }
   },
   "clean_code_mixed_share": {
-    "kn": 0.6616,
-    "ml": 0.6557,
-    "ta": 0.7811
+    "kn": 0.6542,
+    "ml": 0.654,
+    "ta": 0.779
   },
   "code_mixing_mean_cmi": {
-    "kn": 21.45,
-    "ml": 18.17,
-    "ta": 25.1
+    "kn": 21.21,
+    "ml": 18.23,
+    "ta": 25.33
   },
   "note": "text_type is from Unicode script; is_code_mixed and CMI are derived from the word-level LID model and therefore carry its error rate."
 }

@@ -66,7 +66,7 @@ def views_from_tags(text: str, tags) -> dict:
     feat = {
         "frac_en": langs.count("en") / n_lang,
         "frac_romanized_indic": sum(l in ROMANIZED_INDIC for l in langs) / n_lang,
-        "frac_native_script": sum(l in ("kn", "ta", "ml", "hi") for l in langs) / n_lang,
+        "frac_native_script": sum(l in codemix.INDIC_LANGS for l in langs) / n_lang,
         "cmi": st["cmi"] / 100.0,
         "i_index": st["i_index"],
         "log_switch_points": math.log1p(st["switch_points"]),
