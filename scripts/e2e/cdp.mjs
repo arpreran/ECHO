@@ -2,9 +2,9 @@
 import { spawn } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
-export const OUT = process.env.AUDIT_OUT
+export const OUT = process.env.AUDIT_OUT ?? new URL('./out', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
 mkdirSync(OUT, { recursive: true })
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export async function launch(port = 9333) {

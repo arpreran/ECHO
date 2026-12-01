@@ -25,3 +25,19 @@ no training metrics presented as test metrics, no train/val/test leakage (0 over
 (path-traversal probes return the SPA shell or 404), no Companion UI or chat routes, no browser console exceptions.
 Registry artifacts all exist with matching checksums; the service loads exactly the registered files; re-running the
 deployed LID v2.0 reproduces 3,000/3,000 stored test predictions; report metrics re-computed with scikit-learn match.
+
+## Outcome after fixes (same day)
+
+| ID | Outcome | Verification |
+|---|---|---|
+| D1 | **Fixed**: 422 with message | `test_topics_stopword_only_documents_is_422_not_500`; api_audit 27/27 |
+| D2 | Not fixed (model/data); documented in AUDIT_2.0.md §5–6 | stress test unchanged after the speed fix (62/72) |
+| D3 | **Fixed**: react-router 7.18.7, vitest 5, FastAPI 0.165.0 / Starlette 1.10.0 | `npm audit` 0, `pip-audit` none; all suites pass |
+| D4 | **Fixed**: “Accepted · high/moderate/low probability” | e2e 74/74; screenshot check |
+| D5 | **Fixed**: figures replaced by pointers to live results | — |
+| D6 | Documented as open | AUDIT_2.0.md §7 |
+| D7 | **Fixed + extended**: skip unused tagging; contiguous weight matrices → LID v2 15.0 → 4.9 ms, bit-identical scores | verification: 3,000/3,000 predictions reproduced; max score diff 0.0 |
+| D8 | **Fixed**: 404 for every method | `test_unknown_api_paths_are_404_for_every_method` |
+| D9 | Re-measured: ~200 req/s per worker (the 22 req/s figure was a client artefact) | api_audit.json |
+| D10–D13 | Documented | — |
+| D14 | **Fixed**: `scripts/e2e/ui_audit.mjs` | 74/74 |

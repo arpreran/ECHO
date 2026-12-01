@@ -32,8 +32,8 @@ const LIMITS = [
   '(v1 historical) Sentiment data are YouTube movie-trailer comments; performance on other domains (including chat messages) is not measured.',
   'The 3-class task drops Mixed_feelings and maps unknown_state to neutral. That is a modelling choice, not the original annotation scheme.',
   'Kannada has only 561 test comments after cleaning, so its confidence intervals are wide. Native-script Kannada is particularly scarce.',
-  'Word-level LID is evaluated on dictionary words out of context; no gold word-level annotation of code-mixed sentences was available. Code-mixing statistics therefore inherit word-LID errors (~72% accuracy on held-out words).',
-  'Sentence LID accuracy falls to 72.8% for 1–3-word inputs. The app adds the word model for such inputs (weight chosen on validation data), which raises held-out short-input accuracy to 74.2%. Informal Kannada such as “Yeno hengidiyaa” is still misclassified because those forms are missing from the training data.',
+  'Word-level LID is evaluated on dictionary words out of context and on synthetic code-mixed sentences; no human gold token annotation exists yet, so code-mixing statistics inherit word-LID errors of unknown size on real text (measured figures: Model Benchmarking → Tokens & words).',
+  'Short inputs (1–3 words) remain the hardest case for every version; LID v2.0 abstains more often there by design. Measured accuracy, abstention and calibration by input length: Model Benchmarking.',
   'Dataset-language labels for DravidianCodeMix comments are inherited from the file they came from; some comments are mostly English.',
   'Many configurations were compared without multiple-comparison correction.',
 ]

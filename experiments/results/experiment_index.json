@@ -1,7 +1,76 @@
 {
- "generated_at": "2026-12-01T21:45:24",
+ "generated_at": "2026-12-01T22:43:46",
  "generator": "experiments/build_research_index.py",
  "experiments": [
+  {
+   "id": "experiments/results/audit/api_audit.json",
+   "title": "Audit: API endpoints, validation, latency, concurrency, static-file safety",
+   "category": "Audit",
+   "date": "2026-12-01T22:43",
+   "script": "experiments/audit/api_audit.py",
+   "status": "current",
+   "models": [
+    "service"
+   ],
+   "dataset": "-",
+   "metrics": {
+    "endpoints_ok": "36/36",
+    "validation_ok": "27/27",
+    "lid_v2_p50_ms": 4.5,
+    "cold_start_s": 9.8,
+    "1_clients_rps": 200.4,
+    "8_clients_rps": 203.3,
+    "32_clients_rps": 128.3
+   },
+   "note": "",
+   "source": "experiments/results/audit/api_audit.json",
+   "bytes": 14247
+  },
+  {
+   "id": "experiments/results/audit/lid_stress_test.json",
+   "title": "Audit: LID diagnostic stress test (72 auditor-written inputs)",
+   "category": "Audit",
+   "date": "2026-12-01T22:38",
+   "script": "experiments/audit/lid_stress_test.py",
+   "status": "current",
+   "models": [
+    "lid-v2.0",
+    "lid-v1.1"
+   ],
+   "dataset": "Diagnostic inputs (not a gold set)",
+   "metrics": {
+    "n": 72,
+    "v2_correct": 62,
+    "v2_abstained": 9,
+    "v1_1_correct": 64,
+    "token_agreement_v1_1_tagger": 0.745,
+    "token_agreement_v2_0_tagger": 0.829
+   },
+   "note": "Expected labels written by the auditor; a probe of failure modes, not an accuracy estimate.",
+   "source": "experiments/results/audit/lid_stress_test.json",
+   "bytes": 44368
+  },
+  {
+   "id": "experiments/results/audit/verification.json",
+   "title": "Audit: deployed models vs registry, prediction reproduction, metric recomputation, leakage",
+   "category": "Audit",
+   "date": "2026-12-01T22:37",
+   "script": "experiments/audit/verify_models_and_results.py",
+   "status": "current",
+   "models": [
+    "all registered models"
+   ],
+   "dataset": "LID v2 test split",
+   "metrics": {
+    "artifacts_sha_match": "True",
+    "reproduced_predictions": "3000/3000",
+    "metrics_match": "True",
+    "train_test_overlap": 0
+   },
+   "note": "",
+   "source": "experiments/results/audit/verification.json",
+   "bytes": 2073
+  },
   {
    "id": "experiments/results/lid_v2/comparison_report.json",
    "title": "Old vs new LID: v1.0 / v1.1 / langid / v2.0 on the cleaned test split",

@@ -123,8 +123,8 @@ class NLPService:
 
     def language_identification(self, text: str, version: str = "v1", token_tagger: str = "v1.1") -> dict:
         if version == "v2":
-            r = self._need_v2().identify(text)
-            r["tokens"] = self._tokens(text, token_tagger, r["tokens"])
+            r = self._need_v2().identify(text, tokens=token_tagger == "v2.0")
+            r["tokens"] = self._tokens(text, token_tagger, r.get("tokens"))
             counts: dict[str, int] = {}
             for t in r["tokens"]:
                 if t["label"] in V2_NAMES and t["label"] not in ("univ", "other", "uncertain", "unknown"):
@@ -136,8 +136,8 @@ class NLPService:
 
     def code_mixing_v2(self, text: str, token_tagger: str = "v1.1") -> dict:
         lid = self._need_v2()
-        sent = lid.identify(text, explain=False)
-        tags = self._tokens(text, token_tagger, sent.pop("tokens"))
+        sent = lid.identify(text, explain=False, tokens=token_tagger == "v2.0")
+        tags = self._tokens(text, token_tagger, sent.pop("tokens", None))
         m = codemix.metrics_v2([t["label"] for t in tags], [t["uncertain"] for t in tags])
         return {"model_version": "lid-v2.0", "token_tagger": {"id": token_tagger, "note": TAGGER_NOTE[token_tagger]},
                 "tokens": tags, "metrics": m,
@@ -173,7 +173,7 @@ class NLPService:
         if language != "auto":
             return {"language": language, "source": "user-selected", "lid": None}
         if lid_version == "v2":
-            r = self._need_v2().identify(text, explain=False)
+            r = self._need_v2().identify(text, explain=False, tokens=False)
             lab = r["forced_label"] or "unknown"   # best guess; abstention is reported as `uncertain`
             info = {"primary_language": lab, "primary_language_name": V2_NAMES[lab], "confidence": r["probability"],
                     "uncertain": r["status"] != "predicted", "status": r["status"], "model_version": "lid-v2.0"}

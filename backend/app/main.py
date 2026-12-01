@@ -47,6 +47,10 @@ def create_app(settings: Settings | None = None, nlp: NLPService | None = None) 
 
     app.include_router(nlp_router)
 
+    @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+    def api_not_found(path: str):
+        raise HTTPException(404, "Not found")
+
     # Single-server deployment (e.g. the hosted demo): serve the built React app from frontend/dist.
     # In development the Vite dev server serves the frontend instead and this block is skipped.
     if (FRONTEND_DIST / "index.html").is_file():

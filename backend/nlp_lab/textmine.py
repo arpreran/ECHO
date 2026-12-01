@@ -244,7 +244,10 @@ def topics(docs: list[str], n_topics: int = 3, method: str = "nmf", top_words: i
         vec = CountVectorizer(analyzer=analyzer, min_df=1)
     else:
         vec = TfidfVectorizer(analyzer=analyzer, min_df=1, sublinear_tf=True)
-    X = vec.fit_transform(docs)
+    try:
+        X = vec.fit_transform(docs)
+    except ValueError:   # sklearn: empty vocabulary (documents contain only stopwords/punctuation)
+        raise InputError("The documents contain no content words after stopword removal.") from None
     vocab = vec.get_feature_names_out()
     if X.shape[1] < n_topics * 2:
         raise InputError("Too few distinct content words for this number of topics.")

@@ -5,7 +5,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 6.3,
+   "ms": 19.2,
    "detail": null
   },
   {
@@ -13,7 +13,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.2,
+   "ms": 1.4,
    "detail": null
   },
   {
@@ -21,7 +21,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.2,
+   "ms": 1.5,
    "detail": null
   },
   {
@@ -29,7 +29,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 2.5,
+   "ms": 2.7,
    "detail": null
   },
   {
@@ -37,7 +37,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 6.0,
+   "ms": 6.3,
    "detail": null
   },
   {
@@ -45,7 +45,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 2.4,
+   "ms": 2.5,
    "detail": null
   },
   {
@@ -53,7 +53,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.9,
+   "ms": 2.4,
    "detail": null
   },
   {
@@ -61,7 +61,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.5,
+   "ms": 2.1,
    "detail": null
   },
   {
@@ -69,7 +69,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 3.5,
+   "ms": 4.0,
    "detail": null
   },
   {
@@ -77,7 +77,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 3.8,
+   "ms": 4.9,
    "detail": null
   },
   {
@@ -85,7 +85,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.1,
+   "ms": 1.5,
    "detail": null
   },
   {
@@ -93,7 +93,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 2.7,
+   "ms": 3.5,
    "detail": null
   },
   {
@@ -101,7 +101,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 17.6,
+   "ms": 19.6,
    "detail": null
   },
   {
@@ -109,7 +109,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.0,
+   "ms": 1.4,
    "detail": null
   },
   {
@@ -117,7 +117,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 0.9,
+   "ms": 1.1,
    "detail": null
   },
   {
@@ -125,7 +125,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 3.8,
+   "ms": 4.4,
    "detail": null
   },
   {
@@ -133,7 +133,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 17.1,
+   "ms": 5.5,
    "detail": null
   },
   {
@@ -141,7 +141,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 13.5,
+   "ms": 4.8,
    "detail": null
   },
   {
@@ -149,7 +149,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 3.1,
+   "ms": 3.3,
    "detail": null
   },
   {
@@ -157,7 +157,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 13.7,
+   "ms": 4.4,
    "detail": null
   },
   {
@@ -165,7 +165,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 15.9,
+   "ms": 5.2,
    "detail": null
   },
   {
@@ -173,7 +173,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 470.7,
+   "ms": 5.9,
    "detail": null
   },
   {
@@ -181,7 +181,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 7.7,
+   "ms": 9.1,
    "detail": null
   },
   {
@@ -189,7 +189,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 17.6,
+   "ms": 6.4,
    "detail": null
   },
   {
@@ -197,7 +197,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 13.0,
+   "ms": 13.5,
    "detail": null
   },
   {
@@ -205,7 +205,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 11.5,
+   "ms": 13.3,
    "detail": null
   },
   {
@@ -213,7 +213,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 2.1,
+   "ms": 2.0,
    "detail": null
   },
   {
@@ -221,7 +221,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 4.5,
+   "ms": 2.8,
    "detail": null
   },
   {
@@ -229,7 +229,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 5.0,
+   "ms": 3.4,
    "detail": null
   },
   {
@@ -237,7 +237,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 5.0,
+   "ms": 4.3,
    "detail": null
   },
   {
@@ -245,23 +245,23 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 38.7,
+   "ms": 30.3,
    "detail": null
   },
   {
    "call": "keywords 20000 chars",
-   "status": 422,
+   "status": 200,
    "expected": 200,
-   "ok": false,
-   "ms": 0.9,
-   "detail": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 20000 characters\",\"input\":\"Bengaluru is the cap"
+   "ok": true,
+   "ms": 35.5,
+   "detail": null
   },
   {
    "call": "topics 500 docs",
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 39.9,
+   "ms": 45.3,
    "detail": null
   },
   {
@@ -269,7 +269,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 3.4,
+   "ms": 3.2,
    "detail": null
   },
   {
@@ -277,7 +277,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 1.0,
+   "ms": 1.1,
    "detail": null
   },
   {
@@ -285,7 +285,7 @@
    "status": 200,
    "expected": 200,
    "ok": true,
-   "ms": 14.3,
+   "ms": 4.1,
    "detail": null
   }
  ],
@@ -295,7 +295,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.6,
+   "ms": 1.1,
    "detail": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1"
   },
   {
@@ -303,7 +303,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.6,
+   "ms": 0.9,
    "detail": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"text\"],\"msg\":\"Value error, text must contain at least one non-space character\",\"input\":\"   \\"
   },
   {
@@ -311,7 +311,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.0,
+   "ms": 0.9,
    "detail": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 2000 characters\",\"input\":\"aaaaaaaaaaaaaaaaaaaaa"
   },
   {
@@ -319,7 +319,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.0,
+   "ms": 0.8,
    "detail": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"text\"],\"msg\":\"Field required\",\"input\":{}}]}"
   },
   {
@@ -327,7 +327,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.7,
+   "ms": 0.6,
    "detail": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"text\"],\"msg\":\"Input should be a valid string\",\"input\":123}]}"
   },
   {
@@ -335,7 +335,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.0,
+   "ms": 0.6,
    "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"version\"],\"msg\":\"Input should be 'v1' or 'v2'\",\"input\":\"v3\",\"ctx\":{\"expected\":\"'v1' or 'v2"
   },
   {
@@ -343,14 +343,14 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.8
+   "ms": 0.6
   },
   {
    "call": "bad tagger",
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.7,
+   "ms": 0.6,
    "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"token_tagger\"],\"msg\":\"Input should be 'v1.1' or 'v2.0'\",\"input\":\"x\",\"ctx\":{\"expected\":\"'v1"
   },
   {
@@ -358,7 +358,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.7,
+   "ms": 0.6,
    "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"language\"],\"msg\":\"Input should be 'kn', 'ta', 'ml' or 'te'\",\"input\":\"hi\",\"ctx\":{\"expected\""
   },
   {
@@ -366,7 +366,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.2,
+   "ms": 0.7,
    "detail": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"k\"],\"msg\":\"Input should be less than or equal to 10\",\"input\":11,\"ctx\":{\"le\":10}}]}"
   },
   {
@@ -374,7 +374,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.0,
+   "ms": 0.8,
    "detail": "{\"detail\":\"Keyword extraction needs at least 3 words.\"}"
   },
   {
@@ -382,7 +382,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.9,
+   "ms": 1.3,
    "detail": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 20000 characters\",\"input\":\"aaaaaaaaaaaaaaaaaaaa"
   },
   {
@@ -398,7 +398,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.4,
+   "ms": 0.9,
    "detail": "{\"detail\":[{\"type\":\"greater_than\",\"loc\":[\"body\",\"ratio\"],\"msg\":\"Input should be greater than 0\",\"input\":0,\"ctx\":{\"gt\":0.0}}]}"
   },
   {
@@ -406,7 +406,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.2,
+   "ms": 1.0,
    "detail": "{\"detail\":\"Topic modeling needs at least 4 documents (one per line).\"}"
   },
   {
@@ -419,18 +419,18 @@
   },
   {
    "call": "topics stopwords only",
-   "status": 500,
+   "status": 422,
    "expected": 422,
-   "ok": false,
-   "ms": 152.6,
-   "detail": "Internal Server Error"
+   "ok": true,
+   "ms": 1.3,
+   "detail": "{\"detail\":\"The documents contain no content words after stopword removal.\"}"
   },
   {
    "call": "topics 501 docs",
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.7,
+   "ms": 1.5,
    "detail": "{\"detail\":[{\"type\":\"too_long\",\"loc\":[\"body\",\"documents\"],\"msg\":\"List should have at most 500 items after validation, not 501\",\"input\":[\"a\",\""
   },
   {
@@ -438,7 +438,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 1.2,
+   "ms": 0.9,
    "detail": "{\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"texts\"],\"msg\":\"List should have at least 2 items after validation, not 1\",\"input\":[\"a\"],\"ctx\":"
   },
   {
@@ -454,7 +454,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.8,
+   "ms": 0.9,
    "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"model\"],\"msg\":\"Input should be 'logreg' or 'linear_svm'\",\"input\":\"bert\",\"ctx\":{\"expected\":"
   },
   {
@@ -462,7 +462,7 @@
    "status": 404,
    "expected": 404,
    "ok": true,
-   "ms": 1.0,
+   "ms": 0.9,
    "detail": "{\"detail\":\"Unknown model\"}"
   },
   {
@@ -470,7 +470,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.9,
+   "ms": 0.7,
    "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"query\",\"lang\"],\"msg\":\"Input should be 'kn', 'ta' or 'ml'\",\"input\":\"fr\",\"ctx\":{\"expected\":\"'kn', '"
   },
   {
@@ -478,7 +478,7 @@
    "status": 422,
    "expected": 422,
    "ok": true,
-   "ms": 0.9,
+   "ms": 0.7,
    "detail": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 100\",\"input\":\"101\",\"ctx\":{\"le\":100"
   },
   {
@@ -494,69 +494,76 @@
    "status": 404,
    "expected": 404,
    "ok": true,
-   "ms": 0.8,
+   "ms": 0.7,
    "detail": "{\"detail\":\"Not found\"}"
   },
   {
    "call": "companion chat removed",
-   "status": 405,
+   "status": 404,
    "expected": 404,
-   "ok": false,
-   "ms": 0.6,
-   "detail": "{\"detail\":\"Method Not Allowed\"}"
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":\"Not found\"}"
   }
  ],
  "latency_ms": {
   "lid v2": {
-   "p50": 15.0,
-   "p95": 15.7,
-   "max": 16.2
+   "p50": 4.5,
+   "p95": 5.1,
+   "max": 5.2
   },
   "lid v1": {
-   "p50": 3.5,
-   "p95": 3.8,
-   "max": 3.9
+   "p50": 3.6,
+   "p95": 3.7,
+   "max": 3.8
   },
   "code-mixing v2": {
-   "p50": 14.2,
-   "p95": 14.7,
-   "max": 14.8
+   "p50": 4.0,
+   "p95": 4.7,
+   "max": 5.2
   },
   "transliterate (5 words)": {
-   "p50": 9.4,
-   "p95": 10.2,
-   "max": 20.1
+   "p50": 9.3,
+   "p95": 10.6,
+   "max": 10.7
   },
   "sentiment": {
-   "p50": 6.8,
-   "p95": 7.3,
-   "max": 7.4
+   "p50": 7.1,
+   "p95": 7.6,
+   "max": 8.6
   },
   "keywords yake": {
    "p50": 1.7,
-   "p95": 2.3,
+   "p95": 2.2,
    "max": 2.3
   },
   "lid v2, 2000 chars": {
-   "p50": 47.2,
-   "p95": 61.5,
-   "max": 63.5
+   "p50": 35.5,
+   "p95": 38.1,
+   "max": 38.1
   }
  },
  "concurrency": {
-  "8_workers_200_requests": {
+  "1_clients_400_requests_keepalive": {
    "all_200": true,
    "errors": 0,
-   "throughput_rps": 22.1,
-   "p50_ms": 354.5,
-   "p95_ms": 409.1
+   "throughput_rps": 200.4,
+   "p50_ms": 4.6,
+   "p95_ms": 5.5
   },
-  "32_workers_200_requests": {
+  "8_clients_400_requests_keepalive": {
    "all_200": true,
    "errors": 0,
-   "throughput_rps": 21.7,
-   "p50_ms": 1410.7,
-   "p95_ms": 1905.6
+   "throughput_rps": 203.3,
+   "p50_ms": 32.2,
+   "p95_ms": 39.6
+  },
+  "32_clients_400_requests_keepalive": {
+   "all_200": true,
+   "errors": 0,
+   "throughput_rps": 128.3,
+   "p50_ms": 136.1,
+   "p95_ms": 240.6
   }
  },
  "security": [
@@ -610,41 +617,15 @@
   }
  ],
  "process": {
-  "running_server_working_set_mb": 4.6,
-  "running_server_private_mb": 0.9,
+  "running_server_working_set_mb": 933.6,
+  "running_server_private_mb": 1942.6,
   "cold_start_to_healthy_seconds": 9.8
  },
  "summary": {
-  "endpoints_ok": "35/36",
-  "validation_ok": "25/27",
-  "validation_failures": [
-   {
-    "call": "topics stopwords only",
-    "status": 500,
-    "expected": 422,
-    "ok": false,
-    "ms": 152.6,
-    "detail": "Internal Server Error"
-   },
-   {
-    "call": "companion chat removed",
-    "status": 405,
-    "expected": 404,
-    "ok": false,
-    "ms": 0.6,
-    "detail": "{\"detail\":\"Method Not Allowed\"}"
-   }
-  ],
-  "endpoint_failures": [
-   {
-    "call": "keywords 20000 chars",
-    "status": 422,
-    "expected": 200,
-    "ok": false,
-    "ms": 0.9,
-    "detail": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 20000 characters\",\"input\":\"Bengaluru is the cap"
-   }
-  ],
+  "endpoints_ok": "36/36",
+  "validation_ok": "27/27",
+  "validation_failures": [],
+  "endpoint_failures": [],
   "security_leaks": []
  }
 }

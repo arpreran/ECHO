@@ -4,7 +4,7 @@ import { Badge, Empty, ErrorState, Panel, Segmented, Tabs, Toggle, useAsync } fr
 import { api, api2, type LIDResult, type LIDv2Result, type TokenTagger } from '../lib/api'
 import { PageHeader, Workspace } from './LabLayout'
 import { LANG_LABEL, TextInput, useDeepLink } from './shared'
-import { AnnotatedText, KV, LangChip, Limitations, ModelCard, Note, OffsetTable, STATUS_LABEL, STATUS_TONE, TokenInspector, V2_COLOR, V2_LABEL, V2Legend, V2ProbBars } from './v2'
+import { AnnotatedText, DecisionBadge, KV, LangChip, Limitations, ModelCard, Note, OffsetTable, TokenInspector, V2_COLOR, V2_LABEL, V2Legend, V2ProbBars } from './v2'
 
 export const SCRIPT_COLOR: Record<string, string> = { Latin: '#93a4ff', Kannada: '#2dd4bf', Tamil: '#f5b14c', Malayalam: '#4ade80', Devanagari: '#f472b6', Telugu: '#fb923c', Gujarati: '#a3e635', Gurmukhi: '#f87171', Bengali: '#38bdf8', Arabic: '#e879f9', Sinhala: '#60a5fa' }
 
@@ -69,7 +69,7 @@ export function LanguageDetector() {
                 </div>
                 {res.label === 'uncertain' && res.forced_label && <div className="mt-1 text-[12px] text-fog">Best guess <LangChip label={res.forced_label} className="ml-1" /></div>}
               </div>
-              <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Decision</div><div className="mt-2"><Badge tone={STATUS_TONE[res.status]} dot>{STATUS_LABEL[res.status]}</Badge></div><div className="mt-1.5 text-[11.5px] text-mist">{res.decision_source}</div></div>
+              <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Decision</div><div className="mt-2"><DecisionBadge status={res.status} probability={res.probability} /></div><div className="mt-1.5 text-[11.5px] text-mist">{res.decision_source}</div></div>
               <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Script</div><div className="mt-2 text-[13px] capitalize text-snow">{res.text_type.replace('_', ' ')}</div><div className="mt-1 text-[11.5px] text-mist">{res.script_profile.dominant_script ?? 'no letters'}</div></div>
               <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Words</div><div className="num mt-1.5 text-[20px] text-snow">{res.n_word_tokens}</div><div className="mt-0.5 text-[11.5px] text-mist">{res.short_input ? 'short input · stricter threshold' : 'sentence'} · {uncertainTokens.length} uncertain</div></div>
             </div>

@@ -4,7 +4,7 @@ import { Badge, Button, cx, Empty, ErrorState, Panel, Tabs } from '../components
 import { api2, type RomanizedResult, type SimilarityResult } from '../lib/api'
 import { PageHeader, Workspace } from './LabLayout'
 import { TextInput, useDeepLink } from './shared'
-import { KV, LangChip, Limitations, ModelCard, Note, STATUS_LABEL, STATUS_TONE, V2_COLOR, V2ProbBars } from './v2'
+import { DecisionBadge, KV, LangChip, Limitations, ModelCard, Note, V2_COLOR, V2ProbBars } from './v2'
 
 const SAMPLES = [
   { text: 'yenu maadthaa iddiyaaa', note: 'Kannada, elongated vowels' },
@@ -54,7 +54,7 @@ function Decision({ s }: { s: RomanizedResult['sentence'] }) {
     <div className="flex flex-wrap items-center gap-2">
       <LangChip label={s.label} className="h-6 text-[12.5px]" />
       {s.probability != null && <span className="num text-[13px] text-fog">{(s.probability * 100).toFixed(1)}%</span>}
-      {s.status && <Badge tone={STATUS_TONE[s.status]} dot>{STATUS_LABEL[s.status]}</Badge>}
+      {s.status && <DecisionBadge status={s.status} probability={s.probability} />}
       {s.short_input && <Badge tone="warn">short input</Badge>}
       {s.label === 'uncertain' && s.forced_label && <span className="text-[12px] text-mist">best guess <LangChip label={s.forced_label} /></span>}
     </div>

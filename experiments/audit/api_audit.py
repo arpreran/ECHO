@@ -64,7 +64,7 @@ cases = [
     ("translit unsupported lang", "POST", "/api/nlp/transliterate", {"text": "hello", "language": "hi"}, 422),
     ("translit k=11", "POST", "/api/nlp/transliterate", {"text": "hello", "language": "kn", "k": 11}, 422),
     ("keywords too short", "POST", "/api/nlp/keywords", {"text": "hi there"}, 422),
-    ("keywords 20000 chars", "POST", "/api/nlp/keywords", {"text": (ART + " ") * 140}, 200),
+    ("keywords 20000 chars", "POST", "/api/nlp/keywords", {"text": ((ART + " ") * 200)[:20000]}, 200),
     ("keywords 20001 chars", "POST", "/api/nlp/keywords", {"text": "a" * 20001}, 422),
     ("summarize one sentence", "POST", "/api/nlp/summarize", {"text": "Only one sentence"}, 422),
     ("summarize ratio 0", "POST", "/api/nlp/summarize", {"text": ART, "ratio": 0}, 422),
@@ -102,18 +102,25 @@ for label, p, b in [("lid v2", "/api/nlp/language-identification", {"text": T, "
         t = time.perf_counter(); r = c.post(p, json=b); ms.append(1000 * (time.perf_counter() - t)); assert r.status_code == 200
     res["latency_ms"][label] = {"p50": round(statistics.median(ms), 1), "p95": round(sorted(ms)[int(0.95 * len(ms)) - 1], 1), "max": round(max(ms), 1)}
 # ---------------------------------------------------------------- concurrency
+_local = __import__("threading").local()
+
+
 def one(i):
+    # one keep-alive client per thread (a new TCP connection per request costs ~135 ms on Windows and would
+    # measure the client, not the server)
+    cl = getattr(_local, "c", None) or httpx.Client(base_url=B, timeout=60)
+    _local.c = cl
     t = time.perf_counter()
-    r = httpx.post(B + "/api/nlp/language-identification", json={"text": f"Naan college ku poren {i}", "version": "v2"}, timeout=60)
+    r = cl.post("/api/nlp/language-identification", json={"text": f"Naan college ku poren {i}", "version": "v2"})
     return r.status_code, 1000 * (time.perf_counter() - t)
-for workers in (8, 32):
+for workers in (1, 8, 32):
     t = time.perf_counter()
     with ThreadPoolExecutor(workers) as ex:
-        out = list(ex.map(one, range(200)))
+        out = list(ex.map(one, range(400)))
     wall = time.perf_counter() - t
-    res["concurrency"][f"{workers}_workers_200_requests"] = {"all_200": all(s == 200 for s, _ in out), "errors": sum(s != 200 for s, _ in out),
-                                                             "throughput_rps": round(200 / wall, 1), "p50_ms": round(statistics.median([m for _, m in out]), 1),
-                                                             "p95_ms": round(sorted(m for _, m in out)[189], 1)}
+    res["concurrency"][f"{workers}_clients_400_requests_keepalive"] = {"all_200": all(s == 200 for s, _ in out), "errors": sum(s != 200 for s, _ in out),
+                                                             "throughput_rps": round(400 / wall, 1), "p50_ms": round(statistics.median([m for _, m in out]), 1),
+                                                             "p95_ms": round(sorted(m for _, m in out)[379], 1)}
 # ---------------------------------------------------------------- static file safety
 for path in ["/..%2f..%2fbackend%2f.env", "/%2e%2e/%2e%2e/backend/.env", "/assets/..%2f..%2f..%2fbackend%2f.env", "/backend/.env", "/../README.md", "/.git/config", "/api/../backend/.env"]:
     r = c.get(path)
@@ -125,7 +132,7 @@ res["security"].append({"openapi_docs_exposed": c.get("/docs").status_code == 20
 # ---------------------------------------------------------------- process: memory, startup time of a second instance
 try:
     ps = subprocess.run(["powershell", "-NoProfile", "-Command",
-                         "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -like '*uvicorn*' } | Select-Object -First 1 -ExpandProperty ProcessId"],
+                         "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -like '*uvicorn*' -and $_.CommandLine -notlike '*8011*' } | ForEach-Object { Get-Process -Id $_.ProcessId } | Sort-Object WorkingSet64 -Descending | Select-Object -First 1 -ExpandProperty Id"],
                         capture_output=True, text=True).stdout.strip()
     mem = subprocess.run(["powershell", "-NoProfile", "-Command", f"(Get-Process -Id {ps}).WorkingSet64/1MB; (Get-Process -Id {ps}).PrivateMemorySize64/1MB"], capture_output=True, text=True).stdout.split()
     res["process"]["running_server_working_set_mb"] = round(float(mem[0]), 1)

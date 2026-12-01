@@ -1,10 +1,10 @@
 import { Layers } from 'lucide-react'
 import { Fragment, useState } from 'react'
-import { Badge, cx, Empty, ErrorState, Panel, Segmented, Stat, Tabs } from '../components/ui'
+import { cx, Empty, ErrorState, Panel, Segmented, Stat, Tabs } from '../components/ui'
 import { api2, type CodeMixV2Result, type TokenTagger, type V2Token } from '../lib/api'
 import { PageHeader, Workspace } from './LabLayout'
 import { TextInput, useDeepLink } from './shared'
-import { AnnotatedText, LangChip, Limitations, ModelCard, Note, OffsetTable, STATUS_LABEL, STATUS_TONE, TokenInspector, V2_COLOR, V2_LABEL, V2Legend } from './v2'
+import { AnnotatedText, DecisionBadge, LangChip, Limitations, ModelCard, Note, OffsetTable, TokenInspector, V2_COLOR, V2_LABEL, V2Legend } from './v2'
 
 const SAMPLES = [
   { text: 'nan office ge hogbeku today, traffic thumba jaasti ide', note: 'Kannada–English' },
@@ -84,7 +84,7 @@ export function CodeMixing() {
           </div>
           {m.status === 'insufficient_tokens' && <Note>Fewer than two language tokens: no mixing index is computed.</Note>}
 
-          <Panel title="Annotated sentence" eyebrow="original text · click a token" actions={<Badge tone={STATUS_TONE[res.sentence.status]} dot>sentence: {V2_LABEL[res.sentence.label] ?? res.sentence.label} · {STATUS_LABEL[res.sentence.status]}</Badge>}>
+          <Panel title="Annotated sentence" eyebrow="original text · click a token" actions={<DecisionBadge status={res.sentence.status} probability={res.sentence.probability} prefix={`sentence: ${V2_LABEL[res.sentence.label] ?? res.sentence.label} · `} />}>
             <AnnotatedText text={ran} tokens={res.tokens} selected={sel} onSelect={setSel} />
             <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-white/[0.04]">{Object.entries(m.language_distribution).map(([l, v]) => <div key={l} style={{ width: `${v * 100}%`, background: V2_COLOR[l] }} title={`${V2_LABEL[l]} ${(v * 100).toFixed(0)}%`} />)}</div>
             <div className="mt-2 flex flex-wrap gap-3">{Object.entries(m.language_counts).map(([l, c]) => <span key={l} className="inline-flex items-center gap-1"><LangChip label={l} /><span className="num text-[11px] text-mist">{c} · {((m.language_distribution[l] ?? 0) * 100).toFixed(0)}%</span></span>)}</div>

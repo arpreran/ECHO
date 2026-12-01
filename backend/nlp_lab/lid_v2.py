@@ -69,6 +69,30 @@ def _scores(clf, X) -> np.ndarray:
     return clf.predict_joint_log_proba(X)
 
 
+def _linear_parts(clf) -> tuple[np.ndarray, np.ndarray] | None:
+    """(W, b) with scores = X @ W + b, W stored C-contiguous as (n_features, n_classes).
+
+    Same arithmetic as sklearn's decision_function (linear models) and joint log-likelihood (Complement NB,
+    multi-class), but sklearn multiplies by a transposed, non-contiguous view, which costs ~9 ms per request for
+    the 800k-feature sentence model; the contiguous copy makes it ~0.1 ms. Results are verified identical
+    (experiments/audit/verify_models_and_results.py reproduces every stored test prediction)."""
+    if hasattr(clf, "coef_") and hasattr(clf, "intercept_"):
+        W, b = clf.coef_, np.ravel(clf.intercept_)
+        if W.shape[0] == 1:          # binary models expose one row; not used by LID v2
+            return None
+        return np.ascontiguousarray(W.T), b.astype(W.dtype)
+    if hasattr(clf, "feature_log_prob_") and len(clf.classes_) > 1:
+        return np.ascontiguousarray(clf.feature_log_prob_.T), np.zeros(len(clf.classes_))
+    return None
+
+
+def _fast_scores(clf, parts, X) -> np.ndarray:
+    if parts is None:
+        return _scores(clf, X)
+    W, b = parts
+    return np.asarray(X @ W) + b
+
+
 class LIDv2:
     def __init__(self, sentence: dict, sentence_meta: dict, word: dict, word_meta: dict, context_lambda: float = 0.3,
                  english_lexicon: set[str] | None = None):
@@ -84,6 +108,7 @@ class LIDv2:
         self.beta = float(sentence_meta.get("english_lexicon_beta", 1.0))
         self.en_lex = english_lexicon or set()
         self._names = None
+        self._s_parts, self._w_parts = _linear_parts(self.s_clf), _linear_parts(self.w_clf)
 
     @classmethod
     def load(cls, directory: Path = DEFAULT_DIR) -> "LIDv2":
@@ -105,11 +130,11 @@ class LIDv2:
 
     def sentence_proba(self, texts: list[str]) -> tuple[np.ndarray, np.ndarray]:
         """Calibrated probabilities and raw scores, columns in LABELS order."""
-        S = _scores(self.s_clf, self.s_feat.transform(texts))
+        S = _fast_scores(self.s_clf, self._s_parts, self.s_feat.transform(texts))
         return self._order(_softmax(S, self.T_s), self.s_classes), self._order(S, self.s_classes)
 
     def word_proba(self, words: list[str]) -> np.ndarray:
-        S = _scores(self.w_clf, self.w_feat.transform([w.lower() for w in words]))
+        S = _fast_scores(self.w_clf, self._w_parts, self.w_feat.transform([w.lower() for w in words]))
         return self._order(_softmax(S, self.T_w), self.w_classes)
 
     def word_probs_batch(self, words: list[str], chunk: int = 50_000) -> list[dict]:
@@ -200,20 +225,22 @@ class LIDv2:
         return [self._decide(t, tk, P[i] if i in needs else None, S[i] if i in needs else None)
                 for i, (t, tk) in enumerate(zip(texts, toks))]
 
-    def identify(self, text: str, explain: bool = True) -> dict:
+    def identify(self, text: str, explain: bool = True, tokens: bool = True) -> dict:
+        """Sentence decision; with tokens=False the v2 token tagger is skipped (the caller supplies tokens)."""
         r = self.identify_batch([text])[0]
         r["label_name"] = NAMES[r["label"]]
         r["forced_label_name"] = NAMES.get(r["forced_label"]) if r["forced_label"] else None
-        tags = self.tag_batch([text], sentence_results=[r])[0]
-        r["tokens"] = tags
-        dist = {}
-        for t in tags:
-            if t["label"] in LABELS:
-                dist[t["label"]] = dist.get(t["label"], 0) + 1
-        r["token_language_counts"] = dist
+        if tokens:
+            tags = self.tag_batch([text], sentence_results=[r])[0]
+            r["tokens"] = tags
+            dist = {}
+            for t in tags:
+                if t["label"] in LABELS:
+                    dist[t["label"]] = dist.get(t["label"], 0) + 1
+            r["token_language_counts"] = dist
         if explain and r["probabilities"]:
-            r["explanation"] = self.explain(" ".join(t["token"] for t in tags if t["script"] == "Latin"
-                                                     and t["label"] != "univ"), r["forced_label"])
+            # exactly the text the sentence model saw: the Latin words of the input
+            r["explanation"] = self.explain(" ".join(x["token"] for x in self.tokens(text) if self._is_word(x)), r["forced_label"])
         return r
 
     # --------------------------------------------------------------- explain

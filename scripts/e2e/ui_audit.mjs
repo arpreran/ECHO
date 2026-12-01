@@ -2,7 +2,8 @@
 import { writeFileSync } from 'node:fs'
 import { launch, OUT } from './cdp.mjs'
 
-const B = 'http://127.0.0.1:8000'
+// Run: node scripts/e2e/ui_audit.mjs   (backend serving the built frontend; Chrome installed; CHROME=... to override)
+const B = process.env.ECHO_URL ?? 'http://127.0.0.1:8000'
 const b = await launch()
 const results = []
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -18,7 +19,8 @@ async function check(name, fn) {
 const ev = (s) => b.eval(s)
 const click = (t, sel) => ev(`__a.click(${JSON.stringify(t)}${sel ? ',' + JSON.stringify(sel) : ''})`)
 const type = (sel, v) => ev(`__a.type(${JSON.stringify(sel)}, ${JSON.stringify(v)})`)
-const has = (t) => ev(`__a.text().includes(${JSON.stringify(t)})`)
+// case-insensitive: eyebrow labels are uppercased by CSS, and innerText returns the rendered case
+const has = (t) => ev(`__a.text().toLowerCase().includes(${JSON.stringify(t.toLowerCase())})`)
 
 await b.viewport(1440, 900)
 
@@ -87,7 +89,7 @@ await check('detector: type, run, result, token inspector, tabs', async () => {
   await click('Detect language'); await b.settle()
   const dom = await ev(`[...document.querySelectorAll('.eyebrow')].find(e=>e.textContent==='Dominant language')?.parentElement.innerText`)
   const tokens = await ev(`document.querySelectorAll('button[aria-pressed]').length`)
-  await ev(`document.querySelectorAll('button[aria-pressed]')[4].click()`); await sleep(200)
+  await ev(`[...document.querySelectorAll('button[aria-pressed]')].find(b => b.textContent === 'meeting').click()`); await sleep(200)
   const insp = await ev(`[...document.querySelectorAll('h3')].find(h=>h.textContent==='Token inspector').closest('section').innerText`)
   const tabs = {}
   for (const t of ['Explanation', 'Token table', 'Probabilities']) { await click(t, '[role=tab]'); await sleep(150); tabs[t] = (await ev(`document.querySelector('[role=tablist]').parentElement.parentElement.innerText`)).length }
@@ -129,7 +131,7 @@ await check('romanized: analyse + compare spellings', async () => {
   const words = await ev(`document.querySelectorAll('table tbody tr').length`)
   await click('Compare spellings', '[role=tab]'); await sleep(150)
   await click('Compare', 'button'); await b.settle()
-  const same = await ev(`__a.text().match(/(\\d+) of (\\d+) positions share a variant key/)?.[0]`)
+  const same = await ev(`__a.text().match(/(\\d+) of (\\d+) positions share a variant key/i)?.[0]`)
   return { pass: words >= 3 && !!same, words, same }
 })
 
@@ -314,4 +316,4 @@ console.log('console errors/warnings:', b.events.console.length, 'exceptions:', 
 for (const e of [...b.events.exceptions, ...b.events.console].slice(0, 15)) console.log(' -', JSON.stringify(e).slice(0, 260))
 for (const e of b.events.http.slice(0, 15)) console.log(' http', e.status, e.url.replace(B, ''), 'on', e.at.replace(B, ''))
 await b.close()
-process.exit(0)
+process.exit(failed.length ? 1 : 0)

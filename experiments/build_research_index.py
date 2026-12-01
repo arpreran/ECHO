@@ -237,6 +237,28 @@ def experiments() -> list[dict]:
             "experiments/sentiment_v2/routing_comparison.py", "current", ["sentiment v1 models", "lid-v1.1", "lid-v2.0"],
             "DravidianCodeMix test (cleaned)", {"routing_acc_v1": r["routing_accuracy_v1"], "routing_acc_v2": r["routing_accuracy_v2"],
                                                 **{f"{k}_macro_f1_{n}": v[n]["pooled"]["macro_f1"] for k, v in r["models"].items() for n in v}})
+    A = RES / "audit"
+    st = rd(A / "lid_stress_test.json")
+    if st:
+        add(A / "lid_stress_test.json", "Audit: LID diagnostic stress test (72 auditor-written inputs)", "Audit",
+            "experiments/audit/lid_stress_test.py", "current", ["lid-v2.0", "lid-v1.1"], "Diagnostic inputs (not a gold set)",
+            {"n": st["n"], "v2_correct": st["v2_correct"], "v2_abstained": st["v2_abstained"], "v1_1_correct": st["v1_correct"],
+             "token_agreement_v1_1_tagger": st["token_agreement_mean_over_7_codemixed"]["v1.1"],
+             "token_agreement_v2_0_tagger": st["token_agreement_mean_over_7_codemixed"]["v2.0"]},
+            "Expected labels written by the auditor; a probe of failure modes, not an accuracy estimate.")
+    vf = rd(A / "verification.json")
+    if vf:
+        add(A / "verification.json", "Audit: deployed models vs registry, prediction reproduction, metric recomputation, leakage", "Audit",
+            "experiments/audit/verify_models_and_results.py", "current", ["all registered models"], "LID v2 test split",
+            {"artifacts_sha_match": str(vf["artifacts"]["all_sha_match"]), "reproduced_predictions": f"{vf['reproduce_stored_predictions']['same_label']}/{vf['reproduce_stored_predictions']['n']}",
+             "metrics_match": str(all(v["match"] for v in vf["metric_recomputation"].values())), "train_test_overlap": vf["integrity"]["train_test_overlap"]})
+    aa = rd(A / "api_audit.json")
+    if aa:
+        add(A / "api_audit.json", "Audit: API endpoints, validation, latency, concurrency, static-file safety", "Audit",
+            "experiments/audit/api_audit.py", "current", ["service"], "-",
+            {"endpoints_ok": aa["summary"]["endpoints_ok"], "validation_ok": aa["summary"]["validation_ok"],
+             "lid_v2_p50_ms": aa["latency_ms"]["lid v2"]["p50"], "cold_start_s": aa["process"].get("cold_start_to_healthy_seconds")}
+            | {k.split("_")[0] + "_clients_rps": v["throughput_rps"] for k, v in aa["concurrency"].items()})
     E.sort(key=lambda e: e["date"], reverse=True)
     return E
 

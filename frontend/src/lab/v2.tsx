@@ -19,7 +19,20 @@ export const STATUS_TONE: Record<string, 'pos' | 'warn' | 'neg' | 'neutral' | 'v
   COMPLETE: 'pos', EXPERIMENTAL: 'warn', PARTIAL: 'violet', PLANNED: 'neutral',
   predicted: 'pos', uncertain: 'warn', insufficient_evidence: 'neutral', unsupported_script: 'neg',
 }
-export const STATUS_LABEL: Record<string, string> = { predicted: 'Confident', uncertain: 'Uncertain — abstained', insufficient_evidence: 'No language evidence', unsupported_script: 'Unsupported script' }
+export const STATUS_LABEL: Record<string, string> = { predicted: 'Accepted', uncertain: 'Uncertain — abstained', insufficient_evidence: 'No language evidence', unsupported_script: 'Unsupported script' }
+
+/** 'predicted' only means "above the validation-chosen abstention threshold" (0.26 for sentences), so the badge
+ *  says Accepted and adds a probability band instead of implying confidence. Rule decisions have no probability. */
+export function probBand(p: number | null | undefined): { label: string; tone: 'pos' | 'cyan' | 'warn' } | null {
+  if (p == null) return null
+  return p >= 0.9 ? { label: 'high probability', tone: 'pos' } : p >= 0.6 ? { label: 'moderate probability', tone: 'cyan' } : { label: 'low probability', tone: 'warn' }
+}
+
+export function DecisionBadge({ status, probability, prefix }: { status: string; probability?: number | null; prefix?: string }) {
+  const band = status === 'predicted' ? probBand(probability) : null
+  const text = status === 'predicted' ? (band ? `Accepted · ${band.label}` : 'Accepted · script rule') : STATUS_LABEL[status] ?? status
+  return <Badge tone={band?.tone ?? STATUS_TONE[status] ?? 'neutral'} dot>{prefix}{text}</Badge>
+}
 
 export function ModuleBadge({ status }: { status: ModuleStatus['status'] }) {
   return <Badge tone={STATUS_TONE[status]} dot>{status.charAt(0) + status.slice(1).toLowerCase()}</Badge>

@@ -86,6 +86,8 @@ Open http://localhost:5173 (landing page) or http://localhost:5173/lab (research
 
 Single-server mode (as in the Docker image): `npm --prefix frontend run build`, then start uvicorn and open http://localhost:8000.
 
+Performance (laptop CPU, measured by `experiments/audit/api_audit.py`): language identification about 5 ms per request, about 200 requests/s on one worker; cold start about 10 s; about 2 GB RAM per worker (the 800k-feature v2 vocabulary). For more concurrent users add `--workers 2`. No GPU is used: every model is a linear classifier.
+
 **Demonstration path:** Research Dashboard → Language Detector (`Yeno hengidiyaa`, `nan`, `ಇವತ್ತು class ತುಂಬಾ boring ide`, `123 !!`) → Code-Mixing Analyzer → Transliteration Studio → Model Benchmarking → Model Registry. Tools accept deep links, e.g. `/lab/language?text=nan%20office%20ge%20hogbeku`.
 
 ## Tests
@@ -94,6 +96,15 @@ Single-server mode (as in the Docker image): `npm --prefix frontend run build`, 
 .venv\Scripts\python -m pytest -c backend\pytest.ini --rootdir backend backend\tests
 npm --prefix frontend test
 npm --prefix frontend run build
+node scripts\e2e\ui_audit.mjs          # end-to-end: 74 interactive browser checks (needs Chrome and the server on :8000 serving the build)
+```
+
+Audit tools (December 2026; results in `experiments/results/audit/`, report in [`docs/AUDIT_2.0.md`](docs/AUDIT_2.0.md)):
+
+```powershell
+.venv\Scripts\python experiments\audit\verify_models_and_results.py   # registry vs disk, prediction reproduction, metric recomputation, leakage
+.venv\Scripts\python experiments\audit\lid_stress_test.py             # 72-item diagnostic LID probe (auditor-written, not a gold set)
+.venv\Scripts\python experiments\audit\api_audit.py                   # endpoints, validation, latency, concurrency, static-file safety
 ```
 
 The NLP tests use the trained models; they include a check that each sentiment explanation exactly reproduces the model score, that token offsets index the original text, that the processed splits are leak-free, and that the v1 API contract is unchanged.

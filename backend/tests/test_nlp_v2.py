@@ -330,3 +330,52 @@ def test_registry_status_fields(client):
     for m in client.get("/api/nlp/registry").json()["models"]:
         assert m["training_status"].startswith("trained in this project")
         assert m["deployment"]
+
+
+# ------------------------------------------------------------ audit regressions (December 2026)
+def test_topics_stopword_only_documents_is_422_not_500(client):
+    r = client.post("/api/nlp/topics", json={"documents": ["the of and", "is a the", "and or", "the the"], "n_topics": 2})
+    assert r.status_code == 422 and "content words" in r.json()["detail"]
+
+
+@pytest.mark.parametrize("method", ["get", "post", "put", "delete"])
+def test_unknown_api_paths_are_404_for_every_method(client, method):
+    for path in ("/api/companion/chat", "/api/nlp/does-not-exist", "/api/x"):
+        assert getattr(client, method)(path).status_code == 404
+
+
+@need_v2
+def test_v2_default_tagger_skips_v2_tagging_but_keeps_decision(client, lid):
+    text = "Naanu office ge hogbeku but meeting ide"
+    full, fast = lid.identify(text), lid.identify(text, tokens=False)
+    for k in ("label", "forced_label", "status", "probability", "probabilities"):
+        assert full[k] == fast[k]
+    assert "tokens" not in fast and fast["explanation"]["features"] == full["explanation"]["features"]
+    r = client.post("/api/nlp/language-identification", json={"text": text, "version": "v2"}).json()
+    assert r["token_tagger"]["id"] == "v1.1" and all("v1.1" in (t["source"] or "") for t in r["tokens"] if t["script"] == "Latin")
+    assert r["token_language_counts"].get("kn", 0) >= 3
+
+
+@need_v2
+@pytest.mark.parametrize("text,lang", [
+    ("Naanu ivattu beligge bega eddu office ge hogi kelasa mugisi sanje mane ge bande.", "kn"),
+    ("Naan inniki kaalaila seekiram ezhunthu office ku poitu saayangalam veetukku vanthen.", "ta"),
+    ("Njan innu raavile neerathe ezhunnettu officil poyi vaikunneram veetil thirichu vannu.", "ml"),
+    ("Nenu ivvala podduna tvaraga lechi office ki velli saayantram intiki vachanu.", "te"),
+    ("The meeting was postponed because the manager is travelling.", "en"),
+    ("ನಾನು ಮನೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ", "kn"), ("நான் வீட்டுக்கு போகிறேன்", "ta"), ("ഞാൻ വീട്ടിൽ പോകുന്നു", "ml"), ("నేను ఇంటికి వెళ్తున్నాను", "te"),
+])
+def test_lid_regression_long_and_native(lid, text, lang):
+    """Regression guard from the audit's diagnostic set (auditor-written; not training data, not a benchmark)."""
+    assert lid.identify(text, explain=False, tokens=False)["label"] == lang
+
+
+def test_registry_artifacts_match_disk():
+    import hashlib
+    reg = json.loads((MODELS_DIR / "registry.json").read_text(encoding="utf-8"))
+    root = MODELS_DIR.parent
+    for m in reg["models"]:
+        for a in m["artifacts"]:
+            p = root / a["path"]
+            assert p.exists(), a["path"]
+            assert hashlib.sha256(p.read_bytes()).hexdigest()[:16] == a["sha256_16"], a["path"]
