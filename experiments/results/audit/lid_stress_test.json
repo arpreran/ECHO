@@ -1,0 +1,2695 @@
+{
+ "note": [
+  "",
+  "A DIAGNOSTIC probe, not a gold test set: the inputs and their expected labels were written by the auditor",
+  "(the user's examples plus additional ones), not by annotators, and are not used for training or tuning.",
+  "Expected label for a code-mixed sentence = its Indic matrix language. 'ambiguous' items accept any Indic"
+ ],
+ "n": 72,
+ "v2_correct": 62,
+ "v1_correct": 64,
+ "v2_abstained": 9,
+ "failures": {
+  "abstained (best guess wrong)": 4,
+  "English over-prediction": 1,
+  "Dravidian confusion te->ta": 1,
+  "abstained (best guess correct)": 3,
+  "Dravidian confusion ta->ml": 1
+ },
+ "by_category": {
+  "romanized short sentence": {
+   "n": 19,
+   "v2_correct": 17,
+   "v2_abstained": 1,
+   "v1_correct": 19
+  },
+  "romanized short / informal": {
+   "n": 12,
+   "v2_correct": 10,
+   "v2_abstained": 2,
+   "v1_correct": 9
+  },
+  "english": {
+   "n": 5,
+   "v2_correct": 5,
+   "v2_abstained": 0,
+   "v1_correct": 5
+  },
+  "code-mixed": {
+   "n": 10,
+   "v2_correct": 8,
+   "v2_abstained": 0,
+   "v1_correct": 8
+  },
+  "romanized long": {
+   "n": 4,
+   "v2_correct": 4,
+   "v2_abstained": 0,
+   "v1_correct": 4
+  },
+  "spelling variant": {
+   "n": 8,
+   "v2_correct": 5,
+   "v2_abstained": 3,
+   "v1_correct": 6
+  },
+  "english short": {
+   "n": 2,
+   "v2_correct": 1,
+   "v2_abstained": 1,
+   "v1_correct": 1
+  },
+  "native script": {
+   "n": 4,
+   "v2_correct": 4,
+   "v2_abstained": 0,
+   "v1_correct": 4
+  },
+  "mixed script": {
+   "n": 4,
+   "v2_correct": 4,
+   "v2_abstained": 0,
+   "v1_correct": 4
+  },
+  "ambiguous single word": {
+   "n": 4,
+   "v2_correct": 4,
+   "v2_abstained": 2,
+   "v1_correct": 4
+  }
+ },
+ "by_expected_language": {
+  "kn": {
+   "n": 17,
+   "v2_correct": 17,
+   "v1_correct": 17
+  },
+  "ta": {
+   "n": 16,
+   "v2_correct": 12,
+   "v1_correct": 12
+  },
+  "ml": {
+   "n": 14,
+   "v2_correct": 12,
+   "v1_correct": 13
+  },
+  "te": {
+   "n": 14,
+   "v2_correct": 11,
+   "v1_correct": 12
+  },
+  "en": {
+   "n": 7,
+   "v2_correct": 6,
+   "v1_correct": 6
+  },
+  "ambiguous": {
+   "n": 4,
+   "v2_correct": 4,
+   "v1_correct": 4
+  }
+ },
+ "token_agreement_mean_over_7_codemixed": {
+  "v1.1": 0.745,
+  "v2.0": 0.829
+ },
+ "rows": [
+  {
+   "category": "romanized short sentence",
+   "text": "Naanu manege hoguttiddene.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9994,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naanu",
+     "kn"
+    ],
+    [
+     "manege",
+     "kn"
+    ],
+    [
+     "hoguttiddene",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Naanu office ge hogbeku.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9988,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9315,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naanu",
+     "kn"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "ge",
+     "kn"
+    ],
+    [
+     "hogbeku",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Hegiddiya?",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9774,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9184,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Hegiddiya",
+     "kn"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Yen madthidiya?",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9223,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.834,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Yen",
+     "en"
+    ],
+    [
+     "madthidiya",
+     "kn"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Ivattu college ide.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.957,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9983,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Ivattu",
+     "kn"
+    ],
+    [
+     "college",
+     "kn"
+    ],
+    [
+     "ide",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Naan veetukku poren.",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.8514,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.9782,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naan",
+     "ta"
+    ],
+    [
+     "veetukku",
+     "ta"
+    ],
+    [
+     "poren",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Enna panra?",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9998,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.9502,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Enna",
+     "ta"
+    ],
+    [
+     "panra",
+     "ta"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Saptiya?",
+   "expected": "ta",
+   "v2_label": "uncertain",
+   "v2_forced": "kn",
+   "v2_status": "uncertain",
+   "v2_probability": 0.3519,
+   "v2_correct": false,
+   "failure": "abstained (best guess wrong)",
+   "v1_label": "other_indic",
+   "v1_confidence": 0.7455,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "Saptiya",
+     "other_indic"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Naan nalla irukken.",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9998,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.997,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naan",
+     "ta"
+    ],
+    [
+     "nalla",
+     "ta"
+    ],
+    [
+     "irukken",
+     "ta"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Njan veettil pokunnu.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9999,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9999,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Njan",
+     "ml"
+    ],
+    [
+     "veettil",
+     "ml"
+    ],
+    [
+     "pokunnu",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Sughamano?",
+   "expected": "ml",
+   "v2_label": "uncertain",
+   "v2_forced": "other_indic",
+   "v2_status": "uncertain",
+   "v2_probability": 0.4506,
+   "v2_correct": false,
+   "failure": "abstained (best guess wrong)",
+   "v1_label": "ml",
+   "v1_confidence": 0.2933,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Sughamano",
+     "en"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Enikku manassilayi.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9999,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9991,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Enikku",
+     "ml"
+    ],
+    [
+     "manassilayi",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Nenu intiki velthunnanu.",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.9985,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.9218,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Nenu",
+     "te"
+    ],
+    [
+     "intiki",
+     "te"
+    ],
+    [
+     "velthunnanu",
+     "te"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Ela unnav?",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.675,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.3716,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Ela",
+     "en"
+    ],
+    [
+     "unnav",
+     "te"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Naku ardham ayyindi.",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.9963,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.9993,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naku",
+     "te"
+    ],
+    [
+     "ardham",
+     "te"
+    ],
+    [
+     "ayyindi",
+     "te"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "english",
+   "text": "I am going home.",
+   "expected": "en",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "en",
+   "v1_confidence": 0.8718,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "I",
+     "en"
+    ],
+    [
+     "am",
+     "en"
+    ],
+    [
+     "going",
+     "en"
+    ],
+    [
+     "home",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "english",
+   "text": "What are you doing?",
+   "expected": "en",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "en",
+   "v1_confidence": 0.9981,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "What",
+     "en"
+    ],
+    [
+     "are",
+     "en"
+    ],
+    [
+     "you",
+     "en"
+    ],
+    [
+     "doing",
+     "en"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "english",
+   "text": "I have an examination tomorrow.",
+   "expected": "en",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "en",
+   "v1_confidence": 0.9662,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "I",
+     "en"
+    ],
+    [
+     "have",
+     "en"
+    ],
+    [
+     "an",
+     "en"
+    ],
+    [
+     "examination",
+     "en"
+    ],
+    [
+     "tomorrow",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Naanu office ge hogbeku but meeting ide.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9879,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9517,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naanu",
+     "kn"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "ge",
+     "kn"
+    ],
+    [
+     "hogbeku",
+     "kn"
+    ],
+    [
+     "but",
+     "en"
+    ],
+    [
+     "meeting",
+     "en"
+    ],
+    [
+     "ide",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 1.0,
+   "token_errors_v1.1": [],
+   "token_agreement_v2.0": 0.857,
+   "token_errors_v2.0": [
+    [
+     "Naanu",
+     "kn",
+     "ml"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Naan college ku poren but today holiday.",
+   "expected": "ta",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 0.8406,
+   "v2_correct": false,
+   "failure": "English over-prediction",
+   "v1_label": "other_indic",
+   "v1_confidence": 0.4922,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "Naan",
+     "other_indic"
+    ],
+    [
+     "college",
+     "other_indic"
+    ],
+    [
+     "ku",
+     "en"
+    ],
+    [
+     "poren",
+     "other_indic"
+    ],
+    [
+     "but",
+     "en"
+    ],
+    [
+     "today",
+     "en"
+    ],
+    [
+     "holiday",
+     "other_indic"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 0.286,
+   "token_errors_v1.1": [
+    [
+     "Naan",
+     "ta",
+     "other_indic"
+    ],
+    [
+     "college",
+     "en",
+     "other_indic"
+    ],
+    [
+     "ku",
+     "ta",
+     "en"
+    ],
+    [
+     "poren",
+     "ta",
+     "other_indic"
+    ],
+    [
+     "holiday",
+     "en",
+     "other_indic"
+    ]
+   ],
+   "token_agreement_v2.0": 0.571,
+   "token_errors_v2.0": [
+    [
+     "Naan",
+     "ta",
+     "other_indic"
+    ],
+    [
+     "ku",
+     "ta",
+     "te"
+    ],
+    [
+     "poren",
+     "ta",
+     "other_indic"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Njan office-il aanu but work illa.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9597,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9818,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Njan",
+     "ml"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "-",
+     "univ"
+    ],
+    [
+     "il",
+     "ml"
+    ],
+    [
+     "aanu",
+     "ml"
+    ],
+    [
+     "but",
+     "en"
+    ],
+    [
+     "work",
+     "en"
+    ],
+    [
+     "illa",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 1.0,
+   "token_errors_v1.1": [],
+   "token_agreement_v2.0": 1.0,
+   "token_errors_v2.0": []
+  },
+  {
+   "category": "code-mixed",
+   "text": "Nenu college ki vellali but class ledu.",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.8846,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.5902,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "Nenu",
+     "ml"
+    ],
+    [
+     "college",
+     "en"
+    ],
+    [
+     "ki",
+     "en"
+    ],
+    [
+     "vellali",
+     "ml"
+    ],
+    [
+     "but",
+     "en"
+    ],
+    [
+     "class",
+     "en"
+    ],
+    [
+     "ledu",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 0.429,
+   "token_errors_v1.1": [
+    [
+     "Nenu",
+     "te",
+     "ml"
+    ],
+    [
+     "ki",
+     "te",
+     "en"
+    ],
+    [
+     "vellali",
+     "te",
+     "ml"
+    ],
+    [
+     "ledu",
+     "te",
+     "ml"
+    ]
+   ],
+   "token_agreement_v2.0": 1.0,
+   "token_errors_v2.0": []
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Ninna hesaru enu?",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9802,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9409,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Ninna",
+     "kn"
+    ],
+    [
+     "hesaru",
+     "kn"
+    ],
+    [
+     "enu",
+     "kn"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Nanage gottilla.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.997,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.8955,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Nanage",
+     "kn"
+    ],
+    [
+     "gottilla",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Oota aaytha?",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.7603,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.3528,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Oota",
+     "kn"
+    ],
+    [
+     "aaytha",
+     "kn"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Swalpa adjust maadi.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.5179,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9071,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Swalpa",
+     "kn"
+    ],
+    [
+     "adjust",
+     "en"
+    ],
+    [
+     "maadi",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized long",
+   "text": "Naanu ivattu beligge bega eddu office ge hogi kelasa mugisi sanje mane ge bande.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.994,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naanu",
+     "kn"
+    ],
+    [
+     "ivattu",
+     "kn"
+    ],
+    [
+     "beligge",
+     "kn"
+    ],
+    [
+     "bega",
+     "kn"
+    ],
+    [
+     "eddu",
+     "kn"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "ge",
+     "kn"
+    ],
+    [
+     "hogi",
+     "kn"
+    ],
+    [
+     "kelasa",
+     "kn"
+    ],
+    [
+     "mugisi",
+     "kn"
+    ],
+    [
+     "sanje",
+     "kn"
+    ],
+    [
+     "mane",
+     "kn"
+    ],
+    [
+     "ge",
+     "kn"
+    ],
+    [
+     "bande",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "hegidiyaaa",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.8151,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.7085,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "hegidiyaaa",
+     "kn"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "yenu madtha idiya",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.999,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9515,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "yenu",
+     "kn"
+    ],
+    [
+     "madtha",
+     "kn"
+    ],
+    [
+     "idiya",
+     "kn"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Unga peru enna?",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9985,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.9155,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Unga",
+     "ta"
+    ],
+    [
+     "peru",
+     "ta"
+    ],
+    [
+     "enna",
+     "ta"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Romba nandri.",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9999,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.53,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Romba",
+     "en"
+    ],
+    [
+     "nandri",
+     "ta"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Enna aachu?",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9899,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9004,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "Enna",
+     "ml"
+    ],
+    [
+     "aachu",
+     "ml"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Naalaikku paakkalaam.",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9998,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.9973,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naalaikku",
+     "ta"
+    ],
+    [
+     "paakkalaam",
+     "ta"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized long",
+   "text": "Naan inniki kaalaila seekiram ezhunthu office ku poitu saayangalam veetukku vanthen.",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.9913,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naan",
+     "ta"
+    ],
+    [
+     "inniki",
+     "en"
+    ],
+    [
+     "kaalaila",
+     "ta"
+    ],
+    [
+     "seekiram",
+     "ta"
+    ],
+    [
+     "ezhunthu",
+     "ta"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "ku",
+     "ta"
+    ],
+    [
+     "poitu",
+     "ta"
+    ],
+    [
+     "saayangalam",
+     "ta"
+    ],
+    [
+     "veetukku",
+     "ta"
+    ],
+    [
+     "vanthen",
+     "ta"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "enna panrey",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.9589,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.7508,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "enna",
+     "ta"
+    ],
+    [
+     "panrey",
+     "ta"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "saapteeya",
+   "expected": "ta",
+   "v2_label": "uncertain",
+   "v2_forced": "other_indic",
+   "v2_status": "uncertain",
+   "v2_probability": 0.256,
+   "v2_correct": false,
+   "failure": "abstained (best guess wrong)",
+   "v1_label": "te",
+   "v1_confidence": 0.6887,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "saapteeya",
+     "te"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Ente peru Arun aanu.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9775,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9977,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Ente",
+     "ml"
+    ],
+    [
+     "peru",
+     "ml"
+    ],
+    [
+     "Arun",
+     "ml"
+    ],
+    [
+     "aanu",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Ningal evide aanu?",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9985,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.997,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Ningal",
+     "ml"
+    ],
+    [
+     "evide",
+     "ml"
+    ],
+    [
+     "aanu",
+     "ml"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Enthu patti?",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9088,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.4984,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "Enthu",
+     "ta"
+    ],
+    [
+     "patti",
+     "ta"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Kurachu kazhinju varam.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9999,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9974,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Kurachu",
+     "ml"
+    ],
+    [
+     "kazhinju",
+     "ml"
+    ],
+    [
+     "varam",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized long",
+   "text": "Njan innu raavile neerathe ezhunnettu officil poyi vaikunneram veetil thirichu vannu.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.9994,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Njan",
+     "ml"
+    ],
+    [
+     "innu",
+     "ml"
+    ],
+    [
+     "raavile",
+     "ml"
+    ],
+    [
+     "neerathe",
+     "ml"
+    ],
+    [
+     "ezhunnettu",
+     "ml"
+    ],
+    [
+     "officil",
+     "ml"
+    ],
+    [
+     "poyi",
+     "ml"
+    ],
+    [
+     "vaikunneram",
+     "ml"
+    ],
+    [
+     "veetil",
+     "ml"
+    ],
+    [
+     "thirichu",
+     "ml"
+    ],
+    [
+     "vannu",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "sugamano",
+   "expected": "ml",
+   "v2_label": "uncertain",
+   "v2_forced": "other_indic",
+   "v2_status": "uncertain",
+   "v2_probability": 0.2961,
+   "v2_correct": false,
+   "failure": "abstained (best guess wrong)",
+   "v1_label": "ml",
+   "v1_confidence": 0.2803,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "sugamano",
+     "en"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "manasilaayi",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.9927,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.8702,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "manasilaayi",
+     "ml"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Meeru ela unnaru?",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.8271,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.9637,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Meeru",
+     "te"
+    ],
+    [
+     "ela",
+     "en"
+    ],
+    [
+     "unnaru",
+     "te"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Naa peru Ravi.",
+   "expected": "te",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.8379,
+   "v2_correct": false,
+   "failure": "Dravidian confusion te->ta",
+   "v1_label": "te",
+   "v1_confidence": 0.7732,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Naa",
+     "te"
+    ],
+    [
+     "peru",
+     "te"
+    ],
+    [
+     "Ravi",
+     "te"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short / informal",
+   "text": "Emi chestunnav?",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.9956,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.9854,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Emi",
+     "en"
+    ],
+    [
+     "chestunnav",
+     "te"
+    ],
+    [
+     "?",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized short sentence",
+   "text": "Repu kaluddam.",
+   "expected": "te",
+   "v2_label": "uncertain",
+   "v2_forced": "te",
+   "v2_status": "uncertain",
+   "v2_probability": 0.2756,
+   "v2_correct": false,
+   "failure": "abstained (best guess correct)",
+   "v1_label": "te",
+   "v1_confidence": 0.8277,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Repu",
+     "te"
+    ],
+    [
+     "kaluddam",
+     "te"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "romanized long",
+   "text": "Nenu ivvala podduna tvaraga lechi office ki velli saayantram intiki vachanu.",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.996,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.9715,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Nenu",
+     "te"
+    ],
+    [
+     "ivvala",
+     "te"
+    ],
+    [
+     "podduna",
+     "te"
+    ],
+    [
+     "tvaraga",
+     "te"
+    ],
+    [
+     "lechi",
+     "te"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "ki",
+     "te"
+    ],
+    [
+     "velli",
+     "te"
+    ],
+    [
+     "saayantram",
+     "te"
+    ],
+    [
+     "intiki",
+     "te"
+    ],
+    [
+     "vachanu",
+     "te"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "ela unnavu ra",
+   "expected": "te",
+   "v2_label": "uncertain",
+   "v2_forced": "te",
+   "v2_status": "uncertain",
+   "v2_probability": 0.3677,
+   "v2_correct": false,
+   "failure": "abstained (best guess correct)",
+   "v1_label": "ml",
+   "v1_confidence": 0.5009,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "ela",
+     "en"
+    ],
+    [
+     "unnavu",
+     "ml"
+    ],
+    [
+     "ra",
+     "en"
+    ]
+   ]
+  },
+  {
+   "category": "spelling variant",
+   "text": "ardham ayindi",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.9917,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.9967,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "ardham",
+     "te"
+    ],
+    [
+     "ayindi",
+     "te"
+    ]
+   ]
+  },
+  {
+   "category": "english",
+   "text": "See you tomorrow at the station.",
+   "expected": "en",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "en",
+   "v1_confidence": 0.9976,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "See",
+     "en"
+    ],
+    [
+     "you",
+     "en"
+    ],
+    [
+     "tomorrow",
+     "en"
+    ],
+    [
+     "at",
+     "en"
+    ],
+    [
+     "the",
+     "en"
+    ],
+    [
+     "station",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "english short",
+   "text": "thanks",
+   "expected": "en",
+   "v2_label": "uncertain",
+   "v2_forced": "en",
+   "v2_status": "uncertain",
+   "v2_probability": 0.4578,
+   "v2_correct": false,
+   "failure": "abstained (best guess correct)",
+   "v1_label": "en",
+   "v1_confidence": 0.5067,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "thanks",
+     "en"
+    ]
+   ]
+  },
+  {
+   "category": "english short",
+   "text": "ok bye",
+   "expected": "en",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 0.559,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.731,
+   "v1_correct": false,
+   "tokens_v11": [
+    [
+     "ok",
+     "en"
+    ],
+    [
+     "bye",
+     "kn"
+    ]
+   ]
+  },
+  {
+   "category": "english",
+   "text": "The meeting was postponed because the manager is travelling.",
+   "expected": "en",
+   "v2_label": "en",
+   "v2_forced": "en",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "en",
+   "v1_confidence": 0.9979,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "The",
+     "en"
+    ],
+    [
+     "meeting",
+     "en"
+    ],
+    [
+     "was",
+     "en"
+    ],
+    [
+     "postponed",
+     "en"
+    ],
+    [
+     "because",
+     "en"
+    ],
+    [
+     "the",
+     "en"
+    ],
+    [
+     "manager",
+     "en"
+    ],
+    [
+     "is",
+     "en"
+    ],
+    [
+     "travelling",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "native script",
+   "text": "ನಾನು ಮನೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 1.0,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "ನಾನು",
+     "kn"
+    ],
+    [
+     "ಮನೆಗೆ",
+     "kn"
+    ],
+    [
+     "ಹೋಗುತ್ತಿದ್ದೇನೆ",
+     "kn"
+    ]
+   ]
+  },
+  {
+   "category": "native script",
+   "text": "நான் வீட்டுக்கு போகிறேன்",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 1.0,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "நான்",
+     "ta"
+    ],
+    [
+     "வீட்டுக்கு",
+     "ta"
+    ],
+    [
+     "போகிறேன்",
+     "ta"
+    ]
+   ]
+  },
+  {
+   "category": "native script",
+   "text": "ഞാൻ വീട്ടിൽ പോകുന്നു",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 1.0,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "ഞാൻ",
+     "ml"
+    ],
+    [
+     "വീട്ടിൽ",
+     "ml"
+    ],
+    [
+     "പോകുന്നു",
+     "ml"
+    ]
+   ]
+  },
+  {
+   "category": "native script",
+   "text": "నేను ఇంటికి వెళ్తున్నాను",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 1.0,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "నేను",
+     "te"
+    ],
+    [
+     "ఇంటికి",
+     "te"
+    ],
+    [
+     "వెళ్తున్నాను",
+     "te"
+    ]
+   ]
+  },
+  {
+   "category": "mixed script",
+   "text": "ನಾನು office ಗೆ ಹೋಗಬೇಕು",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": null,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "ನಾನು",
+     "kn"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "ಗೆ",
+     "kn"
+    ],
+    [
+     "ಹೋಗಬೇಕು",
+     "kn"
+    ]
+   ]
+  },
+  {
+   "category": "mixed script",
+   "text": "நான் college போறேன்",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": null,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "நான்",
+     "ta"
+    ],
+    [
+     "college",
+     "en"
+    ],
+    [
+     "போறேன்",
+     "ta"
+    ]
+   ]
+  },
+  {
+   "category": "mixed script",
+   "text": "ഞാൻ office-ൽ ആണ്",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": null,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "ഞാൻ",
+     "ml"
+    ],
+    [
+     "office",
+     "en"
+    ],
+    [
+     "-",
+     "univ"
+    ],
+    [
+     "ൽ",
+     "ml"
+    ],
+    [
+     "ആണ്",
+     "ml"
+    ]
+   ]
+  },
+  {
+   "category": "mixed script",
+   "text": "నేను college కి వెళ్ళాలి",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": null,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": null,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "నేను",
+     "te"
+    ],
+    [
+     "college",
+     "en"
+    ],
+    [
+     "కి",
+     "te"
+    ],
+    [
+     "వెళ్ళాలి",
+     "te"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Meeting cancel aaytu, so naanu mane ge hogtini.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9342,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.7616,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Meeting",
+     "en"
+    ],
+    [
+     "cancel",
+     "en"
+    ],
+    [
+     "aaytu",
+     "kn"
+    ],
+    [
+     ",",
+     "univ"
+    ],
+    [
+     "so",
+     "en"
+    ],
+    [
+     "naanu",
+     "kn"
+    ],
+    [
+     "mane",
+     "kn"
+    ],
+    [
+     "ge",
+     "kn"
+    ],
+    [
+     "hogtini",
+     "kn"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 1.0,
+   "token_errors_v1.1": [],
+   "token_agreement_v2.0": 0.875,
+   "token_errors_v2.0": [
+    [
+     "naanu",
+     "kn",
+     "ml"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Exam ku padikkanum but mood illa.",
+   "expected": "ta",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.4943,
+   "v2_correct": false,
+   "failure": "Dravidian confusion ta->ml",
+   "v1_label": "ta",
+   "v1_confidence": 0.8932,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Exam",
+     "en"
+    ],
+    [
+     "ku",
+     "ml"
+    ],
+    [
+     "padikkanum",
+     "ml"
+    ],
+    [
+     "but",
+     "en"
+    ],
+    [
+     "mood",
+     "en"
+    ],
+    [
+     "illa",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 0.5,
+   "token_errors_v1.1": [
+    [
+     "ku",
+     "ta",
+     "ml"
+    ],
+    [
+     "padikkanum",
+     "ta",
+     "ml"
+    ],
+    [
+     "illa",
+     "ta",
+     "ml"
+    ]
+   ],
+   "token_agreement_v2.0": 0.5,
+   "token_errors_v2.0": [
+    [
+     "ku",
+     "ta",
+     "te"
+    ],
+    [
+     "padikkanum",
+     "ta",
+     "ml"
+    ],
+    [
+     "illa",
+     "ta",
+     "ml"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Bus miss aayi, ini late aakum.",
+   "expected": "ml",
+   "v2_label": "ml",
+   "v2_forced": "ml",
+   "v2_status": "predicted",
+   "v2_probability": 0.5538,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ml",
+   "v1_confidence": 0.8053,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Bus",
+     "en"
+    ],
+    [
+     "miss",
+     "en"
+    ],
+    [
+     "aayi",
+     "ml"
+    ],
+    [
+     ",",
+     "univ"
+    ],
+    [
+     "ini",
+     "ml"
+    ],
+    [
+     "late",
+     "en"
+    ],
+    [
+     "aakum",
+     "ml"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Traffic chala undi, late avthundi.",
+   "expected": "te",
+   "v2_label": "te",
+   "v2_forced": "te",
+   "v2_status": "predicted",
+   "v2_probability": 0.8265,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "te",
+   "v1_confidence": 0.8146,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Traffic",
+     "en"
+    ],
+    [
+     "chala",
+     "te"
+    ],
+    [
+     "undi",
+     "te"
+    ],
+    [
+     ",",
+     "univ"
+    ],
+    [
+     "late",
+     "en"
+    ],
+    [
+     "avthundi",
+     "te"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ],
+   "token_agreement_v1.1": 1.0,
+   "token_errors_v1.1": [],
+   "token_agreement_v2.0": 1.0,
+   "token_errors_v2.0": []
+  },
+  {
+   "category": "code-mixed",
+   "text": "Movie thumba chennagide, must watch.",
+   "expected": "kn",
+   "v2_label": "kn",
+   "v2_forced": "kn",
+   "v2_status": "predicted",
+   "v2_probability": 0.9994,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.9714,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Movie",
+     "en"
+    ],
+    [
+     "thumba",
+     "en"
+    ],
+    [
+     "chennagide",
+     "kn"
+    ],
+    [
+     ",",
+     "univ"
+    ],
+    [
+     "must",
+     "en"
+    ],
+    [
+     "watch",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "code-mixed",
+   "text": "Trailer semma mass, waiting for the movie.",
+   "expected": "ta",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 1.0,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.9933,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "Trailer",
+     "en"
+    ],
+    [
+     "semma",
+     "ta"
+    ],
+    [
+     "mass",
+     "en"
+    ],
+    [
+     ",",
+     "univ"
+    ],
+    [
+     "waiting",
+     "en"
+    ],
+    [
+     "for",
+     "en"
+    ],
+    [
+     "the",
+     "ta"
+    ],
+    [
+     "movie",
+     "en"
+    ],
+    [
+     ".",
+     "univ"
+    ]
+   ]
+  },
+  {
+   "category": "ambiguous single word",
+   "text": "nan",
+   "expected": "ambiguous",
+   "v2_label": "uncertain",
+   "v2_forced": "ta",
+   "v2_status": "uncertain",
+   "v2_probability": 0.3112,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "other_indic",
+   "v1_confidence": 0.9506,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "nan",
+     "other_indic"
+    ]
+   ]
+  },
+  {
+   "category": "ambiguous single word",
+   "text": "illa",
+   "expected": "ambiguous",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.5271,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "kn",
+   "v1_confidence": 0.7883,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "illa",
+     "kn"
+    ]
+   ]
+  },
+  {
+   "category": "ambiguous single word",
+   "text": "amma",
+   "expected": "ambiguous",
+   "v2_label": "ta",
+   "v2_forced": "ta",
+   "v2_status": "predicted",
+   "v2_probability": 0.6996,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "ta",
+   "v1_confidence": 0.3097,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "amma",
+     "ta"
+    ]
+   ]
+  },
+  {
+   "category": "ambiguous single word",
+   "text": "ra",
+   "expected": "ambiguous",
+   "v2_label": "uncertain",
+   "v2_forced": "ta",
+   "v2_status": "uncertain",
+   "v2_probability": 0.3149,
+   "v2_correct": true,
+   "failure": null,
+   "v1_label": "other_indic",
+   "v1_confidence": 0.3812,
+   "v1_correct": true,
+   "tokens_v11": [
+    [
+     "ra",
+     "other_indic"
+    ]
+   ]
+  }
+ ],
+ "seconds": 1.9
+}
