@@ -102,14 +102,15 @@ class NLPService:
             for k, v in (t.probabilities or {}).items():
                 kk = _v1_label_to_v2(k)
                 alts[kk] = alts.get(kk, 0.0) + v
-            alt_list = sorted(((k, v) for k, v in alts.items() if k != lab), key=lambda kv: -kv[1])[:2]
             latin = t.script == "Latin" and lab not in ("univ", "other")
             out.append({"token": t.token, "start": m.start(), "end": m.end(), "script": t.script, "label": lab,
                         "probability": t.confidence if latin else None,
                         "probability_type": "heuristic (v1.1 context decoder; not calibrated)" if latin else (
                             "none (rule)" if lab not in ("univ", "other") else None),
                         "uncertain": bool(t.uncertain) and lab != "univ",
-                        "alternatives": [{"label": k, "probability": round(v, 4)} for k, v in alt_list],
+                        # The v1.1 decoder returns one decision, not ranked alternatives; the unconstrained
+                        # word-model distribution is reported separately (word_model_probabilities).
+                        "alternatives": [],
                         "source": "v1.1 word-model + sentence-context decoder" if latin else (
                             "unicode-script" if lab not in ("univ", "other") else "token-type"),
                         "word_model_probabilities": {k: round(v, 4) for k, v in alts.items()} if t.probabilities else None})
@@ -336,3 +337,9 @@ class NLPService:
         rp = RESULTS_DIR / "sentiment_v2" / "routing_comparison.json"
         return {"transliteration": tl,
                 "sentiment_routing": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else None}
+
+    def research_file(self, name: str) -> dict:
+        p = RESULTS_DIR / name
+        if not p.exists():
+            raise NotReady(f"{name} missing: run experiments/build_research_index.py")
+        return json.loads(p.read_text(encoding="utf-8"))

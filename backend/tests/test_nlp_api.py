@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(not (MODELS_DIR / "sentiment" / "kn_logreg.jobli
 
 @pytest.fixture(scope="module")
 def client(tmp_path_factory):
-    s = Settings(database_path=str(tmp_path_factory.mktemp("db") / "n.sqlite3"))
+    s = Settings()
     with TestClient(create_app(s)) as c:
         yield c
 

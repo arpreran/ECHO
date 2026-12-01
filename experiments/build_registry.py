@@ -72,7 +72,7 @@ def main() -> None:
     corr = rd(RES / "lid_v2" / "v1_metrics_corrected.json") or {}
     models.append({
         "id": "lid-v1.1", "task": "Language identification (sentence + word)", "version": "1.1",
-        "status": "retained (default for /language-identification v1, Companion tagging, sentiment features)",
+        "status": "served (default for the v1 API, the default token tagger and sentiment features)",
         "architecture": "Sentence: char_wb 1-4-gram TF-IDF + multinomial Logistic Regression; word: char_wb 1-5-gram "
                         "TF-IDF + LR; sentence-context word decoding; short-input fusion",
         "classes": v11.get("classes"), "languages": "en + 12 romanized South Asian languages; native scripts by rule",
@@ -110,8 +110,9 @@ def main() -> None:
             "architecture": f"Sentence: {sm.get('feature')} TF-IDF fusion + {sm.get('classifier')} "
                             f"(hyperparameter {sm.get('hyperparameter')}), temperature scaling T={sm.get('temperature')}, "
                             f"abstention thresholds {sm.get('thresholds')}; word: {wm.get('feature')} + "
-                            f"{wm.get('classifier')}; token posterior = word x sentence context (lambda "
-                            f"{sm.get('context_lambda')})",
+                            f"{wm.get('classifier')}; v2 token posterior = word x sentence context (lambda "
+                            f"{sm.get('context_lambda')}) x English-lexicon factor (beta {sm.get('english_lexicon_beta')}). "
+                            f"Deployed default token tagger: the v1.1 decoder mapped to v2 labels (v2 tagger selectable).",
             "classes": sm.get("classes"), "languages": "en, kn, ta, ml, te, other_indic (+ uncertain / unknown decisions)",
             "training_data": "Clean romanized training sentences (Dakshina, DravidianCodeMix, Tatoeba) + AUGMENTED "
                              "1-3-word windows (parent-traceable) + human-attested lexicon words",
@@ -175,6 +176,12 @@ def main() -> None:
             "training_data": "LID v2 training split sentences", "artifacts": [{"path": rel(p), "sha256_16": sha(p)}
                                                                               for p in sorted(tm_dir.glob("*.json"))],
             "evaluation": [], "limitations": ["Unsupervised modules: no labelled evaluation data."]})
+    for m in models:
+        m["training_status"] = "trained in this project (no downloaded pretrained weights)"
+        m["evaluation_status"] = (f"evaluated on held-out data ({len(m['evaluation'])} result sets)" if m["evaluation"]
+                                  else "not evaluated (no labelled data)")
+        m["deployment"] = ("deployed" if m["status"].startswith("served") else
+                           "historical baseline, not served" if m["status"].startswith("historical") else m["status"])
     reg = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "generator": "experiments/build_registry.py",
            "models": models}
     (MODELS / "registry.json").write_text(json.dumps(reg, indent=1, ensure_ascii=False, default=str), encoding="utf-8")

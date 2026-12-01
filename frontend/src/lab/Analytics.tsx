@@ -9,7 +9,7 @@ import { ConfusionMatrix } from './shared'
 const LN: Record<string, string> = { kn: 'Kannada', ta: 'Tamil', ml: 'Malayalam' }
 const CONFIGS = ['word', 'char', 'word+char', 'word+char+norm', 'word+char+lang', 'word+char+norm+lang']
 
-export function Analytics() {
+export function Analytics({ embedded = false }: { embedded?: boolean }) {
   const r = useAsync(() => api.nlp.results())
   const [kind, setKind] = useState<'logreg' | 'linear_svm'>('logreg')
   if (r.loading) return <Loading />
@@ -33,20 +33,20 @@ export function Analytics() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Research Analytics" title="Experiment results">
+      {!embedded && <PageHeader eyebrow="Research Analytics" title="Experiment results">
         All numbers are read from <code className="font-mono">experiments/results/*.json</code>, produced by the training scripts with seed {sent.seed}. Test splits were used once,
         after hyper-parameters were selected on dev. Confidence intervals come from 1,000 paired bootstrap resamples of the test set.
-      </PageHeader>
+      </PageHeader>}
 
       <Panel title="Romanized language identification: ECHO LID vs off-the-shelf langid.py" eyebrow="sentence-level accuracy by test source">
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <div className="h-64"><ResponsiveContainer><BarChart data={lidSources} margin={{ left: -8 }}>
             <CartesianGrid {...chartGrid} /><XAxis dataKey="source" {...chartAxis} /><YAxis domain={[0, 1]} {...chartAxis} />
             <Tooltip {...chartTooltip} formatter={(v: number) => `${(v * 100).toFixed(1)}%`} /><Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="ECHO LID" fill="#22d3ee" radius={[4, 4, 0, 0]} /><Bar dataKey="langid.py" fill="#64748b" radius={[4, 4, 0, 0]} />
+            <Bar isAnimationActive={false} dataKey="ECHO LID" fill="#22d3ee" radius={[4, 4, 0, 0]} /><Bar isAnimationActive={false} dataKey="langid.py" fill="#64748b" radius={[4, 4, 0, 0]} />
           </BarChart></ResponsiveContainer></div>
           <div className="space-y-2 text-sm">
-            <p className="text-fog">Overall: ECHO LID <b className="text-white">{(lid.sentence_model.test_overall.accuracy * 100).toFixed(1)}%</b> accuracy (macro-F1 {lid.sentence_model.test_overall.macro_f1.toFixed(3)}) vs langid.py <b className="text-white">{(lid.langid_baseline.test_overall.accuracy * 100).toFixed(1)}%</b> on n={lid.sentence_model.test_overall.n.toLocaleString()}.</p>
+            <p className="text-fog">Overall: ECHO LID <b className="text-snow">{(lid.sentence_model.test_overall.accuracy * 100).toFixed(1)}%</b> accuracy (macro-F1 {lid.sentence_model.test_overall.macro_f1.toFixed(3)}) vs langid.py <b className="text-snow">{(lid.langid_baseline.test_overall.accuracy * 100).toFixed(1)}%</b> on n={lid.sentence_model.test_overall.n.toLocaleString()}.</p>
             <p className="text-xs text-mist">langid.py has no Romanized Indic classes: it labels such text as English or another Latin-script language, so its 0% on Dakshina and DravidianCodeMix is structural, not a tuning problem.</p>
             <p className="text-xs text-mist">Word-level LID (held-out dictionary words): accuracy {(lid.word_model.test.accuracy * 100).toFixed(1)}%, macro-F1 {lid.word_model.test.macro_f1.toFixed(3)}; {lid.word_data.ambiguous_train_strings.toLocaleString()} training strings are attested in more than one language.</p>
           </div>
@@ -58,7 +58,7 @@ export function Analytics() {
           <div className="h-56"><ResponsiveContainer><BarChart data={lengths} margin={{ left: -8 }}>
             <CartesianGrid {...chartGrid} /><XAxis dataKey="bucket" {...chartAxis} /><YAxis domain={[0, 1]} {...chartAxis} />
             <Tooltip {...chartTooltip} formatter={(v: number, _n, p) => [`${(v * 100).toFixed(1)}% (n=${p.payload.n})`, 'accuracy']} />
-            <Bar dataKey="accuracy" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+            <Bar isAnimationActive={false} dataKey="accuracy" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
           </BarChart></ResponsiveContainer></div>
           <p className="text-xs text-mist">Short chat-like inputs are the hardest case and the main limitation for conversational use.</p>
         </Panel>
@@ -71,8 +71,8 @@ export function Analytics() {
         <div className="h-80"><ResponsiveContainer><BarChart data={ablation} margin={{ left: -8 }}>
           <CartesianGrid {...chartGrid} /><XAxis dataKey="lang" {...chartAxis} /><YAxis domain={[0, 0.9]} {...chartAxis} />
           <Tooltip {...chartTooltip} formatter={(v: number) => v.toFixed(4)} /><Legend wrapperStyle={{ fontSize: 11 }} />
-          <Bar dataKey="majority" fill="#334155" radius={[3, 3, 0, 0]} />
-          {CONFIGS.map((c, i) => <Bar key={c} dataKey={c} fill={SERIES[i]} radius={[3, 3, 0, 0]} />)}
+          <Bar isAnimationActive={false} dataKey="majority" fill="#334155" radius={[3, 3, 0, 0]} />
+          {CONFIGS.map((c, i) => <Bar isAnimationActive={false} key={c} dataKey={c} fill={SERIES[i]} radius={[3, 3, 0, 0]} />)}
         </BarChart></ResponsiveContainer></div>
         <SignificanceTable sent={sent} kind={kind} />
       </Panel>
@@ -82,7 +82,7 @@ export function Analytics() {
           <div className="h-60"><ResponsiveContainer><BarChart data={byType} margin={{ left: -8 }}>
             <CartesianGrid {...chartGrid} /><XAxis dataKey="lang" {...chartAxis} /><YAxis domain={[0, 1]} {...chartAxis} />
             <Tooltip {...chartTooltip} formatter={(v: number) => v?.toFixed(4)} /><Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="romanized" fill="#a5b4fc" /><Bar dataKey="native" fill="#22d3ee" /><Bar dataKey="mixed_script" fill="#8b5cf6" />
+            <Bar isAnimationActive={false} dataKey="romanized" fill="#a5b4fc" /><Bar isAnimationActive={false} dataKey="native" fill="#22d3ee" /><Bar isAnimationActive={false} dataKey="mixed_script" fill="#8b5cf6" />
           </BarChart></ResponsiveContainer></div>
           <p className="text-xs text-mist">Native-script Kannada has few examples, which explains its low score; small subsets have wide uncertainty.</p>
         </Panel>

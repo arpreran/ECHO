@@ -20,7 +20,7 @@ need_tl = pytest.mark.skipif(not HAS_TL, reason="transliteration models not trai
 
 @pytest.fixture(scope="module")
 def client(tmp_path_factory):
-    s = Settings(database_path=str(tmp_path_factory.mktemp("db") / "v2.sqlite3"))
+    s = Settings()
     with TestClient(create_app(s)) as c:
         yield c
 
@@ -295,3 +295,38 @@ def test_original_artifacts_retained():
     for f in ("lid/word_lid.joblib", "lid/sentence_lid.joblib", "sentiment/kn_logreg.joblib",
               "lid_v2/baselines/v1_0_5class/sentence_lid.joblib"):
         assert (MODELS_DIR / f).exists(), f
+
+
+# ------------------------------------------------------------ product scope (Companion removed)
+def test_health_has_no_companion(client):
+    h = client.get("/api/health").json()
+    assert h["status"] == "ok" and "companion" not in h and h["nlp_lab"]["lid_v2_ready"] in (True, False)
+    assert "version" in h and "started_at" in h
+
+
+def test_companion_api_is_gone(client):
+    for path in ("/api/companion/status", "/api/companion/conversations", "/api/companion/chat"):
+        assert client.get(path).status_code in (404, 405)
+
+
+def test_research_indexes(client):
+    inv = client.get("/api/nlp/datasets/inventory")
+    if inv.status_code == 503:
+        pytest.skip("research index not built")
+    d = inv.json()
+    ids = {x["id"] for x in d["sources"] + d["derived"]}
+    assert {"dakshina", "dravidiancodemix", "lid_v2_sentences", "gold_lid_v2"} <= ids
+    for s in d["sources"]:
+        assert s["licence"]
+    gold = next(x for x in d["derived"] if x["id"] == "gold_lid_v2")
+    assert "PENDING" in gold["quality_status"] or gold["rows"]
+    ex = client.get("/api/nlp/experiments").json()["experiments"]
+    assert ex and all(e["source"] and e["date"] and e["script"] for e in ex)
+    dates = [e["date"] for e in ex]
+    assert dates == sorted(dates, reverse=True)
+
+
+def test_registry_status_fields(client):
+    for m in client.get("/api/nlp/registry").json()["models"]:
+        assert m["training_status"].startswith("trained in this project")
+        assert m["deployment"]

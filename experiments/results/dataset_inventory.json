@@ -1,0 +1,426 @@
+{
+ "generated_at": "2026-12-01T21:45:24",
+ "generator": "experiments/build_research_index.py",
+ "manifest": "datasets/processed/lid_v2/manifest.json",
+ "sources": [
+  {
+   "id": "dakshina",
+   "name": "Dakshina v1.0",
+   "kind": "source",
+   "licence": "CC BY-SA 4.0",
+   "url": "https://github.com/google-research-datasets/dakshina",
+   "citation": "Roark et al. (2020), LREC",
+   "languages": [
+    "kn",
+    "ta",
+    "ml",
+    "te",
+    "bn",
+    "gu",
+    "hi",
+    "mr",
+    "pa",
+    "sd",
+    "si",
+    "ur"
+   ],
+   "used_for": "LID sentences (native + romanized), word lexicons, transliteration",
+   "annotation": "Human romanizations (crowd-sourced) of native Wikipedia text",
+   "checksum": "83530bec211893d9df429298f42e63c350c25ad56f9f5172f85edb0575ee5b03"
+  },
+  {
+   "id": "aksharantar",
+   "name": "Aksharantar",
+   "kind": "source",
+   "licence": "CC BY (manually collected), CC0 (mined)",
+   "url": "https://huggingface.co/datasets/ai4bharat/Aksharantar",
+   "citation": "Madhani et al. (2023), Findings of EMNLP",
+   "languages": [
+    "kn",
+    "ta",
+    "ml",
+    "te"
+   ],
+   "used_for": "Word-level LID pool; secondary transliteration test",
+   "annotation": "Mixed: manually collected and machine-mined pairs (flagged per row)",
+   "checksum": "revision e418c1fc928d9f5393af33268472cf20c1891be8"
+  },
+  {
+   "id": "dravidiancodemix",
+   "name": "DravidianCodeMix-2020",
+   "kind": "source",
+   "licence": "CC BY 4.0",
+   "url": "https://zenodo.org/record/4750858",
+   "citation": "Chakravarthi et al. (2022), Language Resources and Evaluation",
+   "languages": [
+    "kn",
+    "ta",
+    "ml"
+   ],
+   "used_for": "Sentiment (3 classes); informal romanized LID sentences",
+   "annotation": "Human sentiment labels; language label = source thread, not the text",
+   "sentiment_cleaning": {
+    "kn": {
+     "input": 7671,
+     "after_label_filter": 5844,
+     "conflicting_duplicates_removed": 48,
+     "within_split_duplicates_removed": 184,
+     "cross_split_leakage_removed": 36,
+     "final": 5576,
+     "final_by_split": {
+      "train": 4462,
+      "test": 561,
+      "dev": 553
+     }
+    },
+    "ml": {
+     "input": 19616,
+     "after_label_filter": 17009,
+     "conflicting_duplicates_removed": 133,
+     "within_split_duplicates_removed": 441,
+     "cross_split_leakage_removed": 249,
+     "final": 16186,
+     "final_by_split": {
+      "train": 13054,
+      "dev": 1577,
+      "test": 1555
+     }
+    },
+    "ta": {
+     "input": 44020,
+     "after_label_filter": 37005,
+     "conflicting_duplicates_removed": 48,
+     "within_split_duplicates_removed": 226,
+     "cross_split_leakage_removed": 106,
+     "final": 36625,
+     "final_by_split": {
+      "train": 29364,
+      "dev": 3642,
+      "test": 3619
+     }
+    }
+   },
+   "sentiment_label_distribution": {
+    "kn/dev": {
+     "positive": 319,
+     "negative": 157,
+     "neutral": 77
+    },
+    "kn/test": {
+     "positive": 336,
+     "negative": 142,
+     "neutral": 83
+    },
+    "kn/train": {
+     "positive": 2628,
+     "negative": 1179,
+     "neutral": 655
+    },
+    "ml/dev": {
+     "positive": 731,
+     "neutral": 605,
+     "negative": 241
+    },
+    "ml/test": {
+     "positive": 712,
+     "neutral": 581,
+     "negative": 262
+    },
+    "ml/train": {
+     "positive": 6181,
+     "neutral": 4909,
+     "negative": 1964
+    },
+    "ta/dev": {
+     "positive": 2409,
+     "neutral": 716,
+     "negative": 517
+    },
+    "ta/test": {
+     "positive": 2456,
+     "neutral": 619,
+     "negative": 544
+    },
+    "ta/train": {
+     "positive": 19724,
+     "neutral": 5497,
+     "negative": 4143
+    }
+   }
+  },
+  {
+   "id": "tatoeba",
+   "name": "Tatoeba English sentences",
+   "kind": "source",
+   "licence": "CC BY 2.0 FR",
+   "url": "https://tatoeba.org/en/downloads",
+   "citation": "Tatoeba Project",
+   "languages": [
+    "en"
+   ],
+   "used_for": "English LID class; English reference lexicon",
+   "annotation": "Community-contributed sentences",
+   "checksum": "f634eaaf26623c2a2e170be2dae54b18388479311ae8619d04889df4e5d021f3"
+  }
+ ],
+ "derived": [
+  {
+   "id": "lid_v2_sentences",
+   "name": "LID v2 sentences",
+   "kind": "processed",
+   "file": "datasets/processed/lid_v2/sentences.jsonl.gz",
+   "rows": 364247,
+   "labels": [
+    "en",
+    "kn",
+    "ta",
+    "ml",
+    "te",
+    "other_indic"
+   ],
+   "split_by_label": {
+    "test": {
+     "en": 4497,
+     "kn": 10595,
+     "ml": 11577,
+     "other_indic": 78994,
+     "ta": 14001,
+     "te": 9884
+    },
+    "train": {
+     "en": 53993,
+     "kn": 13993,
+     "ml": 22867,
+     "other_indic": 71462,
+     "ta": 42198,
+     "te": 8933
+    },
+    "val": {
+     "en": 2999,
+     "kn": 1563,
+     "ml": 2675,
+     "other_indic": 7951,
+     "ta": 5063,
+     "te": 1002
+    }
+   },
+   "source_by_form": {
+    "dakshina": {
+     "mixed_script": 2570,
+     "native": 116525,
+     "romanized": 118826
+    },
+    "dravidiancodemix": {
+     "mixed_script": 6104,
+     "native": 11874,
+     "romanized": 46859
+    },
+    "tatoeba": {
+     "romanized": 61489
+    }
+   },
+   "source_by_split": {
+    "dakshina": {
+     "test": 118665,
+     "train": 107410,
+     "val": 11846
+    },
+    "dravidiancodemix": {
+     "test": 6386,
+     "train": 52043,
+     "val": 6408
+    },
+    "tatoeba": {
+     "test": 4497,
+     "train": 53993,
+     "val": 2999
+    }
+   },
+   "length_buckets": {
+    "test": {
+     "1": 3544,
+     "16+": 36817,
+     "2-3": 11149,
+     "4-7": 27259,
+     "8-15": 50779
+    },
+    "train": {
+     "1": 3519,
+     "16+": 40195,
+     "2-3": 12437,
+     "4-7": 72641,
+     "8-15": 84654
+    },
+    "val": {
+     "1": 386,
+     "16+": 4358,
+     "2-3": 1272,
+     "4-7": 6751,
+     "8-15": 8486
+    }
+   },
+   "clean_vs_flagged": {
+    "test": {
+     "clean": 126978,
+     "flagged": 2570
+    },
+    "train": {
+     "clean": 208516,
+     "flagged": 4930
+    },
+    "val": {
+     "clean": 20666,
+     "flagged": 587
+    }
+   },
+   "quality_flags": {
+    "english_lexicon_only": 4653,
+    "mostly_english_lexicon": 22111,
+    "capitalised_fragment": 3694,
+    "no_latin_words": 27
+   },
+   "dedup": {
+    "cross_language_conflict_rows_removed": 91,
+    "cross_language_conflict_keys": 34,
+    "val_removed_seen_in_train": 348,
+    "test_removed_seen_in_train_or_val": 1096,
+    "within_split_duplicates_removed_train": 1608,
+    "within_split_duplicates_removed_test": 240,
+    "within_split_duplicates_removed_val": 21
+   },
+   "annotation": "Upstream labels; quality flags computed by rule",
+   "quality_status": "Cleaned and leakage-checked (no normalised-key overlap between splits)"
+  },
+  {
+   "id": "lid_v2_words",
+   "name": "LID v2 words",
+   "kind": "processed",
+   "file": "datasets/processed/lid_v2/words.jsonl.gz",
+   "rows": 1415885,
+   "split_by_label": {
+    "test": {
+     "en": 3720,
+     "kn": 8798,
+     "ml": 9978,
+     "multi-label": 3548,
+     "other_indic": 52987,
+     "ta": 8998,
+     "te": 7518
+    },
+    "train": {
+     "en": 17101,
+     "kn": 188034,
+     "ml": 195569,
+     "multi-label": 55585,
+     "other_indic": 355818,
+     "ta": 212821,
+     "te": 215169
+    },
+    "val": {
+     "en": 3491,
+     "kn": 6218,
+     "ml": 6770,
+     "multi-label": 900,
+     "other_indic": 47748,
+     "ta": 8145,
+     "te": 6969
+    }
+   },
+   "sources": {
+    "dakshina-lexicon": 712505,
+    "aksharantar-Existing": 23813,
+    "tatoeba-vocab": 35760,
+    "aksharantar-Samanantar": 68249,
+    "aksharantar-IndicCorp": 609986,
+    "aksharantar-AK-Freq": 14679,
+    "aksharantar-Wikidata": 640,
+    "aksharantar-AK-NEI": 1181,
+    "aksharantar-AK-NEF": 818
+   },
+   "attestation": {
+    "human-attested": 778855,
+    "machine-mined only": 637030
+   },
+   "ambiguous_strings": 60033,
+   "annotation": "Upstream lexicon labels",
+   "quality_status": "One split per string (test > val > train); multi-language strings marked ambiguous"
+  },
+  {
+   "id": "spelling_variants",
+   "name": "Spelling variants (test)",
+   "kind": "augmented",
+   "file": "datasets/processed/lid_v2/spelling_variants_test.jsonl.gz",
+   "rows": 2000,
+   "labels_count": {
+    "en": 400,
+    "kn": 400,
+    "ta": 400,
+    "ml": 400,
+    "te": 400
+   },
+   "annotation": "AUGMENTED: rule-generated perturbations of test sentences, each traceable to its parent",
+   "quality_status": "Synthetic; not natural spelling variation"
+  },
+  {
+   "id": "codemix_synthetic",
+   "name": "Synthetic code-mixed tokens (test)",
+   "kind": "synthetic",
+   "file": "datasets/processed/lid_v2/codemix_synthetic_test.jsonl.gz",
+   "rows": 4000,
+   "tokens": 34883,
+   "token_labels": {
+    "kn": 5999,
+    "en": 10452,
+    "en_or_loan": 1553,
+    "ta": 5925,
+    "ml": 5381,
+    "te": 5573
+   },
+   "annotation": "SYNTHETIC: gold token labels by construction (English words inserted)",
+   "quality_status": "Synthetic; not human-annotated"
+  },
+  {
+   "id": "translit_lexicons",
+   "name": "Transliteration lexicons (Dakshina)",
+   "kind": "processed",
+   "rows": 282220,
+   "by_language_split": {
+    "kn": {
+     "train": 50624,
+     "dev": 5027,
+     "test": 5047
+    },
+    "ta": {
+     "train": 68218,
+     "dev": 6827,
+     "test": 6864
+    },
+    "ml": {
+     "train": 58382,
+     "dev": 5641,
+     "test": 5610
+    },
+    "te": {
+     "train": 58550,
+     "dev": 5683,
+     "test": 5747
+    }
+   },
+   "annotation": "Human-attested romanizations of native words",
+   "quality_status": "Upstream splits, disjoint by native word"
+  },
+  {
+   "id": "gold_lid_v2",
+   "name": "LID gold set (human annotation)",
+   "kind": "gold",
+   "rows": 0,
+   "annotation": "Two independent annotators + adjudication (guidelines in datasets/gold/lid_v2)",
+   "quality_status": "PENDING: annotation not carried out; no gold results exist",
+   "files": [
+    "ANNOTATION_GUIDELINES.md",
+    "SAMPLING_AND_IAA.md",
+    "gold_item.schema.json"
+   ]
+  }
+ ]
+}

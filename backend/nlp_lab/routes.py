@@ -227,3 +227,15 @@ def inference_log(request: Request, n: int = Query(100, ge=1, le=500)):
 def research_v2(request: Request):
     """Evaluation files of the NLP Lab 2.0 modules other than LID (read from experiments/results)."""
     return nlp(request).research_v2()
+
+
+@router.get("/datasets/inventory")
+def datasets_inventory(request: Request):
+    """Dataset inventory: sources, licences, sizes, splits, class distributions, quality and annotation status."""
+    return guard(nlp(request).research_file, "dataset_inventory.json")
+
+
+@router.get("/experiments")
+def experiments(request: Request):
+    """Experiment history: every experiment output file with date, script, models and headline metrics."""
+    return guard(nlp(request).research_file, "experiment_index.json")

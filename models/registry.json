@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-01T21:37:05",
+ "generated_at": "2026-12-01T22:08:38",
  "generator": "experiments/build_registry.py",
  "models": [
   {
    "id": "lid-v1.1",
    "task": "Language identification (sentence + word)",
    "version": "1.1",
-   "status": "retained (default for /language-identification v1, Companion tagging, sentiment features)",
+   "status": "served (default for the v1 API, the default token tagger and sentiment features)",
    "architecture": "Sentence: char_wb 1-4-gram TF-IDF + multinomial Logistic Regression; word: char_wb 1-5-gram TF-IDF + LR; sentence-context word decoding; short-input fusion",
    "classes": [
     "en",
@@ -125,7 +125,10 @@
    "limitations": [
     "13 fine classes; merged to the v2 label space for comparison.",
     "No abstention threshold tuned on validation data; single words are always flagged uncertain."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (7 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "lid-v1.0",
@@ -233,14 +236,17 @@
    ],
    "limitations": [
     "Cannot output Telugu; Devanagari-script native text is mapped to hi."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (7 result sets)",
+   "deployment": "historical baseline, not served"
   },
   {
    "id": "lid-v2.0",
    "task": "Language identification (sentence, abstaining) + token tagging",
    "version": "2.0",
    "status": "served by /language-identification with version=v2 and all NLP Lab 2.0 pages",
-   "architecture": "Sentence: char26+word12 TF-IDF fusion + complement_nb (hyperparameter 0.03), temperature scaling T=1.5102, abstention thresholds {'short': 0.509, 'long': 0.2599}; word: char15 + linear_svm; token posterior = word x sentence context (lambda 0.3)",
+   "architecture": "Sentence: char26+word12 TF-IDF fusion + complement_nb (hyperparameter 0.03), temperature scaling T=1.5102, abstention thresholds {'short': 0.509, 'long': 0.2599}; word: char15 + linear_svm; v2 token posterior = word x sentence context (lambda 0.3) x English-lexicon factor (beta 100.0). Deployed default token tagger: the v1.1 decoder mapped to v2 labels (v2 tagger selectable).",
    "classes": [
     "en",
     "kn",
@@ -414,7 +420,10 @@
     "Token probabilities are heuristic; token accuracy is measured on synthetic data only.",
     "Telugu training data is formal (Dakshina) only.",
     "Isolated-word model is weak on common English words (hash-split word data); an English-lexicon factor compensates in sentences."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (6 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "sentiment-kn_linear_svm",
@@ -449,7 +458,10 @@
    ],
    "limitations": [
     "Uses LID v1.1 tags for its language features; not retrained for LID v2."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (1 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "sentiment-kn_logreg",
@@ -484,7 +496,10 @@
    ],
    "limitations": [
     "Uses LID v1.1 tags for its language features; not retrained for LID v2."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (1 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "sentiment-ml_linear_svm",
@@ -519,7 +534,10 @@
    ],
    "limitations": [
     "Uses LID v1.1 tags for its language features; not retrained for LID v2."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (1 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "sentiment-ml_logreg",
@@ -554,7 +572,10 @@
    ],
    "limitations": [
     "Uses LID v1.1 tags for its language features; not retrained for LID v2."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (1 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "sentiment-ta_linear_svm",
@@ -589,7 +610,10 @@
    ],
    "limitations": [
     "Uses LID v1.1 tags for its language features; not retrained for LID v2."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (1 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "sentiment-ta_logreg",
@@ -624,7 +648,10 @@
    ],
    "limitations": [
     "Uses LID v1.1 tags for its language features; not retrained for LID v2."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (1 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "translit-kn-v1",
@@ -667,7 +694,10 @@
    "limitations": [
     "Context-free, word by word.",
     "Scores are beam scores, not probabilities."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (2 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "translit-ml-v1",
@@ -710,7 +740,10 @@
    "limitations": [
     "Context-free, word by word.",
     "Scores are beam scores, not probabilities."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (2 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "translit-ta-v1",
@@ -753,7 +786,10 @@
    "limitations": [
     "Context-free, word by word.",
     "Scores are beam scores, not probabilities."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (2 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "translit-te-v1",
@@ -796,7 +832,10 @@
    "limitations": [
     "Context-free, word by word.",
     "Scores are beam scores, not probabilities."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "evaluated on held-out data (2 result sets)",
+   "deployment": "deployed"
   },
   {
    "id": "textmine-resources-v1",
@@ -818,7 +857,10 @@
    "evaluation": [],
    "limitations": [
     "Unsupervised modules: no labelled evaluation data."
-   ]
+   ],
+   "training_status": "trained in this project (no downloaded pretrained weights)",
+   "evaluation_status": "not evaluated (no labelled data)",
+   "deployment": "deployed"
   }
  ]
 }

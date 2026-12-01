@@ -1,66 +1,75 @@
 @import "tailwindcss";
 
-/* ECHO design tokens: obsidian / midnight navy, electric cyan, restrained violet. */
+/* ECHO design system — graphite surfaces, fine borders, restrained violet accent, cyan for data.
+   Legacy token names (ink-*, line, mist, fog, cyan-glow, violet-glow) are kept and remapped so every
+   component speaks the same palette. */
 @theme {
-  --color-ink-950: #05070d;
-  --color-ink-900: #080b14;
-  --color-ink-850: #0b1020;
-  --color-ink-800: #0f1629;
-  --color-ink-700: #172036;
-  --color-ink-600: #222d47;
-  --color-line: rgb(148 163 184 / 0.12);
-  --color-line-strong: rgb(148 163 184 / 0.22);
+  --color-ink-950: #08080a;   /* app background */
+  --color-ink-900: #0c0c0f;   /* sidebar, inputs */
+  --color-ink-850: #111114;   /* cards */
+  --color-ink-800: #16161a;   /* raised / hover */
+  --color-ink-700: #1d1d22;
+  --color-ink-600: #27272d;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
   --color-cyan-glow: #22d3ee;
   --color-cyan-soft: #67e8f9;
-  --color-violet-glow: #8b5cf6;
-  --color-mist: #94a3b8;
-  --color-fog: #cbd5e1;
-  --color-pos: #34d399;
-  --color-neg: #fb7185;
-  --color-neu: #a5b4fc;
-  --color-warn: #fbbf24;
+  --color-violet-glow: #7c6cf6;
+  --color-violet-soft: #a89bff;
+  --color-mist: #85858f;      /* tertiary text */
+  --color-fog: #b8b8c1;       /* secondary text */
+  --color-snow: #ededf0;      /* primary text */
+  --color-pos: #3ecf8e;
+  --color-neg: #f87171;
+  --color-neu: #93a4ff;
+  --color-warn: #f5b14c;
 
-  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Sans Gujarati", "Noto Sans Sinhala", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gurmukhi", "Noto Sans Gujarati", "Noto Sans Sinhala", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  --shadow-glow: 0 0 0 1px rgb(34 211 238 / 0.25), 0 8px 40px -12px rgb(34 211 238 / 0.35);
-  --shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -24px rgb(0 0 0 / 0.8);
+  --shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 48px -12px rgb(0 0 0 / 0.8);
+
+  --animate-enter: enter 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  @keyframes enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
 }
 
 html, body, #root { min-height: 100%; }
+html { color-scheme: dark; }
 body {
   margin: 0;
   background: var(--color-ink-950);
   color: var(--color-fog);
   font-family: var(--font-sans);
+  font-size: 14px;
+  font-feature-settings: "cv11", "ss01", "ss03";
   -webkit-font-smoothing: antialiased;
 }
+/* A single, very faint top light; no decorative gradients elsewhere. */
 body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgb(34 211 238 / 0.07), transparent 60%),
-    radial-gradient(900px 600px at 110% 10%, rgb(139 92 246 / 0.07), transparent 60%),
-    linear-gradient(180deg, #05070d 0%, #070b16 50%, #05070d 100%);
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 380px at 50% -160px, rgb(124 108 246 / 0.07), transparent 70%);
 }
+::selection { background: rgb(124 108 246 / 0.35); color: #fff; }
 
 @layer components {
-  .glass {
-    background: linear-gradient(180deg, rgb(15 22 41 / 0.72), rgb(8 11 20 / 0.72));
-    border: 1px solid var(--color-line);
-    box-shadow: var(--shadow-panel);
-    backdrop-filter: blur(14px);
-  }
-  .panel {
-    background: rgb(11 16 32 / 0.85);
-    border: 1px solid var(--color-line);
-    box-shadow: var(--shadow-panel);
-  }
-  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.18em] text-mist; }
-  .h-display { font-family: var(--font-display); letter-spacing: -0.02em; }
-  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow/60 focus-visible:ring-offset-0; }
+  .panel { background: var(--color-ink-850); border: 1px solid var(--color-line); box-shadow: var(--shadow-panel); }
+  .glass { background: var(--color-ink-850); border: 1px solid var(--color-line); box-shadow: var(--shadow-panel); }
+  .eyebrow { @apply font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-mist; }
+  .h-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-violet-glow/70 focus-visible:ring-offset-0; }
   .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-ink-600) transparent; }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-ink-800) 0%, var(--color-ink-700) 50%, var(--color-ink-800) 100%);
+    background-size: 200% 100%; animation: var(--animate-shimmer); border-radius: 6px;
+  }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .table-pro { @apply w-full border-collapse text-left text-[12.5px]; }
+  .table-pro thead th { @apply sticky top-0 z-[1] border-b border-line bg-ink-850 px-3 py-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-mist; }
+  .table-pro tbody td { @apply border-b border-line/70 px-3 py-2 align-top; }
+  .table-pro tbody tr:hover td { @apply bg-white/[0.015]; }
+  .kbd { @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line-strong bg-ink-800 px-1 font-mono text-[10px] text-fog; }
 }
-
-::selection { background: rgb(34 211 238 / 0.3); color: white; }

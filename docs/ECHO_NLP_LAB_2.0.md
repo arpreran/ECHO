@@ -1,5 +1,9 @@
 # ECHO NLP Lab 2.0 — Architecture, Methodology and Status
 
+**Product scope (December 2026):** ECHO is exclusively a multilingual NLP research platform — *ECHO, Multilingual
+Intelligence Research Lab*. The former conversational ECHO Companion (chat, voice, conversation history, memories,
+external chat providers and its SQLite store) was removed from the application; see §10.
+
 ECHO NLP Lab 2.0 extends the existing ECHO NLP Lab (v1.1, commit `fde4874`) into a multilingual NLP research
 platform for **Kannada (kn), Tamil (ta), Malayalam (ml), Telugu (te) and English (en)**, plus **Other Indic** and
 **Uncertain / Unknown** decisions, in native script, romanized (Latin) script and mixed scripts.
@@ -13,7 +17,7 @@ All numbers are in [`RESULTS_2.0.md`](RESULTS_2.0.md), which is generated from t
 |---|---|
 | v1.1 LID models (`models/lid/`), sentiment models (`models/sentiment/`), DravidianCodeMix raw data | LID v2.0 (`models/lid_v2/v2.0/`), v1.0 baseline snapshot (`models/lid_v2/baselines/`) |
 | Response contracts of every existing endpoint (v1 is the default) | `version`/`lid_version` request fields, 13 new endpoints |
-| ECHO Companion (it still tags messages with LID v1.1) | Transliteration (`models/transliteration/v1/`), text-mining resources (`models/textmine/v1/`) |
+| — | Transliteration (`models/transliteration/v1/`), text-mining resources (`models/textmine/v1/`) |
 | Historical results in `experiments/results/*.json`, `first_run/`, `final_run/` | `experiments/results/lid_v2/`, `transliteration/`, `sentiment_v2/`, `models/registry.json` |
 
 Rollback: the `lid-v2` branch holds the pre-release checkpoint (`92626d9`); the v1 API path never loads v2 code paths.
@@ -195,3 +199,24 @@ npm --prefix frontend run dev          # second terminal; open http://localhost:
 ```
 Demonstration path: Overview (module status) → Language Detector (try `Yeno hengidiyaa`, `nan`, `ನಾನು office ಗೆ
 ಹೋಗಬೇಕು`, `123 !!`) → Code-Mixing Analyzer → Transliteration Studio → Model Benchmarking → Model Registry.
+
+## 10. Companion removal and frontend redesign (product direction change)
+
+**Removed** (after a dependency check: no NLP module referenced any of it): `backend/companion/` (chat/voice providers,
+conversation service, routes), `backend/database/` (SQLite conversations, messages, preferences, memories; used only by
+the Companion), `backend/tests/test_companion.py`, provider settings in `backend/app/config.py`, the `/api/companion/*`
+endpoints, `frontend/src/companion/*`, `components/Orb.tsx`, `lib/audio.ts`, Companion types and calls in `lib/api.ts`,
+and the `framer-motion` and `python-multipart` dependencies. Old `/companion` URLs redirect to `/lab`.
+
+**Kept:** every NLP engine, model, dataset and result. The language-identification engine had been shared one way
+(the Companion called it); nothing in the NLP Lab depended on the Companion. The local files `database/echo.sqlite3`
+(past chat history) and `backend/.env` (provider keys) are no longer read; they were left on disk for the owner to
+delete.
+
+**Frontend:** a new design system (graphite surfaces, fine borders, Inter + JetBrains Mono, violet accent), an
+application shell with a collapsible grouped sidebar, breadcrumbs, a Ctrl/⌘ K command palette and a live system-status
+popover, route-level code splitting (initial bundle about 300 kB; charts load only on research pages), cached metadata
+requests, deep links (`?text=`), and redesigned pages: Research Dashboard, Language Detector (annotated text + token
+inspector), Romanized Language Lab (analysis + spelling comparison), Code-Mixing Analyzer (token timeline), Transliteration
+Studio (split panel), Model Registry with detail pages, Benchmarking Center, Dataset Explorer, Experiment History.
+Emotion, NER and POS have no pages because they are not implemented.

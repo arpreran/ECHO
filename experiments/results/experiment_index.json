@@ -1,0 +1,615 @@
+{
+ "generated_at": "2026-12-01T21:45:24",
+ "generator": "experiments/build_research_index.py",
+ "experiments": [
+  {
+   "id": "experiments/results/lid_v2/comparison_report.json",
+   "title": "Old vs new LID: v1.0 / v1.1 / langid / v2.0 on the cleaned test split",
+   "category": "LID evaluation",
+   "date": "2026-12-01T21:34",
+   "script": "experiments/lid_v2/compare_report.py",
+   "status": "current",
+   "models": [
+    "v1.0",
+    "v1.1",
+    "langid",
+    "v2.0"
+   ],
+   "dataset": "LID v2 test (129,548 sentences)",
+   "metrics": {
+    "v1.0_accuracy_all": 0.6697,
+    "v1.1_accuracy_all": 0.9827,
+    "langid_accuracy_all": 0.4907,
+    "v2.0_accuracy_all": 0.9816,
+    "v1.0_macro_f1_romanized_clean": 0.6495,
+    "v1.1_macro_f1_romanized_clean": 0.9649,
+    "langid_macro_f1_romanized_clean": 0.0801,
+    "v2.0_macro_f1_romanized_clean": 0.9638
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/comparison_report.json",
+   "bytes": 68394
+  },
+  {
+   "id": "experiments/results/sentiment_v2/routing_comparison.json",
+   "title": "Sentiment with LID v1.1 vs v2.0 routing",
+   "category": "Sentiment",
+   "date": "2026-12-01T21:33",
+   "script": "experiments/sentiment_v2/routing_comparison.py",
+   "status": "current",
+   "models": [
+    "sentiment v1 models",
+    "lid-v1.1",
+    "lid-v2.0"
+   ],
+   "dataset": "DravidianCodeMix test (cleaned)",
+   "metrics": {
+    "routing_acc_v1": 0.958,
+    "routing_acc_v2": 0.9421,
+    "logreg_macro_f1_oracle": 0.6776,
+    "logreg_macro_f1_lid_v1": 0.6672,
+    "logreg_macro_f1_lid_v2": 0.6659,
+    "linear_svm_macro_f1_oracle": 0.6792,
+    "linear_svm_macro_f1_lid_v1": 0.6714,
+    "linear_svm_macro_f1_lid_v2": 0.6677
+   },
+   "note": "",
+   "source": "experiments/results/sentiment_v2/routing_comparison.json",
+   "bytes": 5256
+  },
+  {
+   "id": "experiments/results/lid_v2/train/latency_v2.0.json",
+   "title": "LID v2 latency",
+   "category": "LID evaluation",
+   "date": "2026-12-01T21:13",
+   "script": "experiments/lid_v2/train_v2.py predict-test",
+   "status": "current",
+   "models": [
+    "lid-v2.0"
+   ],
+   "dataset": "LID v2 validation",
+   "metrics": {
+    "batch_ms_per_text": 0.243,
+    "batch_size": 2000,
+    "single_request_ms_p50": 11.12,
+    "single_request_ms_p95": 28.95,
+    "single_n": 300
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/latency_v2.0.json",
+   "bytes": 235
+  },
+  {
+   "id": "experiments/results/lid_v2/train/context_lambda.json",
+   "title": "Token context weight lambda / English factor beta",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T21:11",
+   "script": "experiments/lid_v2/train_v2.py tune-context",
+   "status": "current",
+   "models": [
+    "lid-v2.0"
+   ],
+   "dataset": "LID v2 validation",
+   "metrics": {
+    "selected_lambda": 0.3,
+    "selected_beta": 100.0,
+    "grid_points": 42
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/context_lambda.json",
+   "bytes": 4067
+  },
+  {
+   "id": "experiments/results/lid_v2/train/final_word.json",
+   "title": "Word model benchmark (with English augmentation)",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T21:09",
+   "script": "experiments/lid_v2/train_v2.py word",
+   "status": "current",
+   "models": [
+    "lid-v2.0"
+   ],
+   "dataset": "LID v2 validation",
+   "metrics": {
+    "logreg_val_macro_f1": 0.6749,
+    "linear_svm_val_macro_f1": 0.6806,
+    "complement_nb_val_macro_f1": 0.6222
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/final_word.json",
+   "bytes": 3304
+  },
+  {
+   "id": "experiments/results/lid_v2/train/final_word_no_en_aug.json",
+   "title": "Word model benchmark (first version)",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:56",
+   "script": "experiments/lid_v2/train_v2.py word",
+   "status": "superseded",
+   "models": [
+    "lid-v2.0"
+   ],
+   "dataset": "LID v2 validation",
+   "metrics": {
+    "logreg_val_macro_f1": 0.6772,
+    "linear_svm_val_macro_f1": 0.6834,
+    "complement_nb_val_macro_f1": 0.6249
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/final_word_no_en_aug.json",
+   "bytes": 3207
+  },
+  {
+   "id": "experiments/results/lid_v2/train/ablation_short_text.json",
+   "title": "Short-text strategy ablation",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:43",
+   "script": "experiments/lid_v2/train_v2.py ablate",
+   "status": "current",
+   "models": [
+    "lid-v2.0"
+   ],
+   "dataset": "LID v2 validation",
+   "metrics": {
+    "real_only": 0.7904,
+    "real+windows": 0.7891,
+    "real+lex": 0.8172,
+    "real+windows+lex": 0.8218
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/ablation_short_text.json",
+   "bytes": 1424
+  },
+  {
+   "id": "experiments/results/lid_v2/train/final_sentence.json",
+   "title": "Final sentence model: sweep, calibration, thresholds",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:41",
+   "script": "experiments/lid_v2/train_v2.py final",
+   "status": "current",
+   "models": [
+    "lid-v2.0"
+   ],
+   "dataset": "LID v2 validation",
+   "metrics": {
+    "classifier": "complement_nb",
+    "hyperparameter": 0.03,
+    "temperature": 1.5102,
+    "tau_short": 0.509,
+    "tau_long": 0.2599,
+    "val_ece_before": 0.0211,
+    "val_ece_after": 0.0179
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/final_sentence.json",
+   "bytes": 4854
+  },
+  {
+   "id": "experiments/results/lid_v2/train/bench_char26+word12.json",
+   "title": "LID v2 benchmark: char26+word12 x 3 classifiers",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:40",
+   "script": "experiments/lid_v2/train_v2.py bench",
+   "status": "current",
+   "models": [
+    "char26+word12 / complement_nb",
+    "char26+word12 / linear_svm",
+    "char26+word12 / logreg"
+   ],
+   "dataset": "LID v2 validation (sentences + short windows)",
+   "metrics": {
+    "best_classifier": "complement_nb",
+    "best_selection_score": 0.917,
+    "n_features": 802763
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/bench_char26+word12.json",
+   "bytes": 11923
+  },
+  {
+   "id": "experiments/results/lid_v2/train/bench_char25+word12.json",
+   "title": "LID v2 benchmark: char25+word12 x 3 classifiers",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:39",
+   "script": "experiments/lid_v2/train_v2.py bench",
+   "status": "current",
+   "models": [
+    "char25+word12 / complement_nb",
+    "char25+word12 / linear_svm",
+    "char25+word12 / logreg"
+   ],
+   "dataset": "LID v2 validation (sentences + short windows)",
+   "metrics": {
+    "best_classifier": "complement_nb",
+    "best_selection_score": 0.9136,
+    "n_features": 545038
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/bench_char25+word12.json",
+   "bytes": 11932
+  },
+  {
+   "id": "experiments/results/lid_v2/train/bench_char26.json",
+   "title": "LID v2 benchmark: char26 x 3 classifiers",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:39",
+   "script": "experiments/lid_v2/train_v2.py bench",
+   "status": "current",
+   "models": [
+    "char26 / complement_nb",
+    "char26 / linear_svm",
+    "char26 / logreg"
+   ],
+   "dataset": "LID v2 validation (sentences + short windows)",
+   "metrics": {
+    "best_classifier": "linear_svm",
+    "best_selection_score": 0.9154,
+    "n_features": 507184
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/bench_char26.json",
+   "bytes": 11925
+  },
+  {
+   "id": "experiments/results/lid_v2/train/bench_char25.json",
+   "title": "LID v2 benchmark: char25 x 3 classifiers",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:38",
+   "script": "experiments/lid_v2/train_v2.py bench",
+   "status": "current",
+   "models": [
+    "char25 / complement_nb",
+    "char25 / linear_svm",
+    "char25 / logreg"
+   ],
+   "dataset": "LID v2 validation (sentences + short windows)",
+   "metrics": {
+    "best_classifier": "linear_svm",
+    "best_selection_score": 0.9118,
+    "n_features": 249459
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/bench_char25.json",
+   "bytes": 11927
+  },
+  {
+   "id": "experiments/results/lid_v2/train/bench_word12.json",
+   "title": "LID v2 benchmark: word12 x 3 classifiers",
+   "category": "LID v2 model selection",
+   "date": "2026-12-01T20:35",
+   "script": "experiments/lid_v2/train_v2.py bench",
+   "status": "current",
+   "models": [
+    "word12 / complement_nb",
+    "word12 / linear_svm",
+    "word12 / logreg"
+   ],
+   "dataset": "LID v2 validation (sentences + short windows)",
+   "metrics": {
+    "best_classifier": "complement_nb",
+    "best_selection_score": 0.8524,
+    "n_features": 295579
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/train/bench_word12.json",
+   "bytes": 11953
+  },
+  {
+   "id": "experiments/results/transliteration/ml.json",
+   "title": "Transliteration ml: training + evaluation",
+   "category": "Transliteration",
+   "date": "2026-12-01T20:28",
+   "script": "experiments/transliteration/train_translit.py",
+   "status": "current",
+   "models": [
+    "translit-ml-v1"
+   ],
+   "dataset": "Dakshina test lexicon",
+   "metrics": {
+    "top1": 0.3816,
+    "top5": 0.6109,
+    "cer": 0.2155,
+    "lm_weight": 1.0
+   },
+   "note": "",
+   "source": "experiments/results/transliteration/ml.json",
+   "bytes": 1162
+  },
+  {
+   "id": "experiments/results/transliteration/ta.json",
+   "title": "Transliteration ta: training + evaluation",
+   "category": "Transliteration",
+   "date": "2026-12-01T20:28",
+   "script": "experiments/transliteration/train_translit.py",
+   "status": "current",
+   "models": [
+    "translit-ta-v1"
+   ],
+   "dataset": "Dakshina test lexicon",
+   "metrics": {
+    "top1": 0.4963,
+    "top5": 0.6924,
+    "cer": 0.1778,
+    "lm_weight": 0.6
+   },
+   "note": "",
+   "source": "experiments/results/transliteration/ta.json",
+   "bytes": 1159
+  },
+  {
+   "id": "experiments/results/transliteration/kn.json",
+   "title": "Transliteration kn: training + evaluation",
+   "category": "Transliteration",
+   "date": "2026-12-01T20:26",
+   "script": "experiments/transliteration/train_translit.py",
+   "status": "current",
+   "models": [
+    "translit-kn-v1"
+   ],
+   "dataset": "Dakshina test lexicon",
+   "metrics": {
+    "top1": 0.5284,
+    "top5": 0.7544,
+    "cer": 0.1395,
+    "lm_weight": 0.6
+   },
+   "note": "",
+   "source": "experiments/results/transliteration/kn.json",
+   "bytes": 1157
+  },
+  {
+   "id": "experiments/results/transliteration/te.json",
+   "title": "Transliteration te: training + evaluation",
+   "category": "Transliteration",
+   "date": "2026-12-01T20:26",
+   "script": "experiments/transliteration/train_translit.py",
+   "status": "current",
+   "models": [
+    "translit-te-v1"
+   ],
+   "dataset": "Dakshina test lexicon",
+   "metrics": {
+    "top1": 0.5283,
+    "top5": 0.7761,
+    "cer": 0.138,
+    "lm_weight": 0.6
+   },
+   "note": "",
+   "source": "experiments/results/transliteration/te.json",
+   "bytes": 1161
+  },
+  {
+   "id": "experiments/results/lid_v2/v1_metrics_corrected.json",
+   "title": "v1.1 metrics with corrected macro-F1",
+   "category": "LID evaluation",
+   "date": "2026-11-30T15:18",
+   "script": "experiments/lid_v2/recompute_v1_metrics.py",
+   "status": "current",
+   "models": [
+    "lid-v1.1"
+   ],
+   "dataset": "v1 historical test",
+   "metrics": {
+    "accuracy": 0.9376,
+    "macro_f1_corrected": 0.9377
+   },
+   "note": "",
+   "source": "experiments/results/lid_v2/v1_metrics_corrected.json",
+   "bytes": 2830
+  },
+  {
+   "id": "experiments/results/lid_results.json",
+   "title": "LID v1 training + evaluation",
+   "category": "LID v1",
+   "date": "2026-11-10T08:29",
+   "script": "experiments/train_lid.py",
+   "status": "historical (v1.1, deployed until 2.0)",
+   "models": [
+    "lid-v1 (13 classes)"
+   ],
+   "dataset": "Dakshina + DCM + Tatoeba (v1 split)",
+   "metrics": {
+    "test_n": 67021,
+    "test_accuracy": 0.9376,
+    "test_macro_f1_legacy": 0.9377,
+    "word_test_accuracy": 0.6011
+   },
+   "note": "Per-source macro-F1 in this file uses the legacy all-classes average (see v1_metrics_corrected.json).",
+   "source": "experiments/results/lid_results.json",
+   "bytes": 64924
+  },
+  {
+   "id": "experiments/results/sentiment_results.json",
+   "title": "Sentiment: 12 configurations x 3 languages",
+   "category": "Sentiment",
+   "date": "2026-11-10T08:29",
+   "script": "experiments/run_sentiment.py",
+   "status": "historical (v1.1, deployed until 2.0)",
+   "models": [
+    "sentiment {kn,ta,ml} x {logreg, linear_svm}"
+   ],
+   "dataset": "DravidianCodeMix-2020 (cleaned)",
+   "metrics": {
+    "kn_best_test_macro_f1": 0.7022,
+    "ta_best_test_macro_f1": 0.6237,
+    "ml_best_test_macro_f1": 0.7737
+   },
+   "note": "'best' = max over configurations on test, for orientation; deployed models chosen on dev.",
+   "source": "experiments/results/sentiment_results.json",
+   "bytes": 331346
+  },
+  {
+   "id": "experiments/results/short_text_lid.json",
+   "title": "Short-input fusion (v1)",
+   "category": "LID v1",
+   "date": "2026-11-10T08:29",
+   "script": "experiments/short_text_lid.py",
+   "status": "historical (v1.1, deployed until 2.0)",
+   "models": [
+    "lid-v1"
+   ],
+   "dataset": "v1 short inputs (<= 3 words)",
+   "metrics": {
+    "selected_alpha": 0.5,
+    "test_short_n": 6764
+   },
+   "note": "",
+   "source": "experiments/results/short_text_lid.json",
+   "bytes": 7734
+  },
+  {
+   "id": "experiments/results/context_lid.json",
+   "title": "Sentence-context word decoding thresholds (v1.1)",
+   "category": "LID v1",
+   "date": "2026-11-10T08:29",
+   "script": "experiments/context_lid.py",
+   "status": "historical",
+   "models": [
+    "lid-v1.1"
+   ],
+   "dataset": "Synthetic code-mixed sentences",
+   "metrics": {
+    "ANCHOR_MIN": 0.8,
+    "ENGLISH_MIN": 0.005,
+    "ANCHOR_SENTENCE_MIN": 0.05
+   },
+   "note": "",
+   "source": "experiments/results/context_lid.json",
+   "bytes": 3572
+  },
+  {
+   "id": "experiments/results/final_run/lid_results.json",
+   "title": "LID v1 training + evaluation (final_run)",
+   "category": "LID v1",
+   "date": "2026-10-31T12:37",
+   "script": "experiments/train_lid.py",
+   "status": "historical",
+   "models": [
+    "lid-v1 (5 classes)"
+   ],
+   "dataset": "Dakshina + DCM + Tatoeba (v1 split)",
+   "metrics": {
+    "test_n": 27501,
+    "test_accuracy": 0.9594,
+    "test_macro_f1_legacy": 0.9608,
+    "word_test_accuracy": 0.7233
+   },
+   "note": "Per-source macro-F1 in this file uses the legacy all-classes average (see v1_metrics_corrected.json).",
+   "source": "experiments/results/final_run/lid_results.json",
+   "bytes": 22991
+  },
+  {
+   "id": "experiments/results/final_run/sentiment_results.json",
+   "title": "Sentiment: 12 configurations x 3 languages (final_run)",
+   "category": "Sentiment",
+   "date": "2026-10-31T12:37",
+   "script": "experiments/run_sentiment.py",
+   "status": "historical",
+   "models": [
+    "sentiment {kn,ta,ml} x {logreg, linear_svm}"
+   ],
+   "dataset": "DravidianCodeMix-2020 (cleaned)",
+   "metrics": {
+    "kn_best_test_macro_f1": 0.7111,
+    "ta_best_test_macro_f1": 0.6237,
+    "ml_best_test_macro_f1": 0.7737
+   },
+   "note": "'best' = max over configurations on test, for orientation; deployed models chosen on dev.",
+   "source": "experiments/results/final_run/sentiment_results.json",
+   "bytes": 331349
+  },
+  {
+   "id": "experiments/results/final_run/short_text_lid.json",
+   "title": "Short-input fusion (v1)",
+   "category": "LID v1",
+   "date": "2026-10-31T12:37",
+   "script": "experiments/short_text_lid.py",
+   "status": "historical",
+   "models": [
+    "lid-v1"
+   ],
+   "dataset": "v1 short inputs (<= 3 words)",
+   "metrics": {
+    "selected_alpha": 0.25,
+    "test_short_n": 2642
+   },
+   "note": "",
+   "source": "experiments/results/final_run/short_text_lid.json",
+   "bytes": 2553
+  },
+  {
+   "id": "experiments/results/reproducibility.json",
+   "title": "Reproducibility: first run vs final run",
+   "category": "Reproducibility",
+   "date": "2026-10-31T12:37",
+   "script": "experiments/compare_runs.py",
+   "status": "historical",
+   "models": [
+    "lid-v1",
+    "sentiment v1"
+   ],
+   "dataset": "-",
+   "metrics": {
+    "lid_differences": 68,
+    "sentiment_runs_changed": [
+     "char|linear_svm",
+     "char|logreg",
+     "word+char+lang|linear_svm",
+     "word+char+lang|logreg",
+     "word+char+norm+lang|linear_svm",
+     "word+char+norm+lang|logreg",
+     "word+char+norm|linear_svm",
+     "word+char+norm|logreg",
+     "word+char|linear_svm",
+     "word+char|logreg",
+     "word|linear_svm",
+     "word|logreg"
+    ]
+   },
+   "note": "",
+   "source": "experiments/results/reproducibility.json",
+   "bytes": 467826
+  },
+  {
+   "id": "experiments/results/first_run/lid_results.json",
+   "title": "LID v1 training + evaluation (first_run)",
+   "category": "LID v1",
+   "date": "2026-10-31T12:08",
+   "script": "experiments/train_lid.py",
+   "status": "historical",
+   "models": [
+    "lid-v1 (5 classes)"
+   ],
+   "dataset": "Dakshina + DCM + Tatoeba (v1 split)",
+   "metrics": {
+    "test_n": 27501,
+    "test_accuracy": 0.9594,
+    "test_macro_f1_legacy": 0.9608,
+    "word_test_accuracy": 0.723
+   },
+   "note": "Per-source macro-F1 in this file uses the legacy all-classes average (see v1_metrics_corrected.json).",
+   "source": "experiments/results/first_run/lid_results.json",
+   "bytes": 22991
+  },
+  {
+   "id": "experiments/results/first_run/sentiment_results.json",
+   "title": "Sentiment: 12 configurations x 3 languages (first_run)",
+   "category": "Sentiment",
+   "date": "2026-10-31T12:08",
+   "script": "experiments/run_sentiment.py",
+   "status": "historical",
+   "models": [
+    "sentiment {kn,ta,ml} x {logreg, linear_svm}"
+   ],
+   "dataset": "DravidianCodeMix-2020 (cleaned)",
+   "metrics": {
+    "kn_best_test_macro_f1": 0.7148,
+    "ta_best_test_macro_f1": 0.6237,
+    "ml_best_test_macro_f1": 0.7737
+   },
+   "note": "'best' = max over configurations on test, for orientation; deployed models chosen on dev.",
+   "source": "experiments/results/first_run/sentiment_results.json",
+   "bytes": 331325
+  }
+ ]
+}

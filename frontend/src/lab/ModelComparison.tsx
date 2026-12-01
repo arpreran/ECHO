@@ -6,7 +6,7 @@ import { PageHeader } from './LabLayout'
 import { ConfusionMatrix, ExplanationView, ModelControls, SentimentSummary, TextInput } from './shared'
 import { chartAxis, chartGrid, chartTooltip } from './charts'
 
-export function ModelComparison() {
+export function ModelComparison({ embedded = false }: { embedded?: boolean }) {
   const models = useAsync(() => api.nlp.models())
   const [text, setText] = useState('Trailer semma mass, waiting for the movie')
   const [lang, setLang] = useState<SentimentLang>('auto')
@@ -25,10 +25,10 @@ export function ModelComparison() {
 
   return (
     <div>
-      <PageHeader eyebrow="Model Comparison" title="Logistic Regression vs Linear SVM">
+      {!embedded && <PageHeader eyebrow="Model Comparison" title="Logistic Regression vs Linear SVM">
         The deployed models: for each language and classifier, the feature configuration and C were selected on the dev set, and the scores below are from
         the untouched test split.
-      </PageHeader>
+      </PageHeader>}
       {models.loading ? <Loading /> : models.error ? <ErrorState error={models.error} onRetry={models.reload} /> : models.data && (
         <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
           <Panel title="Test macro-F1 of deployed models">
@@ -37,7 +37,7 @@ export function ModelComparison() {
                 <BarChart data={chart} margin={{ left: -16 }}>
                   <CartesianGrid {...chartGrid} /><XAxis dataKey="lang" {...chartAxis} /><YAxis domain={[0, 1]} {...chartAxis} />
                   <Tooltip {...chartTooltip} formatter={(v: number) => v.toFixed(4)} /><Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Logistic Regression" fill="#22d3ee" radius={[4, 4, 0, 0]} /><Bar dataKey="Linear SVM" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="Logistic Regression" fill="#22d3ee" radius={[4, 4, 0, 0]} /><Bar isAnimationActive={false} dataKey="Linear SVM" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -50,7 +50,7 @@ export function ModelComparison() {
                   {models.data.map((m) => (
                     <tr key={m.id} className="text-fog"><td className="py-2">{m.language_name} · {m.model}</td><td className="font-mono">{m.feature_config}</td><td className="font-mono">{m.C}</td>
                       <td className="text-right font-mono">{m.test_metrics.accuracy.toFixed(3)}</td><td className="text-right font-mono">{m.test_metrics.macro_precision.toFixed(3)}</td>
-                      <td className="text-right font-mono">{m.test_metrics.macro_recall.toFixed(3)}</td><td className="text-right font-mono text-white">{m.test_metrics.macro_f1.toFixed(3)}</td></tr>
+                      <td className="text-right font-mono">{m.test_metrics.macro_recall.toFixed(3)}</td><td className="text-right font-mono text-snow">{m.test_metrics.macro_f1.toFixed(3)}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -64,7 +64,7 @@ export function ModelComparison() {
         </div>
       )}
 
-      <h2 className="h-display mb-4 mt-10 text-lg font-semibold text-white">Compare both models on your text</h2>
+      <h2 className="h-display mb-4 mt-10 text-lg font-semibold text-snow">Compare both models on your text</h2>
       <TextInput value={text} onChange={setText} onSubmit={run} loading={loading} submitLabel="Compare"><ModelControls lang={lang} setLang={setLang} /></TextInput>
       {err != null && <div className="mt-6"><ErrorState error={err} onRetry={run} /></div>}
       {res && !res.supported && <p className="mt-6 text-sm text-warn">Detected {res.routing.lid?.primary_language_name}; choose kn, ta or ml to compare anyway.</p>}

@@ -1,111 +1,158 @@
+import { Languages } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, ErrorState, Panel, Toggle } from '../components/ui'
-import { api, api2, type LIDResult, type LIDv2Result } from '../lib/api'
-import { PageHeader } from './LabLayout'
-import { LANG_LABEL, TextInput } from './shared'
-import { KV, Limitations, Note, OffsetTable, STATUS_TONE, V2_COLOR, V2_LABEL, V2Legend, V2ProbBars, V2TokenStrip } from './v2'
+import { Badge, Empty, ErrorState, Panel, Segmented, Tabs, Toggle, useAsync } from '../components/ui'
+import { api, api2, type LIDResult, type LIDv2Result, type TokenTagger } from '../lib/api'
+import { PageHeader, Workspace } from './LabLayout'
+import { LANG_LABEL, TextInput, useDeepLink } from './shared'
+import { AnnotatedText, KV, LangChip, Limitations, ModelCard, Note, OffsetTable, STATUS_LABEL, STATUS_TONE, TokenInspector, V2_COLOR, V2_LABEL, V2Legend, V2ProbBars } from './v2'
 
-const SCRIPT_COLOR: Record<string, string> = { Latin: '#a5b4fc', Kannada: '#22d3ee', Tamil: '#fbbf24', Malayalam: '#34d399', Devanagari: '#f472b6', Telugu: '#fb923c', Gujarati: '#a3e635', Gurmukhi: '#f87171', Bengali: '#2dd4bf', Arabic: '#e879f9', Sinhala: '#60a5fa' }
+export const SCRIPT_COLOR: Record<string, string> = { Latin: '#93a4ff', Kannada: '#2dd4bf', Tamil: '#f5b14c', Malayalam: '#4ade80', Devanagari: '#f472b6', Telugu: '#fb923c', Gujarati: '#a3e635', Gurmukhi: '#f87171', Bengali: '#38bdf8', Arabic: '#e879f9', Sinhala: '#60a5fa' }
 
-export function LanguageDetector() {
-  const [text, setText] = useState('Yeno hengidiyaa')
-  const [res, setRes] = useState<LIDv2Result | null>(null)
-  const [v1, setV1] = useState<LIDResult | null>(null)
-  const [compare, setCompare] = useState(true)
-  const [err, setErr] = useState<unknown>(null)
-  const [loading, setLoading] = useState(false)
-  const run = async () => {
-    setLoading(true); setErr(null)
-    try {
-      const [a, b] = await Promise.all([api2.lid(text), compare ? api.nlp.lid(text) : Promise.resolve(null)])
-      setRes(a); setV1(b)
-    } catch (e) { setErr(e) } finally { setLoading(false) }
-  }
-  const shown = res ? (res.label === 'uncertain' ? res.forced_label : res.label) : null
+export function ScriptProfile({ profile }: { profile: LIDv2Result['script_profile'] }) {
+  const entries = Object.entries(profile.distribution)
   return (
     <div>
-      <PageHeader eyebrow="Module 1 · LID v2.0" title="Language Detector">
-        Five primary languages (English, Kannada, Tamil, Malayalam, Telugu) plus Other Indic, in native script, Latin letters or both.
-        Native scripts are decided by a Unicode rule. Latin text goes to a TF-IDF n-gram classifier chosen from a 15-configuration benchmark on
-        validation data (exact configuration in the Model Registry), whose scores are converted into calibrated probabilities. When the probability is below the validation-chosen
-        threshold, the detector answers <em>Uncertain</em> instead of forcing a language; inputs of three words or fewer use a stricter threshold.
-      </PageHeader>
-      <TextInput value={text} onChange={setText} onSubmit={run} loading={loading} submitLabel="Identify">
-        <Toggle checked={compare} onChange={setCompare} label="Compare with v1.1" />
+      <div className="flex h-2 overflow-hidden rounded-full bg-white/[0.05]">{entries.map(([s, v]) => <div key={s} style={{ width: `${v * 100}%`, background: SCRIPT_COLOR[s] ?? '#71717a' }} title={`${s} ${(v * 100).toFixed(1)}%`} />)}</div>
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-fog">
+        {entries.length ? entries.map(([s, v]) => <span key={s} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-sm" style={{ background: SCRIPT_COLOR[s] ?? '#71717a' }} />{s} <span className="num text-mist">{(v * 100).toFixed(0)}%</span></span>) : <span className="text-mist">No letters</span>}
+      </div>
+      <div className="mt-2 text-[11.5px] text-mist">{profile.letter_count} letters · {profile.text_type.replace('_', ' ')}{profile.emoji_count ? ` · ${profile.emoji_count} emoji` : ''}</div>
+    </div>
+  )
+}
+
+export function LanguageDetector() {
+  const [text, setText] = useState('nan office ge hogbeku today, traffic thumba jaasti ide')
+  const [tagger, setTagger] = useState<TokenTagger>('v1.1')
+  const [compare, setCompare] = useState(false)
+  const [res, setRes] = useState<LIDv2Result | null>(null)
+  const [ran, setRan] = useState('')
+  const [v1, setV1] = useState<LIDResult | null>(null)
+  const [sel, setSel] = useState<number | null>(null)
+  const [tab, setTab] = useState<'probs' | 'explain' | 'tokens' | 'v1'>('probs')
+  const [err, setErr] = useState<unknown>(null)
+  const [loading, setLoading] = useState(false)
+  const info = useAsync(() => api2.lidInfo())
+  const run = async (input: string = text) => {
+    setLoading(true); setErr(null)
+    try {
+      const [a, b] = await Promise.all([api2.lid(input, tagger), compare ? api.nlp.lid(input) : Promise.resolve(null)])
+      setRes(a); setV1(b); setRan(input)
+      const firstLang = a.tokens.findIndex((t) => t.label && !['univ', 'other'].includes(t.label))
+      setSel(firstLang >= 0 ? firstLang : null)
+      if (!b && tab === 'v1') setTab('probs')
+    } catch (e) { setErr(e) } finally { setLoading(false) }
+  }
+  useDeepLink(setText, (t) => { void run(t) })
+  const sm = (info.data?.sentence_model ?? {}) as Record<string, unknown>
+  const shown = res ? (res.label === 'uncertain' ? res.forced_label : res.label) : null
+  const langTokens = res?.tokens.filter((t) => t.label && !['univ', 'other'].includes(t.label)) ?? []
+  const uncertainTokens = langTokens.filter((t) => t.uncertain)
+
+  const main = (
+    <>
+      <TextInput value={text} onChange={setText} onSubmit={() => void run()} loading={loading} submitLabel="Detect language">
+        <Segmented size="sm" value={tagger} onChange={setTagger} options={[{ value: 'v1.1', label: 'Tokens v1.1' }, { value: 'v2.0', label: 'Tokens v2.0' }]} />
+        <Toggle checked={compare} onChange={setCompare} label="Compare v1.1" />
       </TextInput>
-      {err != null && <div className="mt-6"><ErrorState error={err} onRetry={run} /></div>}
+      {err != null && <ErrorState error={err} onRetry={() => void run()} />}
+      {!res && !err && <Empty icon={<Languages className="size-5" />} title="Run the detector on any text" hint="Native script, Latin letters or both. Try a sample from the toolbar, then click a highlighted word to inspect it." />}
       {res && (
         <>
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-            <Panel title="Sentence-level decision" eyebrow={res.model_version}>
-              <div className="flex flex-wrap items-baseline gap-3">
-                <span className="h-display text-2xl font-semibold" style={{ color: V2_COLOR[res.label] ?? '#fff' }}>{res.label_name}</span>
-                {res.probability != null && <span className="font-mono text-sm text-fog">{(res.probability * 100).toFixed(1)}%</span>}
+          <section className="panel overflow-hidden rounded-lg">
+            <div className="grid gap-px bg-line md:grid-cols-[1.2fr_1fr_1fr_1fr]">
+              <div className="bg-ink-850 px-4 py-3.5">
+                <div className="eyebrow">Dominant language</div>
+                <div className="mt-1.5 flex items-baseline gap-2">
+                  <span className="text-[24px] font-semibold tracking-tight" style={{ color: V2_COLOR[res.label] ?? '#ededf0' }}>{res.label_name}</span>
+                  {res.probability != null && <span className="num text-[13px] text-fog">{(res.probability * 100).toFixed(1)}%</span>}
+                </div>
+                {res.label === 'uncertain' && res.forced_label && <div className="mt-1 text-[12px] text-fog">Best guess <LangChip label={res.forced_label} className="ml-1" /></div>}
               </div>
-              {res.label === 'uncertain' && res.forced_label && (
-                <p className="mt-1 text-sm text-fog">Best guess: <span style={{ color: V2_COLOR[res.forced_label] }}>{V2_LABEL[res.forced_label]}</span> (below threshold {res.threshold?.toFixed(2)})</p>
-              )}
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Badge tone={STATUS_TONE[res.status]}>{res.status.replace('_', ' ')}</Badge>
-                <Badge>decided by: {res.decision_source}</Badge>
-                <Badge>{res.text_type.replace('_', ' ')}</Badge>
-                {res.short_input && <Badge tone="warn">short input ({res.n_word_tokens} word{res.n_word_tokens === 1 ? '' : 's'})</Badge>}
-              </div>
-              <div className="mt-4"><KV rows={[
-                ['Confidence type', res.probability_type],
-                ['Threshold', res.threshold != null ? res.threshold.toFixed(3) : '—'],
-                ['Alternatives', res.alternatives.length ? res.alternatives.map((a) => `${V2_LABEL[a.label]} ${(a.probability * 100).toFixed(1)}%`).join(' · ') : '—'],
-              ]} /></div>
-              {res.probabilities ? (
-                <div className="mt-5"><div className="eyebrow mb-2">Calibrated probabilities (Latin-script words)</div><V2ProbBars probs={res.probabilities} highlight={shown} /></div>
-              ) : <Note>No probability is shown: {res.decision_source === 'unicode-script' || res.decision_source.startsWith('unicode') ? 'the script decided the language by rule.' : 'there was nothing a model could use.'}</Note>}
-              {res.notes.length > 0 && <ul className="mt-4 list-disc space-y-1 pl-5 text-xs text-fog">{res.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
-            </Panel>
-            <Panel title="Script profile" eyebrow={`${res.script_profile.letter_count} letters`}>
-              <div className="flex h-4 overflow-hidden rounded-full bg-white/5">
-                {Object.entries(res.script_profile.distribution).map(([s, v]) => <div key={s} style={{ width: `${v * 100}%`, background: SCRIPT_COLOR[s] ?? '#64748b' }} title={`${s} ${(v * 100).toFixed(1)}%`} />)}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-3 text-xs text-fog">
-                {Object.entries(res.script_profile.distribution).map(([s, v]) => <span key={s} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: SCRIPT_COLOR[s] }} />{s} {(v * 100).toFixed(1)}%</span>)}
-              </div>
-              <div className="eyebrow mb-2 mt-6">Word-level tags</div>
-              <V2TokenStrip tokens={res.tokens} />
-              <div className="mt-3"><V2Legend /></div>
-              <Note>{res.token_tagger?.note ?? 'Word labels combine the word model with the sentence context (heuristic, not calibrated).'} Hover a word for the word model alone.</Note>
-            </Panel>
-          </div>
-          {res.explanation && (
-            <Panel className="mt-6" title="Why this language?" eyebrow={res.explanation.score_type}>
-              <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
-                {res.explanation.features.map((f) => (
-                  <div key={f.feature} className="grid grid-cols-[1fr_70px] items-center gap-2 text-xs">
-                    <code className="truncate text-fog">{f.feature.replace(/ /g, '␣')}</code>
-                    <span className={`text-right tabular-nums ${f.contribution >= 0 ? 'text-pos' : 'text-neg'}`}>{f.contribution >= 0 ? '+' : ''}{f.contribution.toFixed(3)}</span>
+              <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Decision</div><div className="mt-2"><Badge tone={STATUS_TONE[res.status]} dot>{STATUS_LABEL[res.status]}</Badge></div><div className="mt-1.5 text-[11.5px] text-mist">{res.decision_source}</div></div>
+              <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Script</div><div className="mt-2 text-[13px] capitalize text-snow">{res.text_type.replace('_', ' ')}</div><div className="mt-1 text-[11.5px] text-mist">{res.script_profile.dominant_script ?? 'no letters'}</div></div>
+              <div className="bg-ink-850 px-4 py-3.5"><div className="eyebrow">Words</div><div className="num mt-1.5 text-[20px] text-snow">{res.n_word_tokens}</div><div className="mt-0.5 text-[11.5px] text-mist">{res.short_input ? 'short input · stricter threshold' : 'sentence'} · {uncertainTokens.length} uncertain</div></div>
+            </div>
+          </section>
+
+          <Panel title="Annotated text" eyebrow="click a token to inspect" actions={<div className="flex flex-wrap gap-1.5">{Object.entries(res.token_language_counts).map(([l, n]) => <span key={l} className="inline-flex items-center gap-1"><LangChip label={l} /><span className="num text-[11px] text-mist">{n}</span></span>)}</div>}>
+            <AnnotatedText text={ran} tokens={res.tokens} selected={sel} onSelect={setSel} />
+            <div className="mt-3 border-t border-line pt-3"><V2Legend /></div>
+          </Panel>
+
+          <section className="panel rounded-lg">
+            <div className="px-2 pt-1"><Tabs value={tab} onChange={setTab} tabs={[
+              { value: 'probs', label: 'Probabilities' }, { value: 'explain', label: 'Explanation' },
+              { value: 'tokens', label: 'Token table', count: res.tokens.length }, ...(v1 ? [{ value: 'v1' as const, label: 'v1.1 comparison' }] : [])]} /></div>
+            <div className="p-4">
+              {tab === 'probs' && (res.probabilities ? (
+                <div className="grid gap-6 md:grid-cols-[1fr_220px]">
+                  <div><div className="eyebrow mb-2">Calibrated probabilities · Latin-script words</div><V2ProbBars probs={res.probabilities} highlight={shown} /></div>
+                  <div className="space-y-3">
+                    <KV rows={[['Threshold', res.threshold != null ? <span className="num text-snow">{res.threshold.toFixed(3)}</span> : '—'], ['Confidence type', res.probability_type]]} />
+                    <div><div className="eyebrow mb-1.5">Alternatives</div>{res.alternatives.map((a) => <div key={a.label} className="flex items-center justify-between py-0.5 text-[12px]"><LangChip label={a.label} /><span className="num text-mist">{(a.probability * 100).toFixed(1)}%</span></div>)}</div>
                   </div>
-                ))}
-              </div>
-              <Note>{res.explanation.method} Target class: {V2_LABEL[res.explanation.target_class]}.</Note>
-            </Panel>
-          )}
-          <Panel className="mt-6" title="Token table" eyebrow="character offsets [start, end)"><OffsetTable tokens={res.tokens} /></Panel>
-          {v1 && (
-            <Panel className="mt-6" title="v1.1 on the same input" eyebrow="previous deployed model (13 classes)">
-              <div className="flex flex-wrap items-baseline gap-3 text-sm">
-                <span className="text-white">{v1.primary_language_name}</span>
-                {v1.confidence != null && <span className="font-mono text-fog">{(v1.confidence * 100).toFixed(1)}%</span>}
-                {v1.uncertain && <Badge tone="warn">uncertain</Badge>}
-                <span className="text-xs text-mist">tokens: {v1.tokens.map((t) => `${t.token}/${LANG_LABEL[t.lang] ?? t.lang}`).join('  ')}</span>
-              </div>
-              <Note>v1.1 has no validation-tuned abstention and reports uncalibrated softmax probabilities. See Model Benchmarking for the measured differences.</Note>
-            </Panel>
-          )}
-          <Limitations items={[
-            'Telugu was trained and tested on formal (Wikipedia-style) romanizations only; informal Telugu chat is not covered by any data in ECHO.',
-            'Accuracy on 1–3-word inputs is much lower than on sentences; the detector abstains more often there by design.',
-            'Arabic script is labelled Other Indic (Urdu/Sindhi) and flagged uncertain: Arabic and Persian are not distinguished.',
-          ]} />
+                </div>
+              ) : <p className="text-[13px] text-mist">No probability: {res.decision_source.startsWith('unicode') ? 'the Unicode script decided the language by rule, so no model probability is shown.' : 'there were no letters a model could use.'}</p>)}
+              {tab === 'explain' && (res.explanation ? (
+                <div>
+                  <div className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+                    {res.explanation.features.map((f) => {
+                      const m = Math.max(...res.explanation!.features.map((x) => Math.abs(x.contribution)), 1e-9)
+                      return (
+                        <div key={f.feature} className="grid grid-cols-[1fr_90px_60px] items-center gap-2 py-0.5 text-[12px]">
+                          <code className="truncate text-fog">{f.feature.replace(/ /g, '␣')}</code>
+                          <div className="h-1.5 rounded-full bg-white/[0.05]"><div className="h-full rounded-full" style={{ width: `${100 * Math.abs(f.contribution) / m}%`, background: f.contribution >= 0 ? '#3ecf8e' : '#f87171' }} /></div>
+                          <span className={`num text-right ${f.contribution >= 0 ? 'text-pos' : 'text-neg'}`}>{f.contribution >= 0 ? '+' : ''}{f.contribution.toFixed(3)}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                  <Note>{res.explanation.method} Target class: {V2_LABEL[res.explanation.target_class]}.</Note>
+                </div>
+              ) : <p className="text-[13px] text-mist">No model explanation: this decision did not use the Latin-script model.</p>)}
+              {tab === 'tokens' && <OffsetTable tokens={res.tokens} selected={sel} onSelect={setSel} />}
+              {tab === 'v1' && v1 && (
+                <div className="space-y-2 text-[13px]">
+                  <div className="flex flex-wrap items-center gap-2"><span className="text-snow">{v1.primary_language_name}</span>{v1.confidence != null && <span className="num text-fog">{(v1.confidence * 100).toFixed(1)}%</span>}{v1.uncertain && <Badge tone="warn">uncertain</Badge>}</div>
+                  <p className="text-[12px] text-mist">{v1.tokens.map((t) => `${t.token}/${LANG_LABEL[t.lang] ?? t.lang}`).join('  ')}</p>
+                  <Note>v1.1 has 13 fine classes, uncalibrated softmax probabilities and a fixed 0.6 uncertainty rule (no validation-tuned abstention).</Note>
+                </div>
+              )}
+            </div>
+          </section>
         </>
       )}
+    </>
+  )
+
+  const aside = (
+    <>
+      <Panel title="Token inspector">{res ? <TokenInspector token={sel != null ? res.tokens[sel] : null} index={sel} /> : <p className="text-[12.5px] text-mist">Results appear here.</p>}</Panel>
+      {res && <Panel title="Script profile"><ScriptProfile profile={res.script_profile} /></Panel>}
+      <ModelCard registryId="lid-v2.0" rows={[
+        ['Version', 'lid-v2.0'],
+        ['Sentence model', sm.feature ? `${sm.feature} · ${sm.classifier}` : '…'],
+        ['Calibration', sm.temperature ? `temperature T = ${sm.temperature}` : '…'],
+        ['Abstain below', sm.thresholds ? `${(sm.thresholds as Record<string, number>).long} (long) · ${(sm.thresholds as Record<string, number>).short} (≤ 3 words)` : '…'],
+        ['Token tagger', tagger === 'v1.1' ? 'v1.1 decoder (default)' : 'v2.0 tagger'],
+      ]}>{res?.token_tagger && <Note>{res.token_tagger.note}</Note>}</ModelCard>
+      <Limitations items={[
+        'Telugu was trained and tested on formal romanizations only; informal Telugu chat is not in the data.',
+        'Short inputs are the hardest case: the detector abstains more often there by design.',
+        'Arabic script is reported as Other Indic (Urdu/Sindhi) and flagged uncertain.',
+        'Token confidences are heuristic scores, not calibrated probabilities.',
+      ]} />
+    </>
+  )
+
+  return (
+    <div>
+      <PageHeader eyebrow="Language Intelligence" title="Language Detector">
+        Sentence- and word-level identification of English, Kannada, Tamil, Malayalam, Telugu and other Indic languages in any script. Native scripts are decided by rule;
+        Latin text by a calibrated classifier that answers <em>uncertain</em> rather than forcing a guess.
+      </PageHeader>
+      <Workspace main={main} aside={aside} />
     </div>
   )
 }

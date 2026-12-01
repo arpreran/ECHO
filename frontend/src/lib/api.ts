@@ -39,93 +39,26 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 const post = <T>(path: string, data: unknown) => request<T>(path, { method: 'POST', body: JSON.stringify(data) })
 
+// Model metadata, registries and experiment reports change only when experiments are re-run, so they are
+// fetched once per session (concurrent callers share one request). Failed requests are not cached.
+const cache = new Map<string, Promise<unknown>>()
+function cached<T>(path: string): Promise<T> {
+  let p = cache.get(path) as Promise<T> | undefined
+  if (!p) {
+    p = request<T>(path)
+    cache.set(path, p)
+    p.catch(() => cache.delete(path))
+  }
+  return p
+}
+export function clearApiCache() { cache.clear() }
+
 // ------------------------------------------------------------------ types
-export type Emotion = 'neutral' | 'happy' | 'supportive' | 'curious'
-
-export interface DetectedLanguage {
-  primary: string
-  primary_name: string
-  confidence: number | null
-  uncertain: boolean
-  languages: string[]
-  code_mixed: boolean
-  text_type: string
-  summary: string | null
-  model: string
-}
-
-export interface Message {
-  id: string
-  conversation_id: string
-  sender: 'user' | 'assistant'
-  content: string
-  created_at: string
-  input_mode: 'text' | 'voice'
-  language: DetectedLanguage | null
-  emotion: Emotion | null
-  metadata: Record<string, unknown>
-}
-
-export interface Conversation {
-  id: string
-  title: string
-  created_at: string
-  updated_at: string
-  message_count: number
-  last_message?: string | null
-}
-
-export interface ChatResponse {
-  conversation_id: string | null
-  conversation_title: string | null
-  persisted: boolean
-  user_message: Message | null
-  assistant_message: Message | null
-  reply: string
-  emotion: Emotion
-  detected_language: DetectedLanguage | null
-  memory_suggestions: string[]
-  context: { recent_turns: number; memories: number; past_snippets: { conversation_id: string; title: string; created_at: string }[] }
-  meta: { provider: string; model: string; user_mood?: string | null; reply_language?: string | null }
-}
-
-export interface Preferences {
-  display_name: string
-  reply_language: 'auto' | 'en' | 'kn' | 'hi' | 'ta' | 'ml'
-  reply_script: 'match' | 'romanized' | 'native'
-  style: 'friendly' | 'concise' | 'detailed' | 'playful'
-  voice_input_lang: string
-  voice_name: string
-  speech_rate: number
-  auto_speak: boolean
-  save_history: boolean
-  use_memories: boolean
-  use_past_conversations: boolean
-  suggest_memories: boolean
-}
-
-export interface Memory {
-  id: string
-  content: string
-  category: string
-  source_message_id: string | null
-  created_at: string
-  updated_at: string
-}
-
-export interface ProviderStatus {
-  chat: { provider: string; model: string; configured: boolean; reachable?: boolean; model_available?: boolean; label?: string }
-  stt: { provider: string; configured: boolean }
-  tts: { provider: string; configured: boolean; model: string | null }
-  lid_available?: boolean
-  data_sent_to_provider?: string[]
-}
-
 export interface Health {
   status: string
-  database_schema_version: number
-  nlp_lab: { lid_ready: boolean; sentiment_models: string[]; errors: string[] }
-  companion: ProviderStatus
+  version: string
+  started_at: string
+  nlp_lab: { lid_ready: boolean; lid_v2_ready: boolean; sentiment_models: string[]; transliteration_languages: string[]; errors: string[]; short_text_fusion_alpha: number | null }
 }
 
 // NLP Lab
@@ -214,40 +147,6 @@ export type ModelKind = 'logreg' | 'linear_svm'
 // ------------------------------------------------------------- endpoints
 export const api = {
   health: () => request<Health>('/api/health'),
-  companion: {
-    status: () => request<ProviderStatus>('/api/companion/status'),
-    chat: (body: { message: string; conversation_id?: string | null; input_mode?: 'text' | 'voice'; incognito?: boolean; history?: { role: string; content: string }[] }) =>
-      post<ChatResponse>('/api/companion/chat', body),
-    transcribe: (audio: Blob, languageHint?: string) => {
-      const fd = new FormData()
-      fd.append('audio', audio, 'speech.webm')
-      if (languageHint) fd.append('language_hint', languageHint)
-      return request<{ text: string; provider: string; model: string; detected_language: DetectedLanguage | null }>('/api/companion/voice/transcribe', { method: 'POST', body: fd })
-    },
-    speak: async (text: string, voice?: string): Promise<ArrayBuffer> => {
-      const res = await fetch('/api/companion/voice/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice: voice || null }) })
-      if (!res.ok) {
-        const b = await res.json().catch(() => ({}))
-        throw new ApiError(b?.detail?.message || b?.detail || 'Speech synthesis failed', res.status)
-      }
-      return res.arrayBuffer()
-    },
-    conversations: () => request<Conversation[]>('/api/companion/conversations'),
-    conversation: (id: string) => request<Conversation & { messages: Message[] }>(`/api/companion/conversations/${id}`),
-    createConversation: (title?: string) => post<Conversation>('/api/companion/conversations', { title: title || 'New conversation' }),
-    rename: (id: string, title: string) => request<Conversation>(`/api/companion/conversations/${id}`, { method: 'PATCH', body: JSON.stringify({ title }) }),
-    remove: (id: string) => request<void>(`/api/companion/conversations/${id}`, { method: 'DELETE' }),
-    removeAll: () => request<{ deleted: number }>('/api/companion/conversations?confirm=true', { method: 'DELETE' }),
-    search: (q: string) => request<{ id: string; conversation_id: string; sender: string; content: string; created_at: string; title: string }[]>(`/api/companion/conversations/search?q=${encodeURIComponent(q)}`),
-    exportUrl: (id: string, format: 'json' | 'markdown') => `/api/companion/conversations/${id}/export?format=${format}`,
-    preferences: () => request<Preferences>('/api/companion/preferences'),
-    savePreferences: (p: Partial<Preferences>) => post<Preferences>('/api/companion/preferences', p),
-    memories: () => request<Memory[]>('/api/companion/memories'),
-    addMemory: (content: string, category = 'general', source_message_id?: string | null) => post<Memory>('/api/companion/memories', { content, category, source_message_id }),
-    updateMemory: (id: string, content: string, category?: string) => request<Memory>(`/api/companion/memories/${id}`, { method: 'PATCH', body: JSON.stringify({ content, category: category || 'general' }) }),
-    deleteMemory: (id: string) => request<void>(`/api/companion/memories/${id}`, { method: 'DELETE' }),
-    deleteAllMemories: () => request<{ deleted: number }>('/api/companion/memories?confirm=true', { method: 'DELETE' }),
-  },
   nlp: {
     status: () => request<{ lid_ready: boolean; sentiment_models: string[]; errors: string[] }>('/api/nlp/status'),
     lid: (text: string) => post<LIDResult>('/api/nlp/language-identification', { text }),
@@ -255,9 +154,9 @@ export const api = {
     sentiment: (text: string, model: ModelKind, language: SentimentLang) => post<SentimentPrediction>('/api/nlp/sentiment', { text, model, language }),
     compare: (text: string, language: SentimentLang) => post<{ supported: boolean; routing: SentimentPrediction['routing']; language_name?: string; results: SentimentPrediction[]; agree?: boolean }>('/api/nlp/compare', { text, language }),
     analyze: (text: string, model: ModelKind, language: SentimentLang) => post<{ language_identification: LIDResult; code_mixing: CodeMixResult; sentiment: SentimentPrediction }>('/api/nlp/analyze', { text, model, language }),
-    models: () => request<ModelInfo[]>('/api/nlp/models'),
+    models: () => cached<ModelInfo[]>('/api/nlp/models'),
     features: (id: string, n = 20) => request<{ id: string; classes: string[]; features: Record<string, { positive: { feature: string; block: string; weight: number }[]; negative: { feature: string; block: string; weight: number }[] }> }>(`/api/nlp/models/${id}/features?n=${n}`),
-    results: () => request<{ lid_results: LidResults | null; sentiment_results: SentimentResults | null; dataset_audit: DatasetAudit | null }>('/api/nlp/results'),
+    results: () => cached<{ lid_results: LidResults | null; sentiment_results: SentimentResults | null; dataset_audit: DatasetAudit | null }>('/api/nlp/results'),
     datasets: () => request<{ sources: { name: string; use: string; licence: string; url: string; citation: string }[]; audit: DatasetAudit | null; lid_data: { word_data: unknown; sentence_data: Record<string, number> | null } }>('/api/nlp/datasets'),
     samples: (params: Record<string, string | number | undefined>) => {
       const q = new URLSearchParams()
@@ -365,6 +264,7 @@ export interface RegistryModel {
   artifacts: { path: string; sha256_16: string | null }[]; trained?: string | null
   evaluation: ({ source: string; test_set: string; n?: number } & Record<string, unknown>)[]
   latency?: Record<string, unknown> | null; limitations: string[]
+  training_status?: string; evaluation_status?: string; deployment?: string; dataset_manifest_sha256?: string
 }
 export interface SliceMetrics { n: number; accuracy: number; accuracy_ci95?: [number, number]; macro_f1: number; macro_f1_ci95?: [number, number]; weighted_f1: number; ece?: number; flagged_share?: number; accuracy_unflagged?: number | null }
 export interface Confusion { rows_gold: string[]; cols_pred: string[]; matrix: number[][] }
@@ -401,9 +301,31 @@ export const api2 = {
   topics: (documents: string[], n_topics: number, method: 'lda' | 'nmf') => post<TopicResult>('/api/nlp/topics', { documents, n_topics, method }),
   similarity: (texts: string[]) => post<SimilarityResult>('/api/nlp/similarity', { texts }),
   summarize: (text: string, n_sentences?: number) => post<SummaryResult>('/api/nlp/summarize', { text, n_sentences }),
-  modules: () => request<ModuleStatus[]>('/api/nlp/modules'),
-  registry: () => request<{ generated_at: string | null; generator?: string; models: RegistryModel[] }>('/api/nlp/registry'),
-  lidBenchmarks: () => request<LidBenchmarks>('/api/nlp/benchmarks/lid'),
-  research: () => request<{ transliteration: Record<string, TranslitEval>; sentiment_routing: RoutingComparison | null }>('/api/nlp/research/v2'),
+  modules: () => cached<ModuleStatus[]>('/api/nlp/modules'),
+  registry: () => cached<{ generated_at: string | null; generator?: string; models: RegistryModel[] }>('/api/nlp/registry'),
+  lidBenchmarks: () => cached<LidBenchmarks>('/api/nlp/benchmarks/lid'),
+  research: () => cached<{ transliteration: Record<string, TranslitEval>; sentiment_routing: RoutingComparison | null }>('/api/nlp/research/v2'),
+  inventory: () => cached<DatasetInventory>('/api/nlp/datasets/inventory'),
+  experiments: () => cached<{ generated_at: string; generator: string; experiments: Experiment[] }>('/api/nlp/experiments'),
+  lidInfo: () => cached<Record<string, unknown>>('/api/nlp/lid/v2/info'),
+  inferenceLog: (n = 50) => request<{ endpoint: string; ms: number; ok: boolean; at: string }[]>(`/api/nlp/inference-log?n=${n}`),
   sentiment: (text: string, model: ModelKind, language: SentimentLang, lid_version: 'v1' | 'v2') => post<SentimentPrediction>('/api/nlp/sentiment', { text, model, language, lid_version }),
+}
+
+export interface DatasetEntry {
+  id: string; name: string; kind: 'source' | 'processed' | 'augmented' | 'synthetic' | 'gold'
+  licence?: string; url?: string; citation?: string; languages?: string[]; used_for?: string; annotation?: string
+  checksum?: string | null; file?: string; rows?: number | null; quality_status?: string
+  split_by_label?: Record<string, Record<string, number>>; source_by_form?: Record<string, Record<string, number>>
+  source_by_split?: Record<string, Record<string, number>>; length_buckets?: Record<string, Record<string, number>>
+  clean_vs_flagged?: Record<string, Record<string, number>>; quality_flags?: Record<string, number>
+  dedup?: Record<string, number>; sources?: Record<string, number>; attestation?: Record<string, number>; ambiguous_strings?: number
+  labels_count?: Record<string, number>; tokens?: number; token_labels?: Record<string, number>
+  by_language_split?: Record<string, Record<string, number>>; files?: string[]
+  sentiment_cleaning?: Record<string, Record<string, unknown>>; sentiment_label_distribution?: Record<string, Record<string, number>>
+}
+export interface DatasetInventory { generated_at: string; generator: string; manifest: string; sources: DatasetEntry[]; derived: DatasetEntry[] }
+export interface Experiment {
+  id: string; title: string; category: string; date: string; script: string; status: string; models: string[]; dataset: string
+  metrics: Record<string, number | string>; note: string; source: string; bytes: number
 }

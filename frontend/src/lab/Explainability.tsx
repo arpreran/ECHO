@@ -35,13 +35,13 @@ export function Explainability() {
   )
 }
 
-function GlobalFeatures() {
+export function GlobalFeatures() {
   const models = useAsync(() => api.nlp.models())
   const [id, setId] = useState('kn_logreg')
   const [cls, setCls] = useState<'positive' | 'negative' | 'neutral'>('positive')
   const feats = useAsync(() => api.nlp.features(id, 20), [id])
   return (
-    <Panel className="mt-6" title="Global explanation: strongest features per class" actions={
+    <Panel title="Global explanation: strongest features per class" actions={
       models.data && <Select value={id} onChange={setId} options={models.data.map((m) => ({ value: m.id, label: `${m.language_name} · ${m.model}` }))} />}>
       <div className="mb-4"><Segmented value={cls} onChange={setCls} options={[{ value: 'positive', label: 'Positive' }, { value: 'neutral', label: 'Neutral' }, { value: 'negative', label: 'Negative' }]} /></div>
       {feats.loading ? <Loading /> : feats.error ? <ErrorState error={feats.error} onRetry={feats.reload} /> : feats.data && (
@@ -51,7 +51,7 @@ function GlobalFeatures() {
               <div className="eyebrow mb-2">{dir === 'positive' ? `Pushes towards ${cls}` : `Pushes away from ${cls}`}</div>
               <ol className="space-y-1">
                 {feats.data!.features[cls][dir].map((f, i) => (
-                  <li key={i} className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.02] px-3 py-1.5 text-xs">
+                  <li key={i} className="flex items-center justify-between gap-3 rounded-md bg-white/[0.02] px-3 py-1.5 text-xs">
                     <span className="truncate font-mono text-fog"><span className="mr-2 text-mist">{f.block}</span>“{f.feature}”</span>
                     <span className="font-mono tabular-nums" style={{ color: f.weight >= 0 ? '#34d399' : '#fb7185' }}>{f.weight.toFixed(3)}</span>
                   </li>

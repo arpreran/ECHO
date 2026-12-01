@@ -534,6 +534,9 @@ These findings suggest that, for classical models, the most useful form of "lang
 
 ## 18A. Extension: ECHO NLP Lab 2.0 (December 2026)
 
+The system is now presented exclusively as **ECHO — Multilingual Intelligence Research Lab**, a research platform for
+multilingual and romanized Dravidian language processing; it has no conversational or voice component.
+
 This paper describes the v1.0 system (five classes). The project was then extended twice: v1.1 (13 classes) was
 deployed before this release, and NLP Lab 2.0 adds calibrated, abstaining language identification for en, kn, ta, ml,
 te and other Indic, a short-input strategy, token-level tagging with offsets, transliteration, and a like-for-like

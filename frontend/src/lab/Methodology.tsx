@@ -29,7 +29,7 @@ const LIMITS = [
   'NLP Lab 2.0: Telugu data is formal Dakshina text only; there is no informal romanized Telugu in training or test.',
   'NLP Lab 2.0: validation and test data come from the same corpora, so the reported numbers are in-domain; chat messages may differ.',
   'NLP Lab 2.0: NER, POS tagging and emotion detection are PLANNED, not implemented: no labelled data or validated model for these languages is available in the project.',
-  '(v1 historical) Sentiment data are YouTube movie-trailer comments; performance on other domains (including companion chat) is not measured.',
+  '(v1 historical) Sentiment data are YouTube movie-trailer comments; performance on other domains (including chat messages) is not measured.',
   'The 3-class task drops Mixed_feelings and maps unknown_state to neutral. That is a modelling choice, not the original annotation scheme.',
   'Kannada has only 561 test comments after cleaning, so its confidence intervals are wide. Native-script Kannada is particularly scarce.',
   'Word-level LID is evaluated on dictionary words out of context; no gold word-level annotation of code-mixed sentences was available. Code-mixing statistics therefore inherit word-LID errors (~72% accuracy on held-out words).',
@@ -41,7 +41,7 @@ const LIMITS = [
 export function Methodology() {
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Methodology" title="How the NLP Lab works">
+      <PageHeader eyebrow="Research" title="Methodology">
         Only Python, scikit-learn, NumPy, SciPy, pandas, Unicode processing and regular expressions are used. No generative AI, external AI API, LLM, or
         pretrained transformer (MuRIL, XLM-R, IndicBERT, …) is involved in any prediction, experiment or metric. The off-the-shelf langid.py baseline is a
         Naive Bayes classifier.
@@ -50,25 +50,25 @@ export function Methodology() {
         <ol className="space-y-4">
           {V2_STEPS.map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[32px_1fr] gap-3">
-              <span className="grid size-7 place-items-center rounded-lg bg-cyan-glow/15 font-mono text-xs text-cyan-300">{i + 1}</span>
-              <div><h3 className="text-sm font-semibold text-white">{t}</h3><p className="mt-1 text-sm leading-relaxed text-mist">{d}</p></div>
+              <span className="grid size-7 place-items-center rounded-lg bg-cyan-glow/10 font-mono text-xs text-cyan-soft">{i + 1}</span>
+              <div><h3 className="text-sm font-semibold text-snow">{t}</h3><p className="mt-1 text-sm leading-relaxed text-mist">{d}</p></div>
             </li>
           ))}
         </ol>
       </Panel>
-      <Panel title="Version 1.1 pipeline (retained: v1 API, Companion tagging, sentiment features)">
+      <Panel title="Version 1.1 pipeline (retained: v1 API, default token tagger, sentiment features)">
         <ol className="space-y-4">
           {STEPS.map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[32px_1fr] gap-3">
-              <span className="grid size-7 place-items-center rounded-lg bg-violet-glow/15 font-mono text-xs text-violet-300">{i + 1}</span>
-              <div><h3 className="text-sm font-semibold text-white">{t}</h3><p className="mt-1 text-sm leading-relaxed text-mist">{d}</p></div>
+              <span className="grid size-7 place-items-center rounded-lg bg-violet-glow/15 font-mono text-xs text-violet-soft">{i + 1}</span>
+              <div><h3 className="text-sm font-semibold text-snow">{t}</h3><p className="mt-1 text-sm leading-relaxed text-mist">{d}</p></div>
             </li>
           ))}
         </ol>
       </Panel>
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Reproduce">
-          <pre className="overflow-x-auto rounded-xl bg-ink-900 p-4 font-mono text-xs text-fog">{`.venv\\Scripts\\python experiments\\train_lid.py
+          <pre className="overflow-x-auto rounded-md bg-ink-900 p-4 font-mono text-xs text-fog">{`.venv\\Scripts\\python experiments\\train_lid.py
 .venv\\Scripts\\python experiments\\run_sentiment.py`}</pre>
           <p className="mt-3 text-xs text-mist">Outputs: models/lid/*.joblib, models/sentiment/*.joblib, experiments/results/lid_results.json, sentiment_results.json, dataset_audit.json.</p>
         </Panel>
