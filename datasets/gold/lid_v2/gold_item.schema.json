@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "echo/lid_v2/gold_item.schema.json",
+  "title": "ECHO LID v2 gold-set item",
+  "description": "One evaluation item. Items with status other than 'gold' are NOT gold data and must not be used to report results.",
+  "type": "object",
+  "required": ["item_id", "text", "origin", "source", "stratum", "target_language", "status", "tokens", "annotations"],
+  "additionalProperties": false,
+  "properties": {
+    "item_id": {"type": "string", "pattern": "^g2-(en|kn|ta|ml|te)-[a-z_]+-[0-9]{4}$"},
+    "text": {"type": "string", "description": "Exact text shown to annotators. Empty only for an unfilled elicitation slot."},
+    "origin": {"enum": ["corpus", "elicited"]},
+    "source": {"enum": ["dravidiancodemix", "dravidiancodemix-not-language", "dakshina", "tatoeba", "word-lists", "elicited"]},
+    "source_id": {"type": ["string", "null"], "description": "Identifier in the processed v2 data (traceability)."},
+    "licence": {"type": "string"},
+    "stratum": {"enum": ["short_romanized", "romanized_conversational", "formal_romanized", "native_script", "mixed_script",
+                          "code_mixed_en", "spelling_variation", "ambiguous_short_word", "informal_social", "english_with_entities"]},
+    "target_language": {"enum": ["en", "kn", "ta", "ml", "te"], "description": "Language the stratum was sampled for. NOT a label."},
+    "weak_label": {"type": ["string", "null"], "description": "What the source corpus claims. NOT a label; never shown as an answer."},
+    "rank": {"type": "integer", "minimum": 0, "description": "Order within the stratum (sampling order)."},
+    "reserve": {"type": "boolean", "description": "Oversampled replacement candidate; annotated only if an in-quota item is rejected."},
+    "prompt": {"type": ["string", "null"], "description": "Scenario prompt for elicited items."},
+    "variant_group": {"type": ["string", "null"], "description": "Links spelling variants of one message; they always share a split."},
+    "writer_id": {"type": ["string", "null"]},
+    "writer_intended_language": {"type": ["string", "null"]},
+    "status": {"enum": ["unverified", "annotated", "double_annotated", "needs_adjudication", "adjudicated", "gold", "rejected"]},
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["i", "token", "start", "end", "script"],
+        "additionalProperties": false,
+        "properties": {
+          "i": {"type": "integer", "minimum": 0},
+          "token": {"type": "string"},
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 1},
+          "script": {"type": "string"}
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["annotator_id", "sentence_label", "token_labels", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "annotator_id": {"type": "string"},
+          "round": {"enum": ["pilot", "main", "reannotation"]},
+          "sentence_label": {"enum": ["en", "kn", "ta", "ml", "te", "other_indic", "mixed", "ambiguous", "other_language", "not_language"]},
+          "dominant_language": {"enum": ["en", "kn", "ta", "ml", "te", "other_indic", null]},
+          "ambiguous_between": {"type": "array", "items": {"enum": ["en", "kn", "ta", "ml", "te", "other_indic"]}},
+          "token_labels": {"type": "array", "items": {"enum": ["en", "kn", "ta", "ml", "te", "other_indic", "ne", "univ", "mixed", "ambiguous", "other"]}},
+          "confidence": {"enum": [1, 2, 3]},
+          "notes": {"type": "string"},
+          "token_notes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "adjudication": {
+      "type": ["object", "null"],
+      "properties": {
+        "adjudicator_id": {"type": "string"},
+        "sentence_label": {"type": "string"},
+        "dominant_language": {"type": ["string", "null"]},
+        "ambiguous_between": {"type": "array", "items": {"type": "string"}},
+        "token_labels": {"type": "array", "items": {"type": "string"}},
+        "reason": {"type": "string"}
+      }
+    },
+    "gold": {
+      "type": ["object", "null"],
+      "description": "Final labels; present only when status = gold.",
+      "properties": {
+        "sentence_label": {"type": "string"},
+        "dominant_language": {"type": ["string", "null"]},
+        "ambiguous_between": {"type": "array", "items": {"type": "string"}},
+        "token_labels": {"type": "array", "items": {"type": "string"}},
+        "decided_by": {"enum": ["agreement", "adjudication"]}
+      }
+    }
+  }
+}

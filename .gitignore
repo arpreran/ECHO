@@ -22,3 +22,8 @@ experiments/results/*.log
 # local tools and personal documents
 .claude/
 report_and_presentation/
+
+# large dataset downloads (re-fetchable; checksums recorded in datasets/processed/lid_v2/manifest.json)
+datasets/downloads/
+# Office lock files
+~$*

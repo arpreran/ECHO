@@ -119,10 +119,16 @@ def sentence_data(eng_sents: list[str]) -> pd.DataFrame:
 
 # ------------------------------------------------------------ metrics
 def evaluate(y_true, y_pred, labels) -> dict:
+    # Macro-F1 is averaged over the classes present in y_true. Averaging over all `labels` (the code
+    # up to fde4874) counted absent classes as F1 = 0, so per-source scores were meaningless
+    # (Tatoeba: 99.3% accuracy, "macro-F1" 0.077). See experiments/lid_v2/common.py.
+    present = [c for c in labels if c in set(y_true)]
     return {
         "n": int(len(y_true)),
         "accuracy": round(float(accuracy_score(y_true, y_pred)), 4),
-        "macro_f1": round(float(f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)), 4),
+        "macro_f1": round(float(f1_score(y_true, y_pred, labels=present, average="macro", zero_division=0)), 4),
+        "macro_f1_over_all_labels_legacy": round(float(f1_score(y_true, y_pred, labels=labels, average="macro",
+                                                                zero_division=0)), 4),
         "per_class": {k: {m: round(float(v), 4) for m, v in d.items()}
                       for k, d in classification_report(y_true, y_pred, labels=labels, output_dict=True,
                                                         zero_division=0).items() if k in labels},

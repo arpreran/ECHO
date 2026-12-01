@@ -1,0 +1,150 @@
+{
+ "v1.1_13class (fde4874, deployed)": {
+  "sentence_test_overall": {
+   "n": 67021,
+   "accuracy": 0.9376,
+   "macro_f1_corrected": 0.9377,
+   "macro_f1_legacy_all_labels": 0.9377,
+   "classes_present": [
+    "en",
+    "kn_rom",
+    "ta_rom",
+    "ml_rom",
+    "te_rom",
+    "hi_rom",
+    "mr_rom",
+    "gu_rom",
+    "pa_rom",
+    "bn_rom",
+    "ur_rom",
+    "sd_rom",
+    "si_rom"
+   ]
+  },
+  "sentence_test_by_source": {
+   "dakshina": {
+    "n": 59385,
+    "accuracy": 0.9344,
+    "macro_f1_corrected": 0.9355,
+    "macro_f1_legacy_all_labels": 0.8635,
+    "classes_present": [
+     "kn_rom",
+     "ta_rom",
+     "ml_rom",
+     "te_rom",
+     "hi_rom",
+     "mr_rom",
+     "gu_rom",
+     "pa_rom",
+     "bn_rom",
+     "ur_rom",
+     "sd_rom",
+     "si_rom"
+    ]
+   },
+   "dravidiancodemix": {
+    "n": 4636,
+    "accuracy": 0.9433,
+    "macro_f1_corrected": 0.9306,
+    "macro_f1_legacy_all_labels": 0.2147,
+    "classes_present": [
+     "kn_rom",
+     "ta_rom",
+     "ml_rom"
+    ]
+   },
+   "tatoeba": {
+    "n": 3000,
+    "accuracy": 0.9927,
+    "macro_f1_corrected": 0.9963,
+    "macro_f1_legacy_all_labels": 0.0766,
+    "classes_present": [
+     "en"
+    ]
+   }
+  },
+  "word_test": {
+   "n": 41870,
+   "accuracy": 0.6011,
+   "macro_f1_corrected": 0.5664,
+   "macro_f1_legacy_all_labels": 0.5664,
+   "classes_present": [
+    "en",
+    "kn_rom",
+    "ta_rom",
+    "ml_rom",
+    "te_rom",
+    "hi_rom",
+    "mr_rom",
+    "gu_rom",
+    "pa_rom",
+    "bn_rom",
+    "ur_rom",
+    "sd_rom",
+    "si_rom"
+   ]
+  }
+ },
+ "v1.0_5class (5869594)": {
+  "sentence_test_overall": {
+   "n": 27501,
+   "accuracy": 0.9594,
+   "macro_f1_corrected": 0.9608,
+   "macro_f1_legacy_all_labels": 0.9608,
+   "classes_present": [
+    "en",
+    "kn_rom",
+    "ta_rom",
+    "ml_rom",
+    "hi_rom"
+   ]
+  },
+  "sentence_test_by_source": {
+   "dakshina": {
+    "n": 19871,
+    "accuracy": 0.9568,
+    "macro_f1_corrected": 0.9587,
+    "macro_f1_legacy_all_labels": 0.7669,
+    "classes_present": [
+     "kn_rom",
+     "ta_rom",
+     "ml_rom",
+     "hi_rom"
+    ]
+   },
+   "dravidiancodemix": {
+    "n": 4630,
+    "accuracy": 0.9501,
+    "macro_f1_corrected": 0.9342,
+    "macro_f1_legacy_all_labels": 0.5605,
+    "classes_present": [
+     "kn_rom",
+     "ta_rom",
+     "ml_rom"
+    ]
+   },
+   "tatoeba": {
+    "n": 3000,
+    "accuracy": 0.9913,
+    "macro_f1_corrected": 0.9956,
+    "macro_f1_legacy_all_labels": 0.1991,
+    "classes_present": [
+     "en"
+    ]
+   }
+  },
+  "word_test": {
+   "n": 25956,
+   "accuracy": 0.7233,
+   "macro_f1_corrected": 0.7208,
+   "macro_f1_legacy_all_labels": 0.7208,
+   "classes_present": [
+    "en",
+    "kn_rom",
+    "ta_rom",
+    "ml_rom",
+    "hi_rom"
+   ]
+  }
+ }
+}

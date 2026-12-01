@@ -1,0 +1,89 @@
+{
+ "seed": 42,
+ "inputs": {
+  "dakshina_tar": "datasets/downloads/dakshina_full/dakshina_dataset_v1.0.tar",
+  "aksharantar": [
+   "datasets/downloads/aksharantar/kan.zip",
+   "datasets/downloads/aksharantar/tam.zip",
+   "datasets/downloads/aksharantar/mal.zip",
+   "datasets/downloads/aksharantar/tel.zip"
+  ],
+  "tatoeba": "datasets/raw/tatoeba/eng_sentences.tsv.bz2",
+  "dravidiancodemix": "datasets/raw/dravidiancodemix/DravidianCodeMix/*_sentiment_{train,dev,test}.csv"
+ },
+ "input_sha256": {
+  "tatoeba": "f634eaaf26623c2a2e170be2dae54b18388479311ae8619d04889df4e5d021f3",
+  "dakshina_tar": "83530bec211893d9df429298f42e63c350c25ad56f9f5172f85edb0575ee5b03",
+  "aksharantar_revision": "revision e418c1fc928d9f5393af33268472cf20c1891be8"
+ },
+ "label_space": [
+  "en",
+  "kn",
+  "ta",
+  "ml",
+  "te",
+  "other_indic"
+ ],
+ "parameters": {
+  "tatoeba_ranges": {
+   "v1_train": [
+    0,
+    12000
+   ],
+   "v1_test": [
+    12000,
+    15000
+   ],
+   "val": [
+    15000,
+    18000
+   ],
+   "train_extra": [
+    18000,
+    60000
+   ],
+   "short_test_from": 60000,
+   "short_test_n": 1500
+  },
+  "aksharantar_indiccorp_cap_per_language": 150000,
+  "english_lexicon_min_count": 10,
+  "english_lexicon_size": 22512
+ },
+ "sentences": {
+  "rows": 364247,
+  "rows_before_dedup_by_source_split": {
+   "dakshina/val": 11924,
+   "dakshina/train": 107832,
+   "dakshina/test": 119760,
+   "dravidiancodemix/train": 53262,
+   "dravidiancodemix/val": 6705,
+   "dravidiancodemix/test": 6668,
+   "tatoeba/train": 54000,
+   "tatoeba/test": 4500,
+   "tatoeba/val": 3000
+  },
+  "dedup": {
+   "cross_language_conflict_rows_removed": 91,
+   "cross_language_conflict_keys": 34,
+   "val_removed_seen_in_train": 348,
+   "test_removed_seen_in_train_or_val": 1096,
+   "within_split_duplicates_removed_train": 1608,
+   "within_split_duplicates_removed_test": 240,
+   "within_split_duplicates_removed_val": 21
+  },
+  "gold_blocklist_size": 0
+ },
+ "dcm_not_language_pool": 4667,
+ "words": {
+  "rows": 1415885,
+  "rows_in": 1807747,
+  "rows_moved_to_higher_priority_split": {
+   "train->test": 90909,
+   "train->val": 51408,
+   "val->test": 10749
+  },
+  "unique_strings": 1415885
+ },
+ "codemix_synthetic_test": 4000,
+ "spelling_variants_test": 2000
+}
