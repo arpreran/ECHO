@@ -1,0 +1,4 @@
+real_only {'train_rows': 142426, 'val_real': {'n': 13160, 'accuracy': 0.968, 'macro_f1': 0.9578}, 'val_real_short_1to3': {'n': 721, 'accuracy': 0.828, 'macro_f1': 0.7904}, 'val_windows': {'n': 12244, 'accuracy': 0.9083, 'macro_f1': 0.8695}}
+real+windows {'train_rows': 272328, 'val_real': {'n': 13160, 'accuracy': 0.9678, 'macro_f1': 0.9573}, 'val_real_short_1to3': {'n': 721, 'accuracy': 0.828, 'macro_f1': 0.7891}, 'val_windows': {'n': 12244, 'accuracy': 0.91, 'macro_f1': 0.8709}}
+real+lex {'train_rows': 284526, 'val_real': {'n': 13160, 'accuracy': 0.9679, 'macro_f1': 0.9599}, 'val_real_short_1to3': {'n': 721, 'accuracy': 0.8474, 'macro_f1': 0.8172}, 'val_windows': {'n': 12244, 'accuracy': 0.9071, 'macro_f1': 0.8705}}
+real+windows+lex {'train_rows': 414428, 'val_real': {'n': 13160, 'accuracy': 0.9679, 'macro_f1': 0.96}, 'val_real_short_1to3': {'n': 721, 'accuracy': 0.8502, 'macro_f1': 0.8218}, 'val_windows': {'n': 12244, 'accuracy': 0.9095, 'macro_f1': 0.8741}}

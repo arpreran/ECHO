@@ -65,7 +65,7 @@ def to_v2(label: str | None) -> str | None:
     base = label[:-4] if label.endswith("_rom") else label
     if base in PRIMARY:
         return base
-    if base in ("univ", "other", UNCERTAIN):
+    if base in ("univ", "other", UNCERTAIN, OTHER_INDIC):
         return base
     if base in DAKSHINA_LANGS:
         return OTHER_INDIC

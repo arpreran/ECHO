@@ -297,3 +297,113 @@ export interface DatasetAudit {
   code_mixing_mean_cmi: Record<string, number>
   note: string
 }
+
+// ------------------------------------------------------------------ NLP Lab 2.0
+export type V2Label = 'en' | 'kn' | 'ta' | 'ml' | 'te' | 'other_indic'
+export interface V2Token {
+  token: string; start: number; end: number; script: string
+  label: string | null; probability: number | null; probability_type: string | null; uncertain: boolean
+  alternatives: { label: string; probability: number }[]; source: string | null
+  word_model_probabilities?: Record<string, number>
+}
+export interface V2Explanation { target_class: string; raw_score: number; bias: number; score_type: string; features: { feature: string; contribution: number }[]; method: string }
+export interface LIDv2Result {
+  model_version: string
+  label: string; label_name: string; forced_label: string | null; forced_label_name: string | null
+  status: 'predicted' | 'uncertain' | 'insufficient_evidence' | 'unsupported_script'
+  probability: number | null; probability_type: string; threshold: number | null
+  probabilities: Record<string, number> | null; raw_scores: Record<string, number> | null
+  alternatives: { label: string; probability: number }[]
+  decision_source: string; text_type: string; short_input: boolean; n_word_tokens: number
+  script_profile: LIDResult['script_profile']
+  tokens: V2Token[]; token_language_counts: Record<string, number>
+  explanation?: V2Explanation | null; notes: string[]
+  token_tagger?: { id: TokenTagger; note: string }
+}
+export type TokenTagger = 'v1.1' | 'v2.0'
+export interface CodeMixV2Metrics {
+  status: 'ok' | 'insufficient_tokens'; tokens: number; language_tokens: number; language_independent_tokens: number
+  uncertain_language_tokens: number; language_counts: Record<string, number>; language_distribution: Record<string, number>
+  spans: { lang: string; length: number }[]; cmi: number | null; m_index: number | null; i_index: number | null
+  switch_points: number | null; is_code_mixed: boolean | null; dominant_language: string | null; k?: number
+  transitions?: { from: string; to: string; after_language_token: number }[]
+}
+export interface CodeMixV2Result {
+  model_version: string; token_tagger: { id: TokenTagger; note: string }; tokens: V2Token[]; metrics: CodeMixV2Metrics
+  sentence: Pick<LIDv2Result, 'label' | 'forced_label' | 'status' | 'probability' | 'probability_type' | 'decision_source' | 'text_type'>
+  uncertain_tokens: number[]; definitions: Record<string, string>; language_names: Record<string, string>; limitations: string[]
+}
+export interface RomanizedResult {
+  sentence: Partial<LIDv2Result>
+  tokens: { token: string; start: number; end: number; script: string; label: string | null; probability: number | null; uncertain: boolean; basic: string; variant_key: string; folded: boolean }[]
+  fold_rules: string[]; note: string
+}
+export interface TranslitCandidate { text: string; source: 'lexicon' | 'model'; attestations?: number; relative_score?: number }
+export interface TranslitResult {
+  language: string; language_name: string; input: string; output: string
+  words: { input: string; start: number; end: number; candidates: TranslitCandidate[]; ambiguous: boolean; lid_label?: string; lid_note?: string | null }[]
+  model: { id: string; test_top1?: number; test_top5?: number; test_cer?: number; train_pairs?: number }; notes: string[]
+}
+export interface KeywordResult { method: string; description: string; keywords: { keyphrase: string; score: number; frequency: number }[]; score_meaning: string; limitations: string[] }
+export interface TopicResult {
+  method: string; n_topics: number; n_documents: number; vocabulary_size: number; description: string; coherence_note: string
+  topics: { topic: number; words: { word: string; weight: number }[]; coherence_umass: number | null; coherence_npmi: number | null; documents: number; label_hint: string }[]
+  document_topics: { document: number; text: string; topic: number; distribution: number[] }[]
+}
+export interface SimilarityResult {
+  texts: string[]; matrix_char_cosine: number[][]; thresholds: { duplicate: number; near_duplicate: number }; folding: string; limitations: string[]
+  pairs: { a: number; b: number; char_tfidf_cosine: number; word_tfidf_cosine: number; folded_char_cosine: number; word_jaccard: number; verdict: string }[]
+}
+export interface SummaryResult {
+  summary: string; n_input_sentences: number; n_selected: number; method: string; limitations: string[]
+  sentences: { index: number; text: string; start: number; end: number; textrank_score: number; selected: boolean }[]
+}
+export interface ModuleStatus { id: string; name: string; page: string | null; endpoints: string[]; status: 'COMPLETE' | 'EXPERIMENTAL' | 'PARTIAL' | 'PLANNED'; evidence: string; limitations: string[] }
+export interface RegistryModel {
+  id: string; task: string; version: string; status: string; architecture: string; languages?: string; classes?: string[]
+  training_data?: string; n_train?: unknown; n_train_sentences?: number; n_features?: number; hyperparameters?: Record<string, unknown>
+  artifacts: { path: string; sha256_16: string | null }[]; trained?: string | null
+  evaluation: ({ source: string; test_set: string; n?: number } & Record<string, unknown>)[]
+  latency?: Record<string, unknown> | null; limitations: string[]
+}
+export interface SliceMetrics { n: number; accuracy: number; accuracy_ci95?: [number, number]; macro_f1: number; macro_f1_ci95?: [number, number]; weighted_f1: number; ece?: number; flagged_share?: number; accuracy_unflagged?: number | null }
+export interface Confusion { rows_gold: string[]; cols_pred: string[]; matrix: number[][] }
+export interface GridRow { feature: string; classifier: string; n_features: number; val_real_macro_f1: number; val_windows_macro_f1: number; selection_score: number; fit_seconds: number; predict_ms_per_1k: number }
+export interface LidBenchmarks {
+  systems: Record<string, string>; label_space: string[]; test_set_sizes: Record<string, number>
+  sentence_slices: Record<string, Record<string, SliceMetrics>>
+  other_tests: Record<string, Record<string, Record<string, unknown>>>
+  short_windows_augmented: { note: string; by_window_length: Record<string, Record<string, number>> } & Record<string, unknown>
+  confusion_matrices: Record<string, Record<string, Confusion>>
+  calibration_reliability: Record<string, { ece: number; reliability: { bin: string; n: number; mean_conf: number; accuracy: number }[] } | null>
+  model_selection: {
+    benchmark_grid_validation: Record<string, GridRow>
+    selection_rule: string
+    short_text_ablation: { variants: Record<string, Record<string, { n: number; accuracy: number; macro_f1: number } | number>> } | null
+    final_sentence_model: Record<string, unknown> | null; word_model: Record<string, unknown> | null; context_lambda: { grid: Record<string, { token_accuracy: number; token_macro_f1: number }>; selected_lambda: number } | null
+  }
+  'latency_v2.0'?: Record<string, number | string> | null; notes: string[]
+}
+export interface TranslitEval { language: string; selected_lm_weight: number; dakshina_test: { n_inputs: number; top1_accuracy: number; top5_accuracy: number; cer_top1: number; ms_per_word: number }; aksharantar_test_sample?: { n_inputs: number; top1_accuracy: number; top5_accuracy: number; cer_top1: number } }
+export interface RoutingComparison {
+  n_test: number; routing_accuracy_v1: number; routing_accuracy_v2: number; routing_coverage_v1: number; routing_coverage_v2: number
+  routing_accuracy_v1_by_language: Record<string, number>; routing_accuracy_v2_by_language: Record<string, number>
+  models: Record<string, Record<string, { pooled: { n: number; accuracy: number; macro_f1: number; weighted_f1: number }; by_language: Record<string, { n: number; accuracy: number; macro_f1: number }> }>>
+  notes: string[]
+}
+
+export const api2 = {
+  lid: (text: string, token_tagger: TokenTagger = 'v1.1') => post<LIDv2Result>('/api/nlp/language-identification', { text, version: 'v2', token_tagger }),
+  codeMixing: (text: string, token_tagger: TokenTagger = 'v1.1') => post<CodeMixV2Result>('/api/nlp/code-mixing', { text, version: 'v2', token_tagger }),
+  romanized: (text: string) => post<RomanizedResult>('/api/nlp/romanized/normalize', { text }),
+  transliterate: (text: string, language: 'kn' | 'ta' | 'ml' | 'te', k = 5) => post<TranslitResult>('/api/nlp/transliterate', { text, language, k }),
+  keywords: (text: string, method: 'tfidf' | 'yake' | 'textrank', top = 10) => post<KeywordResult>('/api/nlp/keywords', { text, method, top }),
+  topics: (documents: string[], n_topics: number, method: 'lda' | 'nmf') => post<TopicResult>('/api/nlp/topics', { documents, n_topics, method }),
+  similarity: (texts: string[]) => post<SimilarityResult>('/api/nlp/similarity', { texts }),
+  summarize: (text: string, n_sentences?: number) => post<SummaryResult>('/api/nlp/summarize', { text, n_sentences }),
+  modules: () => request<ModuleStatus[]>('/api/nlp/modules'),
+  registry: () => request<{ generated_at: string | null; generator?: string; models: RegistryModel[] }>('/api/nlp/registry'),
+  lidBenchmarks: () => request<LidBenchmarks>('/api/nlp/benchmarks/lid'),
+  research: () => request<{ transliteration: Record<string, TranslitEval>; sentiment_routing: RoutingComparison | null }>('/api/nlp/research/v2'),
+  sentiment: (text: string, model: ModelKind, language: SentimentLang, lid_version: 'v1' | 'v2') => post<SentimentPrediction>('/api/nlp/sentiment', { text, model, language, lid_version }),
+}

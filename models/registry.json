@@ -1,0 +1,824 @@
+{
+ "generated_at": "2026-12-01T21:37:05",
+ "generator": "experiments/build_registry.py",
+ "models": [
+  {
+   "id": "lid-v1.1",
+   "task": "Language identification (sentence + word)",
+   "version": "1.1",
+   "status": "retained (default for /language-identification v1, Companion tagging, sentiment features)",
+   "architecture": "Sentence: char_wb 1-4-gram TF-IDF + multinomial Logistic Regression; word: char_wb 1-5-gram TF-IDF + LR; sentence-context word decoding; short-input fusion",
+   "classes": [
+    "en",
+    "kn_rom",
+    "ta_rom",
+    "ml_rom",
+    "te_rom",
+    "hi_rom",
+    "mr_rom",
+    "gu_rom",
+    "pa_rom",
+    "bn_rom",
+    "ur_rom",
+    "sd_rom",
+    "si_rom"
+   ],
+   "languages": "en + 12 romanized South Asian languages; native scripts by rule",
+   "training_data": "Dakshina dev romanized sentences + lexicons, DravidianCodeMix train (Latin), Tatoeba English",
+   "n_train_sentences": 87451,
+   "hyperparameters": {
+    "sentence_C": 10.0,
+    "word_C": 3.0
+   },
+   "artifacts": [
+    {
+     "path": "models/lid/word_lid.joblib",
+     "sha256_16": "f34416d63fb04e8e"
+    },
+    {
+     "path": "models/lid/sentence_lid.joblib",
+     "sha256_16": "b3eb4c0890a2bd71"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/lid_v2/v1_metrics_corrected.json",
+     "test_set": "v1 historical test (13 classes)",
+     "n": 67021,
+     "accuracy": 0.9376,
+     "macro_f1_corrected": 0.9377
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / all",
+     "n": 129548,
+     "accuracy": 0.9827,
+     "macro_f1": 0.9719,
+     "weighted_f1": 0.9827,
+     "ece": null,
+     "accuracy_ci95": [
+      0.982,
+      0.9834
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_clean",
+     "n": 66264,
+     "accuracy": 0.9765,
+     "macro_f1": 0.9649,
+     "weighted_f1": 0.9765,
+     "ece": 0.0116,
+     "accuracy_ci95": [
+      0.9755,
+      0.9777
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_short_1to3_clean",
+     "n": 6245,
+     "accuracy": 0.8586,
+     "macro_f1": 0.806,
+     "weighted_f1": 0.8583,
+     "ece": 0.0146,
+     "accuracy_ci95": [
+      0.8508,
+      0.8664
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_informal_dcm",
+     "n": 4571,
+     "accuracy": 0.942,
+     "macro_f1": 0.9303,
+     "weighted_f1": 0.9535,
+     "ece": 0.0246,
+     "accuracy_ci95": [
+      0.9348,
+      0.9485
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / native_script",
+     "n": 59333,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "weighted_f1": 1.0,
+     "ece": null,
+     "accuracy_ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "SYNTHETIC code-mixed tokens",
+     "n": 33330,
+     "accuracy": 0.9382,
+     "macro_f1": 0.9432
+    }
+   ],
+   "limitations": [
+    "13 fine classes; merged to the v2 label space for comparison.",
+    "No abstention threshold tuned on validation data; single words are always flagged uncertain."
+   ]
+  },
+  {
+   "id": "lid-v1.0",
+   "task": "Language identification",
+   "version": "1.0",
+   "status": "historical baseline (not served)",
+   "architecture": "char n-gram TF-IDF + Logistic Regression, 5 classes (en, kn, ta, ml, hi)",
+   "classes": [
+    "en",
+    "kn_rom",
+    "ta_rom",
+    "ml_rom",
+    "hi_rom"
+   ],
+   "training_data": "as v1.1 but 5 languages",
+   "artifacts": [
+    {
+     "path": "models/lid_v2/baselines/v1_0_5class/word_lid.joblib",
+     "sha256_16": "ec6cdb30d85b9505"
+    },
+    {
+     "path": "models/lid_v2/baselines/v1_0_5class/sentence_lid.joblib",
+     "sha256_16": "91111f1fe2abcbe4"
+    }
+   ],
+   "evaluation": [
+    {
+     "source": "models/lid_v2/baselines/v1_0_5class/lid_results.json",
+     "test_set": "v1.0 historical test (5 classes; legacy macro-F1)",
+     "n": 27501,
+     "accuracy": 0.9594
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / all",
+     "n": 129548,
+     "accuracy": 0.6697,
+     "macro_f1": 0.681,
+     "weighted_f1": 0.7125,
+     "ece": null,
+     "accuracy_ci95": [
+      0.6668,
+      0.6721
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_clean",
+     "n": 66264,
+     "accuracy": 0.766,
+     "macro_f1": 0.6495,
+     "weighted_f1": 0.7553,
+     "ece": 0.0595,
+     "accuracy_ci95": [
+      0.7629,
+      0.7688
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_short_1to3_clean",
+     "n": 6245,
+     "accuracy": 0.658,
+     "macro_f1": 0.5427,
+     "weighted_f1": 0.6491,
+     "ece": 0.1151,
+     "accuracy_ci95": [
+      0.6447,
+      0.6697
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_informal_dcm",
+     "n": 4571,
+     "accuracy": 0.9497,
+     "macro_f1": 0.934,
+     "weighted_f1": 0.9566,
+     "ece": 0.0139,
+     "accuracy_ci95": [
+      0.943,
+      0.9561
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / native_script",
+     "n": 59333,
+     "accuracy": 0.5677,
+     "macro_f1": 0.7265,
+     "weighted_f1": 0.6788,
+     "ece": null,
+     "accuracy_ci95": [
+      0.5642,
+      0.5715
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "SYNTHETIC code-mixed tokens",
+     "n": 33330,
+     "accuracy": 0.7852,
+     "macro_f1": 0.6825
+    }
+   ],
+   "limitations": [
+    "Cannot output Telugu; Devanagari-script native text is mapped to hi."
+   ]
+  },
+  {
+   "id": "lid-v2.0",
+   "task": "Language identification (sentence, abstaining) + token tagging",
+   "version": "2.0",
+   "status": "served by /language-identification with version=v2 and all NLP Lab 2.0 pages",
+   "architecture": "Sentence: char26+word12 TF-IDF fusion + complement_nb (hyperparameter 0.03), temperature scaling T=1.5102, abstention thresholds {'short': 0.509, 'long': 0.2599}; word: char15 + linear_svm; token posterior = word x sentence context (lambda 0.3)",
+   "classes": [
+    "en",
+    "kn",
+    "ml",
+    "other_indic",
+    "ta",
+    "te"
+   ],
+   "languages": "en, kn, ta, ml, te, other_indic (+ uncertain / unknown decisions)",
+   "training_data": "Clean romanized training sentences (Dakshina, DravidianCodeMix, Tatoeba) + AUGMENTED 1-3-word windows (parent-traceable) + human-attested lexicon words",
+   "n_train": {
+    "real": {
+     "other_indic": 34509,
+     "kn": 7545,
+     "ml": 11996,
+     "ta": 30237,
+     "te": 4148,
+     "en": 53991
+    },
+    "windows": {
+     "other_indic": 31944,
+     "kn": 6603,
+     "ml": 10549,
+     "ta": 24320,
+     "te": 3885,
+     "en": 52601
+    },
+    "lex": {
+     "en": 17100,
+     "kn": 25000,
+     "ml": 25000,
+     "other_indic": 25000,
+     "ta": 25000,
+     "te": 25000
+    }
+   },
+   "n_features": 802763,
+   "hyperparameters": {
+    "selection": "validation macro-F1 (real + short windows)",
+    "sweep": {
+     "0.03": {
+      "selection_score": 0.918,
+      "val_real_macro_f1": 0.9605,
+      "val_windows_macro_f1": 0.8754,
+      "fit_seconds": 1.3
+     },
+     "0.1": {
+      "selection_score": 0.917,
+      "val_real_macro_f1": 0.96,
+      "val_windows_macro_f1": 0.8741,
+      "fit_seconds": 1.3
+     },
+     "0.3": {
+      "selection_score": 0.915,
+      "val_real_macro_f1": 0.9571,
+      "val_windows_macro_f1": 0.8729,
+      "fit_seconds": 1.4
+     }
+    },
+    "temperature": 1.5102,
+    "thresholds": {
+     "short": 0.509,
+     "long": 0.2599
+    },
+    "context_lambda": 0.3
+   },
+   "artifacts": [
+    {
+     "path": "models/lid_v2/v2.0/sentence_lid_v2.joblib",
+     "sha256_16": "c8859a64b5044adc"
+    },
+    {
+     "path": "models/lid_v2/v2.0/word_lid_v2.joblib",
+     "sha256_16": "ba578f83aba84c5e"
+    },
+    {
+     "path": "models/lid_v2/v2.0/sentence_lid_v2.meta.json",
+     "sha256_16": "09b0b848a26c31e5"
+    },
+    {
+     "path": "models/lid_v2/v2.0/word_lid_v2.meta.json",
+     "sha256_16": "939a0487c93d4f06"
+    }
+   ],
+   "trained": "2026-12-01T20:41:48",
+   "dataset_manifest_sha256": "af2f821a018ae0dacafd0bae50d07990f41ac6275cc7f2de94e28ed7efcb5bd9",
+   "evaluation": [
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / all",
+     "n": 129548,
+     "accuracy": 0.9816,
+     "macro_f1": 0.9655,
+     "weighted_f1": 0.9818,
+     "ece": null,
+     "accuracy_ci95": [
+      0.9809,
+      0.9824
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_clean",
+     "n": 66264,
+     "accuracy": 0.9767,
+     "macro_f1": 0.9638,
+     "weighted_f1": 0.9768,
+     "ece": 0.0054,
+     "accuracy_ci95": [
+      0.9757,
+      0.978
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_short_1to3_clean",
+     "n": 6245,
+     "accuracy": 0.8668,
+     "macro_f1": 0.8148,
+     "weighted_f1": 0.8639,
+     "ece": 0.0326,
+     "accuracy_ci95": [
+      0.8583,
+      0.8741
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / romanized_informal_dcm",
+     "n": 4571,
+     "accuracy": 0.9217,
+     "macro_f1": 0.9091,
+     "weighted_f1": 0.942,
+     "ece": 0.0358,
+     "accuracy_ci95": [
+      0.9141,
+      0.9293
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "LID v2 cleaned test split / native_script",
+     "n": 59333,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "weighted_f1": 1.0,
+     "ece": null,
+     "accuracy_ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "source": "experiments/results/lid_v2/comparison_report.json",
+     "test_set": "SYNTHETIC code-mixed tokens",
+     "n": 33330,
+     "accuracy": 0.8541,
+     "macro_f1": 0.8789
+    }
+   ],
+   "latency": {
+    "batch_ms_per_text": 0.243,
+    "batch_size": 2000,
+    "single_request_ms_p50": 11.12,
+    "single_request_ms_p95": 28.95,
+    "single_n": 300,
+    "note": "identify() with token tagging, no explanation; CPU; measured on test sentences."
+   },
+   "limitations": [
+    "Selected on validation data built from the same corpora as the test split (in-domain).",
+    "Token probabilities are heuristic; token accuracy is measured on synthetic data only.",
+    "Telugu training data is formal (Dakshina) only.",
+    "Isolated-word model is weak on common English words (hash-split word data); an English-lexicon factor compensates in sentences."
+   ]
+  },
+  {
+   "id": "sentiment-kn_linear_svm",
+   "task": "Sentiment (positive / neutral / negative)",
+   "version": "1.0",
+   "status": "served by /sentiment",
+   "architecture": "word+char+lang TF-IDF features + linear_svm",
+   "languages": "kn",
+   "training_data": "DravidianCodeMix-2020 train split (cleaned)",
+   "n_train": 4462,
+   "hyperparameters": {
+    "C": 0.1,
+    "feature_config": "word+char+lang"
+   },
+   "artifacts": [
+    {
+     "path": "models/sentiment/kn_linear_svm.joblib",
+     "sha256_16": "163d145ceec918a0"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/sentiment_results.json",
+     "test_set": "DravidianCodeMix test (kn, cleaned)",
+     "n": 561,
+     "accuracy": 0.7522,
+     "macro_f1": 0.6925,
+     "weighted_f1": 0.7513,
+     "dev_macro_f1": 0.7219
+    }
+   ],
+   "limitations": [
+    "Uses LID v1.1 tags for its language features; not retrained for LID v2."
+   ]
+  },
+  {
+   "id": "sentiment-kn_logreg",
+   "task": "Sentiment (positive / neutral / negative)",
+   "version": "1.0",
+   "status": "served by /sentiment",
+   "architecture": "char TF-IDF features + logreg",
+   "languages": "kn",
+   "training_data": "DravidianCodeMix-2020 train split (cleaned)",
+   "n_train": 4462,
+   "hyperparameters": {
+    "C": 3.0,
+    "feature_config": "char"
+   },
+   "artifacts": [
+    {
+     "path": "models/sentiment/kn_logreg.joblib",
+     "sha256_16": "a01577262c8f2ae9"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/sentiment_results.json",
+     "test_set": "DravidianCodeMix test (kn, cleaned)",
+     "n": 561,
+     "accuracy": 0.7291,
+     "macro_f1": 0.6801,
+     "weighted_f1": 0.7337,
+     "dev_macro_f1": 0.718
+    }
+   ],
+   "limitations": [
+    "Uses LID v1.1 tags for its language features; not retrained for LID v2."
+   ]
+  },
+  {
+   "id": "sentiment-ml_linear_svm",
+   "task": "Sentiment (positive / neutral / negative)",
+   "version": "1.0",
+   "status": "served by /sentiment",
+   "architecture": "word+char+norm+lang TF-IDF features + linear_svm",
+   "languages": "ml",
+   "training_data": "DravidianCodeMix-2020 train split (cleaned)",
+   "n_train": 13054,
+   "hyperparameters": {
+    "C": 0.1,
+    "feature_config": "word+char+norm+lang"
+   },
+   "artifacts": [
+    {
+     "path": "models/sentiment/ml_linear_svm.joblib",
+     "sha256_16": "f06c1a72734252ee"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/sentiment_results.json",
+     "test_set": "DravidianCodeMix test (ml, cleaned)",
+     "n": 1555,
+     "accuracy": 0.7826,
+     "macro_f1": 0.7575,
+     "weighted_f1": 0.7819,
+     "dev_macro_f1": 0.7851
+    }
+   ],
+   "limitations": [
+    "Uses LID v1.1 tags for its language features; not retrained for LID v2."
+   ]
+  },
+  {
+   "id": "sentiment-ml_logreg",
+   "task": "Sentiment (positive / neutral / negative)",
+   "version": "1.0",
+   "status": "served by /sentiment",
+   "architecture": "word+char+norm+lang TF-IDF features + logreg",
+   "languages": "ml",
+   "training_data": "DravidianCodeMix-2020 train split (cleaned)",
+   "n_train": 13054,
+   "hyperparameters": {
+    "C": 1.0,
+    "feature_config": "word+char+norm+lang"
+   },
+   "artifacts": [
+    {
+     "path": "models/sentiment/ml_logreg.joblib",
+     "sha256_16": "73da0f4e632dffd9"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/sentiment_results.json",
+     "test_set": "DravidianCodeMix test (ml, cleaned)",
+     "n": 1555,
+     "accuracy": 0.791,
+     "macro_f1": 0.7719,
+     "weighted_f1": 0.792,
+     "dev_macro_f1": 0.7841
+    }
+   ],
+   "limitations": [
+    "Uses LID v1.1 tags for its language features; not retrained for LID v2."
+   ]
+  },
+  {
+   "id": "sentiment-ta_linear_svm",
+   "task": "Sentiment (positive / neutral / negative)",
+   "version": "1.0",
+   "status": "served by /sentiment",
+   "architecture": "word+char+norm+lang TF-IDF features + linear_svm",
+   "languages": "ta",
+   "training_data": "DravidianCodeMix-2020 train split (cleaned)",
+   "n_train": 29364,
+   "hyperparameters": {
+    "C": 0.03,
+    "feature_config": "word+char+norm+lang"
+   },
+   "artifacts": [
+    {
+     "path": "models/sentiment/ta_linear_svm.joblib",
+     "sha256_16": "1be867531bc1801b"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/sentiment_results.json",
+     "test_set": "DravidianCodeMix test (ta, cleaned)",
+     "n": 3619,
+     "accuracy": 0.7204,
+     "macro_f1": 0.6151,
+     "weighted_f1": 0.7258,
+     "dev_macro_f1": 0.6418
+    }
+   ],
+   "limitations": [
+    "Uses LID v1.1 tags for its language features; not retrained for LID v2."
+   ]
+  },
+  {
+   "id": "sentiment-ta_logreg",
+   "task": "Sentiment (positive / neutral / negative)",
+   "version": "1.0",
+   "status": "served by /sentiment",
+   "architecture": "word+char+norm TF-IDF features + logreg",
+   "languages": "ta",
+   "training_data": "DravidianCodeMix-2020 train split (cleaned)",
+   "n_train": 29364,
+   "hyperparameters": {
+    "C": 1.0,
+    "feature_config": "word+char+norm"
+   },
+   "artifacts": [
+    {
+     "path": "models/sentiment/ta_logreg.joblib",
+     "sha256_16": "ad5c3c892f78062c"
+    }
+   ],
+   "trained": "2026-11-10",
+   "evaluation": [
+    {
+     "source": "experiments/results/sentiment_results.json",
+     "test_set": "DravidianCodeMix test (ta, cleaned)",
+     "n": 3619,
+     "accuracy": 0.6963,
+     "macro_f1": 0.6145,
+     "weighted_f1": 0.7119,
+     "dev_macro_f1": 0.6196
+    }
+   ],
+   "limitations": [
+    "Uses LID v1.1 tags for its language features; not retrained for LID v2."
+   ]
+  },
+  {
+   "id": "translit-kn-v1",
+   "task": "Transliteration (romanized -> native script)",
+   "version": "1.0",
+   "status": "served by /transliterate",
+   "languages": "kn",
+   "architecture": "Noisy channel: Viterbi/forward-backward EM character alignment (constrained) + 5-gram Witten-Bell native-character LM; beam search; attested-lexicon lookup first",
+   "training_data": "Dakshina v1.0 romanization lexicon, train split",
+   "hyperparameters": {
+    "lm_weight": 0.6,
+    "lm_order": 5,
+    "max_chunk": 3
+   },
+   "artifacts": [
+    {
+     "path": "models/transliteration/v1/kn.joblib",
+     "sha256_16": "3b38feced04e516f"
+    }
+   ],
+   "trained": "2026-12-01",
+   "evaluation": [
+    {
+     "source": "experiments/results/transliteration/kn.json",
+     "test_set": "Dakshina test lexicon (unseen native words)",
+     "n": 5013,
+     "top1_accuracy": 0.5284,
+     "top5_accuracy": 0.7544,
+     "cer": 0.1395
+    },
+    {
+     "source": "experiments/results/transliteration/kn.json",
+     "test_set": "Aksharantar test sample (native words unseen in training)",
+     "n": 2000,
+     "top1_accuracy": 0.52,
+     "top5_accuracy": 0.707,
+     "cer": 0.1483
+    }
+   ],
+   "limitations": [
+    "Context-free, word by word.",
+    "Scores are beam scores, not probabilities."
+   ]
+  },
+  {
+   "id": "translit-ml-v1",
+   "task": "Transliteration (romanized -> native script)",
+   "version": "1.0",
+   "status": "served by /transliterate",
+   "languages": "ml",
+   "architecture": "Noisy channel: Viterbi/forward-backward EM character alignment (constrained) + 5-gram Witten-Bell native-character LM; beam search; attested-lexicon lookup first",
+   "training_data": "Dakshina v1.0 romanization lexicon, train split",
+   "hyperparameters": {
+    "lm_weight": 1.0,
+    "lm_order": 5,
+    "max_chunk": 3
+   },
+   "artifacts": [
+    {
+     "path": "models/transliteration/v1/ml.joblib",
+     "sha256_16": "c7c6a174d8f458ee"
+    }
+   ],
+   "trained": "2026-12-01",
+   "evaluation": [
+    {
+     "source": "experiments/results/transliteration/ml.json",
+     "test_set": "Dakshina test lexicon (unseen native words)",
+     "n": 5561,
+     "top1_accuracy": 0.3816,
+     "top5_accuracy": 0.6109,
+     "cer": 0.2155
+    },
+    {
+     "source": "experiments/results/transliteration/ml.json",
+     "test_set": "Aksharantar test sample (native words unseen in training)",
+     "n": 2000,
+     "top1_accuracy": 0.3675,
+     "top5_accuracy": 0.571,
+     "cer": 0.2222
+    }
+   ],
+   "limitations": [
+    "Context-free, word by word.",
+    "Scores are beam scores, not probabilities."
+   ]
+  },
+  {
+   "id": "translit-ta-v1",
+   "task": "Transliteration (romanized -> native script)",
+   "version": "1.0",
+   "status": "served by /transliterate",
+   "languages": "ta",
+   "architecture": "Noisy channel: Viterbi/forward-backward EM character alignment (constrained) + 5-gram Witten-Bell native-character LM; beam search; attested-lexicon lookup first",
+   "training_data": "Dakshina v1.0 romanization lexicon, train split",
+   "hyperparameters": {
+    "lm_weight": 0.6,
+    "lm_order": 5,
+    "max_chunk": 3
+   },
+   "artifacts": [
+    {
+     "path": "models/transliteration/v1/ta.joblib",
+     "sha256_16": "6300f5710c4eb635"
+    }
+   ],
+   "trained": "2026-12-01",
+   "evaluation": [
+    {
+     "source": "experiments/results/transliteration/ta.json",
+     "test_set": "Dakshina test lexicon (unseen native words)",
+     "n": 6833,
+     "top1_accuracy": 0.4963,
+     "top5_accuracy": 0.6924,
+     "cer": 0.1778
+    },
+    {
+     "source": "experiments/results/transliteration/ta.json",
+     "test_set": "Aksharantar test sample (native words unseen in training)",
+     "n": 2000,
+     "top1_accuracy": 0.453,
+     "top5_accuracy": 0.639,
+     "cer": 0.1755
+    }
+   ],
+   "limitations": [
+    "Context-free, word by word.",
+    "Scores are beam scores, not probabilities."
+   ]
+  },
+  {
+   "id": "translit-te-v1",
+   "task": "Transliteration (romanized -> native script)",
+   "version": "1.0",
+   "status": "served by /transliterate",
+   "languages": "te",
+   "architecture": "Noisy channel: Viterbi/forward-backward EM character alignment (constrained) + 5-gram Witten-Bell native-character LM; beam search; attested-lexicon lookup first",
+   "training_data": "Dakshina v1.0 romanization lexicon, train split",
+   "hyperparameters": {
+    "lm_weight": 0.6,
+    "lm_order": 5,
+    "max_chunk": 3
+   },
+   "artifacts": [
+    {
+     "path": "models/transliteration/v1/te.joblib",
+     "sha256_16": "393a20f0d65bdf2e"
+    }
+   ],
+   "trained": "2026-12-01",
+   "evaluation": [
+    {
+     "source": "experiments/results/transliteration/te.json",
+     "test_set": "Dakshina test lexicon (unseen native words)",
+     "n": 5726,
+     "top1_accuracy": 0.5283,
+     "top5_accuracy": 0.7761,
+     "cer": 0.138
+    },
+    {
+     "source": "experiments/results/transliteration/te.json",
+     "test_set": "Aksharantar test sample (native words unseen in training)",
+     "n": 2000,
+     "top1_accuracy": 0.4795,
+     "top5_accuracy": 0.7065,
+     "cer": 0.156
+    }
+   ],
+   "limitations": [
+    "Context-free, word by word.",
+    "Scores are beam scores, not probabilities."
+   ]
+  },
+  {
+   "id": "textmine-resources-v1",
+   "task": "Keywords / topics / similarity / summarization resources",
+   "version": "1.0",
+   "status": "served",
+   "architecture": "Data-derived stopword lists + background IDF (no trained classifier)",
+   "training_data": "LID v2 training split sentences",
+   "artifacts": [
+    {
+     "path": "models/textmine/v1/background_idf.json",
+     "sha256_16": "cf762d630b3f4378"
+    },
+    {
+     "path": "models/textmine/v1/stopwords.json",
+     "sha256_16": "90412a0a42e0a1d2"
+    }
+   ],
+   "evaluation": [],
+   "limitations": [
+    "Unsupervised modules: no labelled evaluation data."
+   ]
+  }
+ ]
+}

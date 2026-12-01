@@ -33,6 +33,7 @@ import common as C  # noqa: E402
 
 V10_DIR = C.MODELS_V2 / "baselines" / "v1_0_5class"
 SYSTEMS = ("v1.1", "v1.0", "langid")
+REPORT_SYSTEMS = SYSTEMS + ("v2.0",)   # v2.0 predictions come from train_v2.py predict-test
 
 
 # ===================================================================== systems
@@ -180,7 +181,7 @@ def cmd_report(_args) -> None:
                         "on code-mixed sentences built from the same Dakshina test sentences, which favours v1.1 slightly.",
                         "Word-level English test strings were in v1's English vocabulary source (Tatoeba counts) only "
                         "through the train hash split; test strings are unseen by v1 for English."]}
-    for system in SYSTEMS:
+    for system in REPORT_SYSTEMS:
         f = C.RESULTS / f"predictions_{system}.jsonl.gz"
         if not f.exists():
             continue

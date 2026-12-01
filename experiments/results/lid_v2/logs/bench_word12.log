@@ -1,0 +1,4 @@
+word12 (414428, 295579) 8s
+word12 complement_nb 0.8524 1s
+word12 linear_svm 0.8117 9s
+word12 logreg 0.807 74s

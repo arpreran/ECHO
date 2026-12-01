@@ -532,6 +532,19 @@ These findings suggest that, for classical models, the most useful form of "lang
 - adding informal Romanized Hindi and Kannada data for short-text LID;
 - testing data-driven rather than hand-written spelling normalisation.
 
+## 18A. Extension: ECHO NLP Lab 2.0 (December 2026)
+
+This paper describes the v1.0 system (five classes). The project was then extended twice: v1.1 (13 classes) was
+deployed before this release, and NLP Lab 2.0 adds calibrated, abstaining language identification for en, kn, ta, ml,
+te and other Indic, a short-input strategy, token-level tagging with offsets, transliteration, and a like-for-like
+re-evaluation of v1.0, v1.1 and langid.py on a cleaned, leakage-checked test split. Its methods and results are in
+`ECHO_NLP_Lab_2.0_addendum.md`, which is generated from the experiment output files.
+
+One correction applies to the v1.1 evaluation code (not to the tables of this paper): per-source macro-F1 was
+averaged over all 13 classes, including classes absent from the subset. Corrected values are in
+`experiments/results/lid_v2/v1_metrics_corrected.json`. The overall figures in Section 15.1 are unaffected, because
+every class is present in the overall test set.
+
 ## 19. References
 
 1. B. R. Chakravarthi, R. Priyadharshini, V. Muralidaran, N. Jose, S. Suryawanshi, E. Sherly, and J. P. McCrae. 2022. DravidianCodeMix: sentiment analysis and offensive language identification dataset for Dravidian languages in code-mixed text. *Language Resources and Evaluation*, 56(3):765–806. https://doi.org/10.1007/s10579-022-09583-7

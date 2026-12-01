@@ -1,0 +1,1 @@
+v2.0: wrote 293862 predictions in 71s; latency {'batch_ms_per_text': 0.243, 'batch_size': 2000, 'single_request_ms_p50': 11.12, 'single_request_ms_p95': 28.95, 'single_n': 300, 'note': 'identify() with token tagging, no explanation; CPU; measured on test sentences.'}

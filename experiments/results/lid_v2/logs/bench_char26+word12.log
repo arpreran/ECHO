@@ -1,0 +1,4 @@
+char26+word12 (414428, 802763) 48s
+char26+word12 complement_nb 0.917 1s
+char26+word12 linear_svm 0.9126 33s
+char26+word12 logreg 0.9099 216s

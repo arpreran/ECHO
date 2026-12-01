@@ -1,0 +1,18 @@
+logreg {'oracle': 0.6776, 'lid_v1': 0.6672, 'lid_v2': 0.6659}
+linear_svm {'oracle': 0.6792, 'lid_v1': 0.6714, 'lid_v2': 0.6677}
+{
+ "routing_accuracy_v1": 0.958,
+ "routing_coverage_v1": 0.9836,
+ "routing_accuracy_v1_by_language": {
+  "kn": 0.9412,
+  "ta": 0.9522,
+  "ml": 0.9775
+ },
+ "routing_accuracy_v2": 0.9421,
+ "routing_coverage_v2": 0.9665,
+ "routing_accuracy_v2_by_language": {
+  "kn": 0.8075,
+  "ta": 0.9569,
+  "ml": 0.9563
+ }
+}

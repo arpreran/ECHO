@@ -20,9 +20,11 @@ ECHO is one application with two independent products:
 | Mode | What it is | AI used |
 |---|---|---|
 | **ECHO Companion** (`/companion`) | Voice-first multilingual AI companion (Kannada, English, Hindi, Tamil, Malayalam; Romanized, native-script and code-mixed input) with SQLite history and user-approved memory | Conversational model: local Ollama (`qwen3:8b`, default, no key) or Gemini, OpenAI or Anthropic (configurable) |
-| **ECHO NLP Lab** (`/lab`) | Research lab: Romanized Dravidian language identification, code-mixing analysis, explainable sentiment analysis | **Classical ML only** (scikit-learn). Never calls an AI API |
+| **ECHO NLP Lab 2.0** (`/lab`) | Multilingual NLP research platform: language identification with calibrated abstention, romanized Dravidian processing, code-mixing analysis, transliteration, explainable sentiment, keyword/topic/similarity/summarization tools, model registry and benchmarking | **Classical ML only** (scikit-learn). Never calls an AI API |
 
 The research paper for the NLP Lab is in [`research_paper/ECHO_NLP_Lab_paper.md`](research_paper/ECHO_NLP_Lab_paper.md).
+NLP Lab 2.0 is documented in [`docs/ECHO_NLP_LAB_2.0.md`](docs/ECHO_NLP_LAB_2.0.md) (architecture, methodology, module status) and
+[`docs/RESULTS_2.0.md`](docs/RESULTS_2.0.md) (all results, generated from the experiment output files).
 
 ## Architecture
 
@@ -170,9 +172,15 @@ npm --prefix frontend run build
   * `GET/POST/PATCH/DELETE /api/companion/memories`
   * `POST /api/companion/voice/transcribe`, `POST /api/companion/voice/speak`
   * `GET /api/companion/status`
-* **NLP Lab:**
+* **NLP Lab** (unchanged contracts; new fields are optional and default to the v1 behaviour):
   * `POST /api/nlp/analyze`, `/language-identification`, `/code-mixing`, `/sentiment`, `/compare`
   * `GET /api/nlp/models`, `/models/{id}/features`, `/datasets`, `/datasets/samples`, `/results`
+* **NLP Lab 2.0:**
+  * `POST /api/nlp/language-identification` and `/code-mixing` with `"version": "v2"`: LID v2.0 schema (calibrated probability, abstention status, alternatives, token offsets, explanation; code-mixing metrics with definitions)
+  * `POST /api/nlp/sentiment` with `"lid_version": "v2"`: route with LID v2.0
+  * `POST /api/nlp/romanized/normalize`, `/transliterate`, `/keywords`, `/topics`, `/similarity`, `/summarize`
+  * `GET /api/nlp/lid/v2/info`, `/registry`, `/modules`, `/benchmarks/lid`, `/research/v2`, `/inference-log`
+  * Interactive documentation: http://localhost:8000/docs
 
 ## Troubleshooting
 
@@ -209,6 +217,15 @@ npm --prefix frontend run build
 
 | File | Contents |
 |---|---|
+| `models\lid_v2\v2.0\` | LID v2.0 sentence + word models and their metadata (calibration temperature, thresholds, context weight) |
+| `models\lid_v2\baselines\v1_0_5class\` | The historical 5-class v1.0 system, restored for comparison |
+| `models\transliteration\v1\{kn,ta,ml,te}.joblib` | Transliteration channel models, character LMs and attested lexicons |
+| `models\textmine\v1\` | Frequency-derived stopword lists and background IDF |
+| `models\registry.json` | Generated model registry (every metric names its source file) |
+| `experiments\results\lid_v2\comparison_report.json` | v1.0 / v1.1 / langid / v2.0 on the same cleaned test split |
+| `experiments\results\lid_v2\train\` | v2 benchmark grid, ablation, final-model selection, context-weight tuning, latency |
+| `experiments\results\transliteration\` | Transliteration evaluation per language |
+| `experiments\results\sentiment_v2\routing_comparison.json` | Sentiment with LID v1 vs v2 routing |
 | `models\lid\sentence_lid.joblib`, `word_lid.joblib` | Romanized LID models |
 | `models\sentiment\{kn,ta,ml}_{logreg,linear_svm}.joblib` | Deployed sentiment models (feature set and C chosen on dev) |
 | `experiments\results\lid_results.json` | LID metrics, langid.py baseline, length analysis |
@@ -217,7 +234,43 @@ npm --prefix frontend run build
 | `experiments\results\dataset_audit.json` | Dataset audit and cleaning statistics |
 | `experiments\results\first_run\` | Results of the first full run, kept for the reproducibility comparison |
 
+## NLP Lab 2.0: module status
+
+| Module | Status | Basis |
+|---|---|---|
+| Language identification (v2.0) | COMPLETE | Selected on validation data; evaluated on the cleaned held-out test split by slice, with calibration and abstention |
+| Romanized Dravidian processing | EXPERIMENTAL | Spelling-variant robustness measured on augmented variants only |
+| Code-mixing analysis | EXPERIMENTAL | Token metrics measured on synthetic code-mixed data only; human gold set pending |
+| Transliteration (kn, ta, ml, te) | COMPLETE | Top-1/top-5/CER on held-out Dakshina test words |
+| Sentiment (kn, ta, ml) | COMPLETE | Unchanged v1 models; v1 vs v2 routing compared on the test split |
+| Keywords, topics, similarity, summarization | EXPERIMENTAL | Implemented and tested; no labelled evaluation data |
+| Emotion, NER, POS | PLANNED | No labelled data or validated model available in the project |
+
+The live statuses are served by `GET /api/nlp/modules` and shown on the Overview page.
+
+### Rebuilding NLP Lab 2.0
+
+```powershell
+.venv\Scripts\python experiments\lid_v2\build_datasets.py                 # needs the raw downloads (see manifest.json)
+foreach ($f in 'char25','char26','word12','char25+word12','char26+word12') { .venv\Scripts\python experiments\lid_v2\train_v2.py bench --feature $f }
+.venv\Scripts\python experiments\lid_v2\train_v2.py final
+.venv\Scripts\python experiments\lid_v2\train_v2.py ablate
+.venv\Scripts\python experiments\lid_v2\train_v2.py word
+.venv\Scripts\python experiments\lid_v2\train_v2.py tune-context
+.venv\Scripts\python experiments\lid_v2\train_v2.py predict-test
+foreach ($s in 'v1.1','v1.0','langid') { .venv\Scripts\python experiments\lid_v2\baseline.py predict --system $s }
+.venv\Scripts\python experiments\lid_v2\compare_report.py
+.venv\Scripts\python experiments\transliteration\train_translit.py
+.venv\Scripts\python experiments\textmine\build_resources.py
+.venv\Scripts\python experiments\sentiment_v2\routing_comparison.py
+.venv\Scripts\python experiments\build_registry.py
+.venv\Scripts\python experiments\make_results_doc.py
+```
+
 ## Known limitations
+
+The bullets below up to "Companion" describe the **v1.1** system and its historical evaluation; v2.0 results are in `docs/RESULTS_2.0.md`.
+
 
 * **Short inputs:** sentence-level language ID across 13 languages reaches 93.9–99.5% on inputs of four or more words, but 58.3% on 1–3-word inputs (61.7% with word-level fusion). A single word typed alone is always flagged as uncertain.
   * The app adds word-model evidence for short inputs, with the weight chosen on validation data (`experiments/short_text_lid.py`). This raises held-out short-input accuracy to 74.2%.

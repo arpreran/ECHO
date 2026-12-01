@@ -1,64 +1,66 @@
 import { useState } from 'react'
-import { Badge, ErrorState, Panel, Stat } from '../components/ui'
-import { api, type CodeMixResult } from '../lib/api'
+import { Badge, ErrorState, Panel, Segmented, Stat } from '../components/ui'
+import { api2, type CodeMixV2Result, type TokenTagger } from '../lib/api'
 import { PageHeader } from './LabLayout'
-import { LANG_COLOR, LANG_LABEL, LangLegend, TextInput, TokenStrip } from './shared'
+import { TextInput } from './shared'
+import { Limitations, Note, OffsetTable, STATUS_TONE, V2_COLOR, V2_LABEL, V2Legend, V2TokenStrip } from './v2'
 
 export function CodeMixing() {
-  const [text, setText] = useState('ಇವತ್ತು class ತುಂಬಾ boring ide.')
-  const [res, setRes] = useState<CodeMixResult | null>(null)
+  const [text, setText] = useState('nan office ge hogbeku today, traffic thumba jaasti ide')
+  const [res, setRes] = useState<CodeMixV2Result | null>(null)
+  const [tagger, setTagger] = useState<TokenTagger>('v1.1')
   const [err, setErr] = useState<unknown>(null)
   const [loading, setLoading] = useState(false)
   const run = async () => {
     setLoading(true); setErr(null)
-    try { setRes(await api.nlp.codeMixing(text)) } catch (e) { setErr(e) } finally { setLoading(false) }
+    try { setRes(await api2.codeMixing(text, tagger)) } catch (e) { setErr(e) } finally { setLoading(false) }
   }
-  const s = res?.stats
+  const m = res?.metrics
+  const f = (v: number | null | undefined, d = 2) => (v == null ? 'n/a' : v.toFixed(d))
   return (
     <div>
-      <PageHeader eyebrow="Pillar B" title="Code-Mixing Intelligence">
-        Word-level language tags (script rules + word LID) feed standard code-mixing measures: the Code-Mixing Index (Das & Gambäck, 2014),
-        the M-index (Barnett et al., 2000) and the I-index (Guzmán et al., 2017). Script and language are separated: “ನಾನು” and “naanu”
-        are the same language in different scripts. A word shared by several languages takes its language from the rest of the sentence. Single words are hard to identify (about 60% accuracy on held-out words across 13 languages), so treat tags as estimates.
+      <PageHeader eyebrow="Module 3 · LID v2.0 tokens" title="Code-Mixing Analyzer">
+        Every token gets a language (script decides native-script words; Latin words combine the word model with the sentence context), character offsets
+        and a confidence. Mixing indices are computed over language tokens only, and not at all when fewer than two language tokens exist.
       </PageHeader>
-      <TextInput value={text} onChange={setText} onSubmit={run} loading={loading} />
+      <TextInput value={text} onChange={setText} onSubmit={run} loading={loading} submitLabel="Analyse"><Segmented value={tagger} onChange={setTagger} options={[{ value: 'v1.1', label: 'Tagger v1.1 (default)' }, { value: 'v2.0', label: 'Tagger v2.0' }]} /></TextInput>
       {err != null && <div className="mt-6"><ErrorState error={err} onRetry={run} /></div>}
-      {res && s && (
-        <div className="mt-6 space-y-6">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-            <Stat label="Code-mixed" value={s.is_code_mixed ? 'Yes' : 'No'} hint={s.languages.map((l) => LANG_LABEL[l]).join(' + ')} />
-            <Stat label="CMI" value={s.cmi} hint="0 = monolingual" />
-            <Stat label="M-index" value={s.m_index} hint="0 = monolingual, 1 = balanced" />
-            <Stat label="I-index" value={s.i_index} hint="switches / (n−1)" />
-            <Stat label="Switch points" value={s.switch_points} hint={`${s.language_tokens} language tokens`} />
+      {res && m && (
+        <>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Stat label="CMI" value={f(m.cmi)} hint="0 = monolingual" />
+            <Stat label="M-index" value={f(m.m_index, 3)} hint="1 = even mix" />
+            <Stat label="I-index" value={f(m.i_index, 3)} hint={`${m.switch_points ?? 'n/a'} switch points`} />
+            <Stat label="Dominant language" value={<span style={{ color: V2_COLOR[m.dominant_language ?? 'unknown'] }}>{V2_LABEL[m.dominant_language ?? 'unknown']}</span>} hint={`${m.language_tokens} language tokens · ${m.uncertain_language_tokens} uncertain`} />
           </div>
-          <Panel title="Word-level language map" actions={res.uncertain_tokens > 0 ? <Badge tone="warn">{res.uncertain_tokens} uncertain</Badge> : undefined}>
-            <TokenStrip tokens={res.tokens} />
-            <div className="mt-3"><LangLegend /></div>
+          {m.status === 'insufficient_tokens' && <Note>Fewer than two language tokens: no mixing index is computed.</Note>}
+          <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+            <Panel title="Tokens" actions={<div className="flex gap-2"><Badge tone={STATUS_TONE[res.sentence.status]}>sentence: {V2_LABEL[res.sentence.label] ?? res.sentence.label}</Badge>{m.is_code_mixed != null && <Badge tone={m.is_code_mixed ? 'violet' : 'neutral'}>{m.is_code_mixed ? 'code-mixed' : 'monolingual'}</Badge>}</div>}>
+              <V2TokenStrip tokens={res.tokens} />
+              <div className="mt-3"><V2Legend /></div>
+              <Note>{res.token_tagger.note}</Note>
+            </Panel>
+            <Panel title="Language distribution and switches">
+              <div className="flex h-4 overflow-hidden rounded-full bg-white/5">
+                {Object.entries(m.language_distribution).map(([l, v]) => <div key={l} style={{ width: `${v * 100}%`, background: V2_COLOR[l] }} title={`${V2_LABEL[l]} ${(v * 100).toFixed(0)}%`} />)}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-3 text-xs text-fog">{Object.entries(m.language_counts).map(([l, c]) => <span key={l}><span style={{ color: V2_COLOR[l] }}>{V2_LABEL[l]}</span> {c}</span>)}</div>
+              <div className="eyebrow mb-2 mt-5">Spans (consecutive language tokens)</div>
+              <div className="flex flex-wrap gap-1">{m.spans.map((s, i) => <span key={i} className="rounded-md px-2 py-0.5 text-[11px] text-white" style={{ background: `${V2_COLOR[s.lang]}33`, border: `1px solid ${V2_COLOR[s.lang]}66` }}>{V2_LABEL[s.lang]} ×{s.length}</span>)}</div>
+              {m.transitions && m.transitions.length > 0 && (
+                <><div className="eyebrow mb-2 mt-5">Transitions</div>
+                  <ul className="space-y-0.5 text-xs text-fog">{m.transitions.map((t, i) => <li key={i}>after language token {t.after_language_token}: {V2_LABEL[t.from]} → {V2_LABEL[t.to]}</li>)}</ul></>
+              )}
+            </Panel>
+          </div>
+          <Panel className="mt-6" title="Token table" eyebrow="offsets index the original text"><OffsetTable tokens={res.tokens} /></Panel>
+          <Panel className="mt-6" title="Metric definitions used">
+            <dl className="space-y-2 text-xs leading-relaxed">
+              {Object.entries(res.definitions).map(([k, v]) => <div key={k}><dt className="font-semibold uppercase tracking-wider text-violet-300">{k.replace('_', ' ')}</dt><dd className="text-fog">{v}</dd></div>)}
+            </dl>
           </Panel>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Language distribution & spans">
-              <div className="flex h-4 overflow-hidden rounded-full">
-                {Object.entries(s.language_distribution).map(([l, v]) => <div key={l} style={{ width: `${v * 100}%`, background: LANG_COLOR[l] }} />)}
-              </div>
-              <div className="mt-2 flex flex-wrap gap-3 text-xs text-fog">{Object.entries(s.language_distribution).map(([l, v]) => <span key={l}>{LANG_LABEL[l]} {(v * 100).toFixed(0)}%</span>)}</div>
-              <div className="eyebrow mb-2 mt-5">Monolingual spans in order</div>
-              <div className="flex h-8 overflow-hidden rounded-lg">
-                {s.spans.map((sp, i) => <div key={i} className="grid place-items-center border-r border-ink-950 text-[10px] font-medium text-ink-950" style={{ flex: sp.length, background: LANG_COLOR[sp.lang] }}>{sp.length}</div>)}
-              </div>
-              <div className="eyebrow mb-2 mt-5">Script of language tokens</div>
-              <div className="flex flex-wrap gap-3 text-xs text-fog">{Object.entries(res.script_mixing).map(([k, v]) => <span key={k}>{k} {(v * 100).toFixed(0)}%</span>)}</div>
-            </Panel>
-            <Panel title="Language-aware normalisation">
-              <dl className="space-y-3 text-sm">
-                <div><dt className="eyebrow">Basic</dt><dd className="mt-1 font-mono text-fog">{res.normalized.basic}</dd></div>
-                <div><dt className="eyebrow">Language-aware (Romanized Indic words folded)</dt><dd className="mt-1 font-mono text-cyan-soft">{res.normalized.language_aware}</dd></div>
-              </dl>
-              <div className="eyebrow mb-2 mt-5">Folding rules</div>
-              <ol className="list-decimal space-y-0.5 pl-5 text-xs text-mist">{res.normalization_rules.map((r) => <li key={r}>{r}</li>)}</ol>
-            </Panel>
-          </div>
-        </div>
+          <Limitations items={res.limitations} />
+        </>
       )}
     </div>
   )

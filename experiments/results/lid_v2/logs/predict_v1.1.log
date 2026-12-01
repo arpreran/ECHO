@@ -1,0 +1,14 @@
+v1.1 sentences 0 3s
+v1.1 sentences 10000 28s
+v1.1 sentences 20000 53s
+v1.1 sentences 30000 78s
+v1.1 sentences 40000 103s
+v1.1 sentences 50000 127s
+v1.1 sentences 60000 150s
+v1.1 sentences 70000 175s
+v1.1 sentences 80000 201s
+v1.1 sentences 90000 228s
+v1.1 sentences 100000 255s
+v1.1 sentences 110000 277s
+v1.1 sentences 120000 297s
+v1.1: wrote 231095 predictions in 354s

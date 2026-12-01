@@ -16,6 +16,11 @@ import { ModelComparison } from './lab/ModelComparison'
 import { DatasetExplorer } from './lab/DatasetExplorer'
 import { Analytics } from './lab/Analytics'
 import { Methodology } from './lab/Methodology'
+import { RomanizedLab } from './lab/RomanizedLab'
+import { Transliteration } from './lab/Transliteration'
+import { Keywords, Similarity, Summarization, Topics } from './lab/TextMining'
+import { ModelRegistry } from './lab/ModelRegistry'
+import { Benchmarks } from './lab/Benchmarks'
 
 export default function App() {
   return (
@@ -38,6 +43,14 @@ export default function App() {
         <Route path="datasets" element={<DatasetExplorer />} />
         <Route path="analytics" element={<Analytics />} />
         <Route path="methodology" element={<Methodology />} />
+        <Route path="romanized" element={<RomanizedLab />} />
+        <Route path="transliteration" element={<Transliteration />} />
+        <Route path="keywords" element={<Keywords />} />
+        <Route path="topics" element={<Topics />} />
+        <Route path="similarity" element={<Similarity />} />
+        <Route path="summarization" element={<Summarization />} />
+        <Route path="registry" element={<ModelRegistry />} />
+        <Route path="benchmarks" element={<Benchmarks />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,0 +1,48 @@
+{
+ "language": "ta",
+ "lm_weight_sweep_dev": {
+  "0.6": {
+   "n_inputs": 800,
+   "top1_accuracy": 0.5012,
+   "top5_accuracy": 0.695,
+   "cer_top1": 0.1815,
+   "ms_per_word": 5.71
+  },
+  "1.0": {
+   "n_inputs": 800,
+   "top1_accuracy": 0.49,
+   "top5_accuracy": 0.6462,
+   "cer_top1": 0.1914,
+   "ms_per_word": 4.52
+  },
+  "1.5": {
+   "n_inputs": 800,
+   "top1_accuracy": 0.42,
+   "top5_accuracy": 0.5988,
+   "cer_top1": 0.2189,
+   "ms_per_word": 4.19
+  }
+ },
+ "selected_lm_weight": 0.6,
+ "dakshina_test": {
+  "n_inputs": 6833,
+  "top1_accuracy": 0.4963,
+  "top5_accuracy": 0.6924,
+  "cer_top1": 0.1778,
+  "ms_per_word": 4.24
+ },
+ "notes": [
+  "Dakshina test native words are disjoint from training; the attested lexicon cannot help, so these numbers measure the channel + LM model alone.",
+  "An input counts as correct if the candidate matches any attested native form for that romanization."
+ ],
+ "aksharantar_test_sample": {
+  "n_inputs": 2000,
+  "top1_accuracy": 0.453,
+  "top5_accuracy": 0.639,
+  "cer_top1": 0.1755,
+  "ms_per_word": 4.37,
+  "sampled_from": 11147,
+  "seed": 42
+ },
+ "train_seconds": 324.0
+}

@@ -1,0 +1,166 @@
+{
+ "model_id": "lid-word-v2.0",
+ "feature": "char15",
+ "classifier": "linear_svm",
+ "hyperparameter": 0.3,
+ "classes": [
+  "en",
+  "kn",
+  "ml",
+  "other_indic",
+  "ta",
+  "te"
+ ],
+ "temperature": 0.39986,
+ "benchmark": {
+  "train_counts": {
+   "te": 100000,
+   "other_indic": 100000,
+   "en": 17101,
+   "ta": 100000,
+   "kn": 100000,
+   "ml": 100000
+  },
+  "val_n": 71492,
+  "classifiers": {
+   "logreg": {
+    "C_or_alpha": 3.0,
+    "fit_seconds": 105.0,
+    "n": 71492,
+    "accuracy": 0.7747,
+    "macro_f1": 0.6772,
+    "per_class": {
+     "en": {
+      "precision": 0.5105,
+      "recall": 0.8012,
+      "f1": 0.6236,
+      "support": 3491
+     },
+     "kn": {
+      "precision": 0.5727,
+      "recall": 0.7597,
+      "f1": 0.6531,
+      "support": 4270
+     },
+     "ta": {
+      "precision": 0.6664,
+      "recall": 0.7437,
+      "f1": 0.7029,
+      "support": 6168
+     },
+     "ml": {
+      "precision": 0.594,
+      "recall": 0.6503,
+      "f1": 0.6209,
+      "support": 4796
+     },
+     "te": {
+      "precision": 0.5097,
+      "recall": 0.7517,
+      "f1": 0.6075,
+      "support": 5019
+     },
+     "other_indic": {
+      "precision": 0.9278,
+      "recall": 0.793,
+      "f1": 0.8551,
+      "support": 47748
+     }
+    }
+   },
+   "linear_svm": {
+    "C_or_alpha": 0.3,
+    "fit_seconds": 41.6,
+    "n": 71492,
+    "accuracy": 0.782,
+    "macro_f1": 0.6834,
+    "per_class": {
+     "en": {
+      "precision": 0.5233,
+      "recall": 0.8032,
+      "f1": 0.6337,
+      "support": 3491
+     },
+     "kn": {
+      "precision": 0.5892,
+      "recall": 0.7588,
+      "f1": 0.6633,
+      "support": 4270
+     },
+     "ta": {
+      "precision": 0.6713,
+      "recall": 0.7378,
+      "f1": 0.703,
+      "support": 6168
+     },
+     "ml": {
+      "precision": 0.5962,
+      "recall": 0.6487,
+      "f1": 0.6213,
+      "support": 4796
+     },
+     "te": {
+      "precision": 0.5268,
+      "recall": 0.746,
+      "f1": 0.6175,
+      "support": 5019
+     },
+     "other_indic": {
+      "precision": 0.9259,
+      "recall": 0.8054,
+      "f1": 0.8615,
+      "support": 47748
+     }
+    }
+   },
+   "complement_nb": {
+    "C_or_alpha": 0.1,
+    "fit_seconds": 2.7,
+    "n": 71492,
+    "accuracy": 0.7271,
+    "macro_f1": 0.6249,
+    "per_class": {
+     "en": {
+      "precision": 0.5136,
+      "recall": 0.7453,
+      "f1": 0.6082,
+      "support": 3491
+     },
+     "kn": {
+      "precision": 0.4598,
+      "recall": 0.7501,
+      "f1": 0.5701,
+      "support": 4270
+     },
+     "ta": {
+      "precision": 0.5874,
+      "recall": 0.7223,
+      "f1": 0.6479,
+      "support": 6168
+     },
+     "ml": {
+      "precision": 0.4981,
+      "recall": 0.6274,
+      "f1": 0.5553,
+      "support": 4796
+     },
+     "te": {
+      "precision": 0.4531,
+      "recall": 0.6906,
+      "f1": 0.5472,
+      "support": 5019
+     },
+     "other_indic": {
+      "precision": 0.9231,
+      "recall": 0.7382,
+      "f1": 0.8204,
+      "support": 47748
+     }
+    }
+   }
+  }
+ },
+ "trained_at": "2026-12-01T20:44:01",
+ "seed": 42,
+ "train_cap_per_class": 100000
+}

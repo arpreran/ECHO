@@ -1,0 +1,4 @@
+char26 (414428, 507184) 33s
+char26 complement_nb 0.8964 1s
+char26 linear_svm 0.9154 24s
+char26 logreg 0.9098 247s

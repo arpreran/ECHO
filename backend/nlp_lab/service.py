@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 
 import joblib
 
-from . import codemix
+from . import codemix, registry, textmine, transliterate
 from .lid import LANG_NAMES, LIDSystem
+from .lid_v2 import NAMES as V2_NAMES, LIDv2
 from .normalize import FOLD_RULES_DOC
 from .paths import MODELS_DIR, RESULTS_DIR
 from .sentiment import CONFIG_DESCRIPTIONS, MODEL_NAMES, views_from_tags
@@ -18,6 +20,22 @@ KINDS = ("logreg", "linear_svm")
 
 class NotReady(Exception):
     pass
+
+
+V1_TO_V2 = {"en": "en", "kn": "kn", "ta": "ta", "ml": "ml", "te": "te", "univ": "univ", "other": "other"}
+TAGGER_NOTE = {
+    "v1.1": "Token tagger: v1.1 word model + sentence-context decoder, labels mapped to the v2 label space. It is the "
+            "default because it scored higher than the v2.0 tagger on the synthetic code-mixed and word-level test "
+            "benchmarks (RESULTS_2.0.md). That choice was made after seeing test results: no uncontaminated validation "
+            "comparison exists, because v1.1 was trained on the sentences that form v2's validation split.",
+    "v2.0": "Token tagger: v2.0 calibrated word model x sentence-context prior x English-lexicon factor "
+            "(weights chosen on synthetic validation data).",
+}
+
+
+def _v1_label_to_v2(label: str) -> str:
+    base = label[:-4] if label.endswith("_rom") else label
+    return V1_TO_V2.get(base, "other_indic")
 
 
 class NLPService:
@@ -42,11 +60,28 @@ class NLPService:
                     self.models[(lang, kind)] = joblib.load(p)
         if not self.models:
             self.errors.append("Sentiment models missing: run experiments/run_sentiment.py")
+        self.lid_v2: LIDv2 | None = None
+        try:
+            self.lid_v2 = LIDv2.load()
+        except FileNotFoundError:
+            self.errors.append("LID v2 models missing: run experiments/lid_v2/train_v2.py (final, word, tune-context)")
+        self.inference_log: list[dict] = []   # in-memory ring buffer: endpoint, latency, status (no text)
 
     # ---------------------------------------------------------------- status
     def status(self) -> dict:
         return {"lid_ready": self.lid is not None, "sentiment_models": [f"{l}_{k}" for l, k in self.models],
-                "short_text_fusion_alpha": self.lid.short_text_alpha if self.lid else None, "errors": self.errors}
+                "short_text_fusion_alpha": self.lid.short_text_alpha if self.lid else None, "errors": self.errors,
+                "lid_v2_ready": self.lid_v2 is not None, "transliteration_languages": transliterate.available()}
+
+    def log(self, endpoint: str, started: float, ok: bool = True) -> None:
+        self.inference_log.append({"endpoint": endpoint, "ms": round(1000 * (time.perf_counter() - started), 2),
+                                   "ok": ok, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        del self.inference_log[:-500]
+
+    def _need_v2(self) -> LIDv2:
+        if self.lid_v2 is None:
+            raise NotReady("LID v2 models are not trained yet.")
+        return self.lid_v2
 
     def _need_lid(self) -> LIDSystem:
         if self.lid is None:
@@ -54,10 +89,68 @@ class NLPService:
         return self.lid
 
     # ------------------------------------------------------------------- LID
-    def language_identification(self, text: str) -> dict:
+    def v1_tokens_as_v2(self, text: str) -> list[dict]:
+        """v1.1 token tags in the v2 schema (labels mapped to the v2 space, character offsets added)."""
+        from .script import TOKEN_RE
+        tags = self._need_lid().tag(text)
+        spans = list(TOKEN_RE.finditer(text))
+        assert len(spans) == len(tags)
+        out = []
+        for m, t in zip(spans, tags):
+            lab = _v1_label_to_v2(t.lang)
+            alts = {}
+            for k, v in (t.probabilities or {}).items():
+                kk = _v1_label_to_v2(k)
+                alts[kk] = alts.get(kk, 0.0) + v
+            alt_list = sorted(((k, v) for k, v in alts.items() if k != lab), key=lambda kv: -kv[1])[:2]
+            latin = t.script == "Latin" and lab not in ("univ", "other")
+            out.append({"token": t.token, "start": m.start(), "end": m.end(), "script": t.script, "label": lab,
+                        "probability": t.confidence if latin else None,
+                        "probability_type": "heuristic (v1.1 context decoder; not calibrated)" if latin else (
+                            "none (rule)" if lab not in ("univ", "other") else None),
+                        "uncertain": bool(t.uncertain) and lab != "univ",
+                        "alternatives": [{"label": k, "probability": round(v, 4)} for k, v in alt_list],
+                        "source": "v1.1 word-model + sentence-context decoder" if latin else (
+                            "unicode-script" if lab not in ("univ", "other") else "token-type"),
+                        "word_model_probabilities": {k: round(v, 4) for k, v in alts.items()} if t.probabilities else None})
+        return out
+
+    def _tokens(self, text: str, tagger: str, v2_tokens: list[dict] | None = None) -> list[dict]:
+        if tagger == "v2.0":
+            return v2_tokens if v2_tokens is not None else self._need_v2().tag(text)
+        return self.v1_tokens_as_v2(text)
+
+    def language_identification(self, text: str, version: str = "v1", token_tagger: str = "v1.1") -> dict:
+        if version == "v2":
+            r = self._need_v2().identify(text)
+            r["tokens"] = self._tokens(text, token_tagger, r["tokens"])
+            counts: dict[str, int] = {}
+            for t in r["tokens"]:
+                if t["label"] in V2_NAMES and t["label"] not in ("univ", "other", "uncertain", "unknown"):
+                    counts[t["label"]] = counts.get(t["label"], 0) + 1
+            r["token_language_counts"] = counts
+            r["token_tagger"] = {"id": token_tagger, "note": TAGGER_NOTE[token_tagger]}
+            return r
         return self._need_lid().identify(text)
 
-    def code_mixing(self, text: str) -> dict:
+    def code_mixing_v2(self, text: str, token_tagger: str = "v1.1") -> dict:
+        lid = self._need_v2()
+        sent = lid.identify(text, explain=False)
+        tags = self._tokens(text, token_tagger, sent.pop("tokens"))
+        m = codemix.metrics_v2([t["label"] for t in tags], [t["uncertain"] for t in tags])
+        return {"model_version": "lid-v2.0", "token_tagger": {"id": token_tagger, "note": TAGGER_NOTE[token_tagger]},
+                "tokens": tags, "metrics": m,
+                "sentence": {k: sent[k] for k in ("label", "forced_label", "status", "probability", "probability_type",
+                                                  "decision_source", "text_type")},
+                "uncertain_tokens": [i for i, t in enumerate(tags) if t["uncertain"] and t["label"] not in ("univ",)],
+                "definitions": codemix.METRIC_DEFINITIONS, "language_names": V2_NAMES,
+                "limitations": ["Token confidence is a heuristic score, not a calibrated probability.",
+                                "Token-level accuracy has been measured only on SYNTHETIC code-mixed sentences; the "
+                                "human-annotated gold set is not complete."]}
+
+    def code_mixing(self, text: str, version: str = "v1", token_tagger: str = "v1.1") -> dict:
+        if version == "v2":
+            return self.code_mixing_v2(text, token_tagger)
         lid = self._need_lid()
         tags = lid.tag(text)
         langs = [t.lang for t in tags]
@@ -74,10 +167,16 @@ class NLPService:
         }
 
     # ------------------------------------------------------------- sentiment
-    def route(self, text: str, language: str) -> dict:
+    def route(self, text: str, language: str, lid_version: str = "v1") -> dict:
         lid = self._need_lid()
         if language != "auto":
             return {"language": language, "source": "user-selected", "lid": None}
+        if lid_version == "v2":
+            r = self._need_v2().identify(text, explain=False)
+            lab = r["forced_label"] or "unknown"   # best guess; abstention is reported as `uncertain`
+            info = {"primary_language": lab, "primary_language_name": V2_NAMES[lab], "confidence": r["probability"],
+                    "uncertain": r["status"] != "predicted", "status": r["status"], "model_version": "lid-v2.0"}
+            return {"language": lab if lab in SENTIMENT_LANGS else None, "source": "lid-v2", "lid": info}
         ident = lid.identify(text)
         base = ident["primary_language"].replace("_rom", "")
         if base in SENTIMENT_LANGS:
@@ -86,8 +185,8 @@ class NLPService:
         return {"language": None, "source": "lid", "lid": {k: ident[k] for k in
                 ("primary_language", "primary_language_name", "confidence", "uncertain")}}
 
-    def sentiment(self, text: str, model: str = "logreg", language: str = "auto") -> dict:
-        r = self.route(text, language)
+    def sentiment(self, text: str, model: str = "logreg", language: str = "auto", lid_version: str = "v1") -> dict:
+        r = self.route(text, language, lid_version)
         if r["language"] is None:
             return {"supported": False, "routing": r,
                     "message": f"Detected {r['lid']['primary_language_name']}. Sentiment models were trained only "
@@ -167,3 +266,73 @@ class NLPService:
             df = df[df.text.str.contains(q, case=False, regex=False)]
         page = df.iloc[offset:offset + limit]
         return {"total": int(len(df)), "offset": offset, "limit": limit, "rows": page.to_dict(orient="records")}
+
+    # ---------------------------------------------------- NLP Lab 2.0 modules
+    def transliterate(self, text: str, language: str, k: int = 5) -> dict:
+        if language not in transliterate.available():
+            raise NotReady(f"Transliteration model for {language} is not trained.")
+        out = transliterate.transliterate_text(text, language, k)
+        if self.lid is not None:
+            tags = self.v1_tokens_as_v2(text)
+            by_start = {t["start"]: t for t in tags}
+            for w in out["words"]:
+                t = by_start.get(w["start"])
+                if t is not None:
+                    w["lid_label"] = t["label"]
+                    w["lid_note"] = None if t["label"] == language else (
+                        f"LID tags this word as {V2_NAMES.get(t['label'], t['label'])}; it may not be {transliterate.LANGS[language]}.")
+        return out
+
+    def keywords(self, text: str, method: str, top: int) -> dict:
+        return textmine.keywords(text, method, top)
+
+    def topics(self, docs: list[str], n_topics: int, method: str) -> dict:
+        return textmine.topics(docs, n_topics, method)
+
+    def similarity(self, texts: list[str]) -> dict:
+        return textmine.similarity(texts)
+
+    def summarize(self, text: str, n_sentences: int | None, ratio: float | None) -> dict:
+        return textmine.summarize(text, n_sentences, ratio)
+
+    def registry(self) -> dict:
+        return registry.load()
+
+    def modules(self) -> list[dict]:
+        return registry.modules(self)
+
+    def lid_v2_info(self) -> dict:
+        return self._need_v2().info()
+
+    def romanized(self, text: str) -> dict:
+        """Romanized Dravidian view: per-token LID v2 label, basic normalisation and the spelling-variant key."""
+        from .normalize import FOLD_RULES_DOC, basic_normalize_token, romanized_fold
+        sent = self.language_identification(text, "v2", "v1.1")
+        rows = []
+        for t in sent["tokens"]:
+            b = basic_normalize_token(t["token"])
+            indic = t["label"] in ("kn", "ta", "ml", "te", "other_indic") and t["script"] == "Latin"
+            fold = romanized_fold(b) if indic else b
+            rows.append({**{k: t[k] for k in ("token", "start", "end", "script", "label", "probability", "uncertain")},
+                         "basic": b, "variant_key": fold, "folded": fold != b})
+        return {"sentence": {k: sent.get(k) for k in ("label", "forced_label", "status", "probability", "probability_type",
+                                                      "probabilities", "alternatives", "threshold", "short_input",
+                                                      "decision_source", "explanation", "notes")},
+                "tokens": rows, "fold_rules": FOLD_RULES_DOC, "token_tagger": sent["token_tagger"],
+                "note": "The variant key is applied only to Latin words tagged as Indic: English words keep their "
+                        "spelling. Two spellings with the same key are treated as one word by language-aware "
+                        "normalisation."}
+
+    def lid_benchmarks(self) -> dict:
+        p = RESULTS_DIR / "lid_v2" / "comparison_report.json"
+        if not p.exists():
+            raise NotReady("Run experiments/lid_v2/compare_report.py to build the LID benchmark report.")
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    def research_v2(self) -> dict:
+        tl = {}
+        for p in sorted((RESULTS_DIR / "transliteration").glob("*.json")):
+            tl[p.stem] = json.loads(p.read_text(encoding="utf-8"))
+        rp = RESULTS_DIR / "sentiment_v2" / "routing_comparison.json"
+        return {"transliteration": tl,
+                "sentiment_routing": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else None}

@@ -10,3 +10,8 @@ datasets/raw/tatoeba/
 report_and_presentation/
 .claude/
 .git/
+datasets/downloads/
+datasets/raw/aksharantar/
+datasets/raw/dakshina_v1.0_full/
+experiments/results/lid_v2/train/train_data_cache.joblib
+models/lid_v2/v2.0/superseded/

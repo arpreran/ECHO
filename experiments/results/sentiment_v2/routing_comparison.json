@@ -1,0 +1,275 @@
+{
+ "n_test": 5735,
+ "by_language_n": {
+  "ta": 3619,
+  "ml": 1555,
+  "kn": 561
+ },
+ "models": {
+  "logreg": {
+   "oracle": {
+    "pooled": {
+     "n": 5735,
+     "accuracy": 0.7254,
+     "macro_f1": 0.6776,
+     "weighted_f1": 0.7332
+    },
+    "by_language": {
+     "kn": {
+      "n": 561,
+      "accuracy": 0.7291,
+      "macro_f1": 0.6801,
+      "weighted_f1": 0.7337
+     },
+     "ta": {
+      "n": 3619,
+      "accuracy": 0.6963,
+      "macro_f1": 0.6145,
+      "weighted_f1": 0.7119
+     },
+     "ml": {
+      "n": 1555,
+      "accuracy": 0.7916,
+      "macro_f1": 0.7725,
+      "weighted_f1": 0.7926
+     }
+    }
+   },
+   "lid_v1": {
+    "pooled": {
+     "n": 5735,
+     "accuracy": 0.7095,
+     "macro_f1": 0.6672,
+     "weighted_f1": 0.7234
+    },
+    "by_language": {
+     "kn": {
+      "n": 561,
+      "accuracy": 0.6952,
+      "macro_f1": 0.6407,
+      "weighted_f1": 0.7101
+     },
+     "ta": {
+      "n": 3619,
+      "accuracy": 0.6792,
+      "macro_f1": 0.6042,
+      "weighted_f1": 0.7017
+     },
+     "ml": {
+      "n": 1555,
+      "accuracy": 0.7852,
+      "macro_f1": 0.7676,
+      "weighted_f1": 0.7875
+     }
+    }
+   },
+   "lid_v2": {
+    "pooled": {
+     "n": 5735,
+     "accuracy": 0.7013,
+     "macro_f1": 0.6659,
+     "weighted_f1": 0.7208
+    },
+    "by_language": {
+     "kn": {
+      "n": 561,
+      "accuracy": 0.6649,
+      "macro_f1": 0.6116,
+      "weighted_f1": 0.692
+     },
+     "ta": {
+      "n": 3619,
+      "accuracy": 0.6731,
+      "macro_f1": 0.6062,
+      "weighted_f1": 0.7005
+     },
+     "ml": {
+      "n": 1555,
+      "accuracy": 0.7801,
+      "macro_f1": 0.7634,
+      "weighted_f1": 0.7837
+     }
+    }
+   }
+  },
+  "linear_svm": {
+   "oracle": {
+    "pooled": {
+     "n": 5735,
+     "accuracy": 0.7409,
+     "macro_f1": 0.6792,
+     "weighted_f1": 0.7429
+    },
+    "by_language": {
+     "kn": {
+      "n": 561,
+      "accuracy": 0.754,
+      "macro_f1": 0.6943,
+      "weighted_f1": 0.7528
+     },
+     "ta": {
+      "n": 3619,
+      "accuracy": 0.7206,
+      "macro_f1": 0.6155,
+      "weighted_f1": 0.7262
+     },
+     "ml": {
+      "n": 1555,
+      "accuracy": 0.7833,
+      "macro_f1": 0.7581,
+      "weighted_f1": 0.7825
+     }
+    }
+   },
+   "lid_v1": {
+    "pooled": {
+     "n": 5735,
+     "accuracy": 0.7266,
+     "macro_f1": 0.6714,
+     "weighted_f1": 0.7351
+    },
+    "by_language": {
+     "kn": {
+      "n": 561,
+      "accuracy": 0.7237,
+      "macro_f1": 0.658,
+      "weighted_f1": 0.7316
+     },
+     "ta": {
+      "n": 3619,
+      "accuracy": 0.7054,
+      "macro_f1": 0.6096,
+      "weighted_f1": 0.719
+     },
+     "ml": {
+      "n": 1555,
+      "accuracy": 0.7768,
+      "macro_f1": 0.7528,
+      "weighted_f1": 0.7773
+     }
+    }
+   },
+   "lid_v2": {
+    "pooled": {
+     "n": 5735,
+     "accuracy": 0.7158,
+     "macro_f1": 0.6677,
+     "weighted_f1": 0.7299
+    },
+    "by_language": {
+     "kn": {
+      "n": 561,
+      "accuracy": 0.6881,
+      "macro_f1": 0.6082,
+      "weighted_f1": 0.7039
+     },
+     "ta": {
+      "n": 3619,
+      "accuracy": 0.6969,
+      "macro_f1": 0.6092,
+      "weighted_f1": 0.7159
+     },
+     "ml": {
+      "n": 1555,
+      "accuracy": 0.7698,
+      "macro_f1": 0.7481,
+      "weighted_f1": 0.7716
+     }
+    }
+   }
+  }
+ },
+ "routing_accuracy_v1": 0.958,
+ "routing_coverage_v1": 0.9836,
+ "routing_accuracy_v1_by_language": {
+  "kn": 0.9412,
+  "ta": 0.9522,
+  "ml": 0.9775
+ },
+ "routing_accuracy_v2": 0.9421,
+ "routing_coverage_v2": 0.9665,
+ "routing_accuracy_v2_by_language": {
+  "kn": 0.8075,
+  "ta": 0.9569,
+  "ml": 0.9563
+ },
+ "route_distribution": {
+  "v1": {
+   "kn": {
+    "kn_rom": 324,
+    "kn": 204,
+    "ta_rom": 12,
+    "en": 5,
+    "mr_rom": 5,
+    "te_rom": 4,
+    "ur_rom": 2,
+    "sd_rom": 2,
+    "te": 1,
+    "hi": 1,
+    "ml_rom": 1
+   },
+   "ta": {
+    "ta_rom": 2717,
+    "ta": 729,
+    "kn_rom": 55,
+    "ml_rom": 46,
+    "en": 36,
+    "te_rom": 10,
+    "si_rom": 5,
+    "mr_rom": 4,
+    "pa_rom": 4,
+    "hi_rom": 4,
+    "other": 2,
+    "ml": 2,
+    "ur_rom": 2,
+    "kn": 1,
+    "bn_rom": 1,
+    "sd_rom": 1
+   },
+   "ml": {
+    "ml_rom": 800,
+    "ml": 720,
+    "ta_rom": 24,
+    "kn_rom": 6,
+    "ur_rom": 2,
+    "sd_rom": 1,
+    "te_rom": 1,
+    "gu_rom": 1
+   }
+  },
+  "v2": {
+   "kn": {
+    "kn": 453,
+    "ta": 57,
+    "en": 35,
+    "other_indic": 12,
+    "ml": 2,
+    "te": 1,
+    "unknown": 1
+   },
+   "ta": {
+    "ta": 3463,
+    "en": 118,
+    "ml": 20,
+    "other_indic": 9,
+    "unknown": 4,
+    "kn": 3,
+    "te": 2
+   },
+   "ml": {
+    "ml": 1487,
+    "ta": 57,
+    "en": 8,
+    "kn": 1,
+    "other_indic": 1,
+    "unknown": 1
+   }
+  }
+ },
+ "notes": [
+  "macro-F1 over negative/neutral/positive (all present); 'no_prediction' counts as an error.",
+  "Gold language = the DravidianCodeMix file the comment came from (the thread's language), not the language of the text: some 'Kannada' comments are entirely English, which LID v2 labels en.",
+  "Deployed sentiment models are unchanged; only the routing LID differs."
+ ],
+ "seconds": 203.2
+}

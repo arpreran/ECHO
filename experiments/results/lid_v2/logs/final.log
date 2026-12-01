@@ -1,0 +1,4 @@
+complement_nb 0.03 {'selection_score': 0.918, 'val_real_macro_f1': 0.9605, 'val_windows_macro_f1': 0.8754, 'fit_seconds': 1.3}
+complement_nb 0.1 {'selection_score': 0.917, 'val_real_macro_f1': 0.96, 'val_windows_macro_f1': 0.8741, 'fit_seconds': 1.3}
+complement_nb 0.3 {'selection_score': 0.915, 'val_real_macro_f1': 0.9571, 'val_windows_macro_f1': 0.8729, 'fit_seconds': 1.4}
+saved char26+word12 complement_nb 0.03 T 1.5102013173348345 tau 0.3357

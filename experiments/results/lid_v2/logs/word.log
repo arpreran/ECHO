@@ -1,0 +1,4 @@
+word logreg 0.6772
+word linear_svm 0.6834
+word complement_nb 0.6249
+saved word model linear_svm 0.3 T 0.3998570744093919

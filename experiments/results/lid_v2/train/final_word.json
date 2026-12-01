@@ -1,0 +1,167 @@
+{
+ "model_id": "lid-word-v2.0",
+ "feature": "char15",
+ "classifier": "linear_svm",
+ "hyperparameter": 0.3,
+ "classes": [
+  "en",
+  "kn",
+  "ml",
+  "other_indic",
+  "ta",
+  "te"
+ ],
+ "temperature": 0.40386,
+ "benchmark": {
+  "train_counts": {
+   "te": 100000,
+   "other_indic": 100000,
+   "en": 19281,
+   "ta": 100000,
+   "kn": 100000,
+   "ml": 100000
+  },
+  "val_n": 71492,
+  "classifiers": {
+   "logreg": {
+    "C_or_alpha": 3.0,
+    "fit_seconds": 136.1,
+    "n": 71492,
+    "accuracy": 0.7725,
+    "macro_f1": 0.6749,
+    "per_class": {
+     "en": {
+      "precision": 0.491,
+      "recall": 0.8172,
+      "f1": 0.6135,
+      "support": 3491
+     },
+     "kn": {
+      "precision": 0.5729,
+      "recall": 0.7604,
+      "f1": 0.6535,
+      "support": 4270
+     },
+     "ta": {
+      "precision": 0.67,
+      "recall": 0.7395,
+      "f1": 0.703,
+      "support": 6168
+     },
+     "ml": {
+      "precision": 0.592,
+      "recall": 0.6453,
+      "f1": 0.6175,
+      "support": 4796
+     },
+     "te": {
+      "precision": 0.5109,
+      "recall": 0.7521,
+      "f1": 0.6085,
+      "support": 5019
+     },
+     "other_indic": {
+      "precision": 0.9286,
+      "recall": 0.7894,
+      "f1": 0.8534,
+      "support": 47748
+     }
+    }
+   },
+   "linear_svm": {
+    "C_or_alpha": 0.3,
+    "fit_seconds": 39.7,
+    "n": 71492,
+    "accuracy": 0.7795,
+    "macro_f1": 0.6806,
+    "per_class": {
+     "en": {
+      "precision": 0.4992,
+      "recall": 0.8144,
+      "f1": 0.619,
+      "support": 3491
+     },
+     "kn": {
+      "precision": 0.592,
+      "recall": 0.7585,
+      "f1": 0.665,
+      "support": 4270
+     },
+     "ta": {
+      "precision": 0.6717,
+      "recall": 0.7346,
+      "f1": 0.7017,
+      "support": 6168
+     },
+     "ml": {
+      "precision": 0.5979,
+      "recall": 0.6462,
+      "f1": 0.6211,
+      "support": 4796
+     },
+     "te": {
+      "precision": 0.5267,
+      "recall": 0.7456,
+      "f1": 0.6173,
+      "support": 5019
+     },
+     "other_indic": {
+      "precision": 0.9269,
+      "recall": 0.8016,
+      "f1": 0.8597,
+      "support": 47748
+     }
+    }
+   },
+   "complement_nb": {
+    "C_or_alpha": 0.1,
+    "fit_seconds": 2.7,
+    "n": 71492,
+    "accuracy": 0.7244,
+    "macro_f1": 0.6222,
+    "per_class": {
+     "en": {
+      "precision": 0.4949,
+      "recall": 0.764,
+      "f1": 0.6007,
+      "support": 3491
+     },
+     "kn": {
+      "precision": 0.4579,
+      "recall": 0.7478,
+      "f1": 0.568,
+      "support": 4270
+     },
+     "ta": {
+      "precision": 0.5871,
+      "recall": 0.7208,
+      "f1": 0.6471,
+      "support": 6168
+     },
+     "ml": {
+      "precision": 0.4967,
+      "recall": 0.6236,
+      "f1": 0.553,
+      "support": 4796
+     },
+     "te": {
+      "precision": 0.453,
+      "recall": 0.689,
+      "f1": 0.5466,
+      "support": 5019
+     },
+     "other_indic": {
+      "precision": 0.9243,
+      "recall": 0.7337,
+      "f1": 0.818,
+      "support": 47748
+     }
+    }
+   }
+  }
+ },
+ "trained_at": "2026-12-01T21:09:50",
+ "seed": 42,
+ "train_cap_per_class": 100000,
+ "english_augmentation": "Tatoeba training-sentence words with count >= 3, minus word val/test strings"
+}
