@@ -20,7 +20,7 @@ versioned change says otherwise.
 | Registry | `backend/nlp_lab/registry.py`, `models/registry.json` | module status (sentiment = COMPLETE), model cards with artifact sha256, version `1.0` |
 | UI | `frontend/src/lab/Sentiment.tsx`, `shared.tsx`, `Explainability.tsx` (`GlobalFeatures`), `ModelComparison.tsx`, `Benchmarks.tsx` (`SentimentTab`), `Analytics.tsx`, `Workbench.tsx`, `DatasetExplorer.tsx`, `SampleBrowser.tsx`, `ModelRegistry.tsx`, `Overview.tsx` |
 | Client | `frontend/src/lib/api.ts` | `SentimentPrediction` type (:111–130), `api.nlp.*` (:154–164), `api2.sentiment` with `lid_version` (:312) |
-| Tests | `backend/tests/test_nlp_api.py` (:69, :85, :90, :97, :103), `scripts/e2e/ui_audit.mjs` (:233, :242, :275, :285) |
+| Tests | `backend/tests/test_nlp_api.py` (:69, :85, :90, :99, :106), `scripts/e2e/ui_audit.mjs` (:233, :242, :275, :285) |
 
 ## 2. Deployed models (served today)
 
