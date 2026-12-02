@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv, hashlib, io, json, os, sys, tempfile, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -115,21 +116,26 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         return origin is None or origin == f"http://{self.headers.get('Host')}"
 
+    def _route(self) -> str:
+        # Route on the path only: a query string (?fbclid=…, ?utm_source=…) must not change which handler runs.
+        return urlsplit(self.path).path
+
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        path = self._route()
+        if path in ("/", "/index.html"):
             return self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
-        if self.path == "/api/data":
+        if path == "/api/data":
             fields, rows, h = load_source()
             exp = expected_hash()
             return self._json(200, {"version": VERSION, "source_file": SOURCE.name, "fields": fields, "rows": rows,
                                     "source_sha256": h, "expected_sha256": exp, "hash_ok": exp == h})
-        if self.path == "/api/progress":
+        if path == "/api/progress":
             with LOCK:
                 return self._json(200, read_progress())
         return self._json(404, {"error": "not found"})
 
     def do_PUT(self):
-        if self.path != "/api/progress" or not self._same_origin():
+        if self._route() != "/api/progress" or not self._same_origin():
             return self._json(403, {"error": "forbidden"})
         try:
             body = self._body()
@@ -144,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(400, {"error": str(e)})
 
     def do_POST(self):
-        if self.path != "/api/export" or not self._same_origin():
+        if self._route() != "/api/export" or not self._same_origin():
             return self._json(403, {"error": "forbidden"})
         try:
             body = self._body()
