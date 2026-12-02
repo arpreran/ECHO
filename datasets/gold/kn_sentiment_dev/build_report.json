@@ -1,0 +1,184 @@
+{
+ "version": "v0.1",
+ "decision": "D3 (2026-12-02)",
+ "status": "UNVERIFIED DRAFT - labels proposed by Claude; not usable for model selection until a human has verified every row",
+ "use": "development only: model selection, calibration, abstention thresholds. Never training. Never mixed with the evaluation candidate.",
+ "n": 184,
+ "by_label": {
+  "positive": 45,
+  "negative": 47,
+  "neutral": 71,
+  "mixed": 21
+ },
+ "by_category": {
+  "strong_positive": {
+   "positive": 14
+  },
+  "strong_negative": {
+   "negative": 14
+  },
+  "neutral_factual_everyday": {
+   "neutral": 16
+  },
+  "neutral_formal": {
+   "neutral": 12
+  },
+  "formal_opinion": {
+   "positive": 6,
+   "negative": 6
+  },
+  "factual_event_polarity": {
+   "neutral": 12
+  },
+  "mixed": {
+   "mixed": 14
+  },
+  "negation": {
+   "negative": 6,
+   "positive": 4,
+   "neutral": 6
+  },
+  "contrastive": {
+   "positive": 5,
+   "negative": 4,
+   "neutral": 4,
+   "mixed": 1
+  },
+  "question": {
+   "neutral": 6,
+   "negative": 2,
+   "positive": 2
+  },
+  "short": {
+   "positive": 3,
+   "negative": 4,
+   "neutral": 3
+  },
+  "long": {
+   "mixed": 2,
+   "positive": 1,
+   "negative": 1,
+   "neutral": 2
+  },
+  "spelling_variation": {
+   "positive": 3,
+   "negative": 3,
+   "neutral": 2
+  },
+  "romanized": {
+   "positive": 5,
+   "negative": 5,
+   "neutral": 5,
+   "mixed": 3
+  },
+  "code_mixed": {
+   "positive": 2,
+   "negative": 2,
+   "neutral": 3,
+   "mixed": 1
+  }
+ },
+ "by_script": {
+  "mixed_script": {
+   "positive": 2,
+   "negative": 2,
+   "neutral": 3,
+   "mixed": 1
+  },
+  "native": {
+   "positive": 38,
+   "negative": 40,
+   "neutral": 63,
+   "mixed": 17
+  },
+  "romanized": {
+   "positive": 5,
+   "negative": 5,
+   "neutral": 5,
+   "mixed": 3
+  }
+ },
+ "by_length": {
+  "medium": 159,
+  "short(<=3)": 21,
+  "long(>=20)": 4
+ },
+ "with_acceptable_alternative": 27,
+ "separation_from_evaluation_candidate": {
+  "candidate_sha256": "1ac2434d1a074398c4155601e717772bc6af6b67dbe633c885c10e8625b23643",
+  "exact": [],
+  "text_jaccard_ge_0.8": [],
+  "gloss_jaccard_ge_0.8": [],
+  "review_text_0.5_0.8": [],
+  "review_gloss_ge_0.5": [
+   [
+    "kn-dev-0127",
+    "kn-eval-0191",
+    0.5
+   ],
+   [
+    "kn-dev-0141",
+    "kn-eval-0264",
+    0.5
+   ],
+   [
+    "kn-dev-0144",
+    "kn-eval-0268",
+    0.5
+   ],
+   [
+    "kn-dev-0154",
+    "kn-eval-0301",
+    0.75
+   ],
+   [
+    "kn-dev-0165",
+    "kn-eval-0191",
+    0.5
+   ]
+  ]
+ },
+ "overlap_with_training_corpora": {
+  "dcm_sentiment_kn_all": {
+   "rows": 7671,
+   "exact": [],
+   "near_ge_0.8": [],
+   "similar_0.5_0.8": [
+    [
+     "kn-dev-0138",
+     0.5833,
+     "ಮಸ್ತ್ ಇದೆ ಗುರೂ"
+    ]
+   ]
+  },
+  "dcm_offensive_kn_all": {
+   "rows": 7772,
+   "exact": [],
+   "near_ge_0.8": [],
+   "similar_0.5_0.8": [
+    [
+     "kn-dev-0138",
+     0.5833,
+     "ಮಸ್ತ್ ಇದೆ ಗುರೂ"
+    ]
+   ]
+  },
+  "dakshina_kn_dev_test": {
+   "rows": 20000,
+   "exact": [],
+   "near_ge_0.8": [],
+   "similar_0.5_0.8": []
+  },
+  "indicsentiment_kn": {
+   "rows": 1156,
+   "exact": [],
+   "near_ge_0.8": [],
+   "similar_0.5_0.8": []
+  }
+ },
+ "sha256": {
+  "kn_dev_v0.1.src": "387bf145a68892bf903d18cdea8b07fd2387e5b9d9d923dc1c48078503a56c54",
+  "kn_sentiment_dev_v0.1_UNVERIFIED.csv": "3f80fc31522b894ce5c2b04b9641b62068a15327748384c5c94b5db045efbd8f",
+  "kn_sentiment_dev_v0.1_UNVERIFIED.jsonl": "399094dce0e011991029eebd75921b936eebf124e65d75320237f3d9fb995251"
+ }
+}

@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 PROD = Path(os.environ.get("ECHO_PROD", r"E:\ECHO"))
-OUT = ROOT / "docs" / "sentiment_v2" / "stage2" / "DATASET_INTEGRITY_MANIFEST.json"
+OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "docs" / "sentiment_v2" / "stage2" / "DATASET_INTEGRITY_MANIFEST.json"
 GOLD = ROOT / "datasets" / "gold"
 DCM = ROOT / "datasets" / "raw" / "dravidiancodemix" / "DravidianCodeMix"
 DAK = ROOT / "datasets" / "raw" / "dakshina_v1.0_full" / "dakshina_dataset_v1.0" / "kn" / "romanized"
@@ -25,7 +25,10 @@ GROUPS = {
     "dravidiancodemix sentiment (CC BY 4.0)": sorted(DCM.glob("*sentiment*")),
     "dravidiancodemix offensive (same comments; NOT for sentiment training)": sorted(DCM.glob("*offensive*")),
     "dakshina kn sentences (CC BY-SA 4.0)": sorted(DAK.glob("kn.romanized.rejoined.*.txt")),
-    "indicsentiment kn (CC0; inspection / supplementary OOD eval only)": sorted((ROOT / "datasets" / "downloads" / "indicsentiment_kn").glob("*.jsonl")),
+    "indicsentiment kn/ta/ml (CC0; supplementary OOD eval only, binary, 13-way parallel)": sorted((ROOT / "datasets" / "downloads").glob("indicsentiment_*/*.jsonl")),
+    "kn dev set v0.1 (D3; UNVERIFIED draft)": sorted((GOLD / "kn_sentiment_dev").rglob("*.*")),
+    "kn second annotation package v0.1 (D1; blind; no annotation yet)": sorted((GOLD / "kn_sentiment_second_annotation").rglob("*.*")),
+    "kn negation/contrast spans v0.1 (D4; UNVERIFIED draft)": sorted((GOLD / "kn_sentiment_evidence").rglob("*.*")),
     "production sentiment models (E:\\ECHO, read only)": sorted((PROD / "models" / "sentiment").glob("*.joblib")),
     "production sentiment results (E:\\ECHO, read only)": [PROD / "experiments" / "results" / "sentiment_results.json",
                                                            PROD / "experiments" / "results" / "sentiment_v2" / "routing_comparison.json",

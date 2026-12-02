@@ -1,0 +1,49 @@
+{
+ "decision": "D1 (2026-12-02)",
+ "status": "PACKAGE READY - no second annotation exists yet",
+ "candidate_sha256": "1ac2434d1a074398c4155601e717772bc6af6b67dbe633c885c10e8625b23643",
+ "seed": 42,
+ "n_items": 100,
+ "roles": {
+  "contested": 70,
+  "control": 26,
+  "disputed_outside_contested": 4
+ },
+ "contested_by_category": {
+  "negation": 30,
+  "contrastive": 24,
+  "factual_event_polarity": 16
+ },
+ "control_by_category": {
+  "strong_positive": 2,
+  "short": 2,
+  "mixed": 2,
+  "long": 2,
+  "question": 2,
+  "neutral_factual_everyday": 2,
+  "strong_negative": 2,
+  "spelling_variation": 3,
+  "formal_opinion": 3,
+  "romanized": 2,
+  "neutral_formal": 2,
+  "code_mixed": 2
+ },
+ "control_by_candidate_label": {
+  "positive": 6,
+  "negative": 8,
+  "mixed": 4,
+  "neutral": 8
+ },
+ "blind_file_columns": [
+  "id",
+  "text"
+ ],
+ "guideline_examples_checked": 15,
+ "guideline_example_clashes": 0,
+ "sha256": {
+  "kn_second_annotation_v0.1_BLIND.csv": "8c9375e4ed69d475d4ac5e20eaf22309a314cf269b97495a2411ac39391186a6",
+  "kn_second_annotation_v0.1_KEY.csv": "e5d1f98fd84d6a4d5e935bf86c65b1232b4d5957fc11d9d925f08be9967b8602",
+  "ANNOTATOR_GUIDELINES_kn_v0.1.md": "59d60a5371710bb75102c1fea15f3f1b2b2313de40e416da964a92cb6823bd50",
+  "kn_second_annotation_v0.1.json": "64d85de36b8ef78ed8d457ef51cd4e9686f25ee3f32e3a5a2cd911aca612fcbc"
+ }
+}

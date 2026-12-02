@@ -22,10 +22,10 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-def start(review_dir: str):
+def start(review_dir: str, extra: list[str] | None = None):
     port = free_port()
     env = {**os.environ, "KN_REVIEW_DIR": review_dir, "KN_REVIEW_PORT": str(port)}
-    proc = subprocess.Popen([sys.executable, str(SERVER), "--no-browser"], env=env, cwd=ROOT,
+    proc = subprocess.Popen([sys.executable, str(SERVER), "--no-browser", *(extra or [])], env=env, cwd=ROOT,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     base = f"http://127.0.0.1:{port}"
     for _ in range(100):
@@ -40,12 +40,17 @@ def start(review_dir: str):
 
 def main() -> int:
     results = {}
-    for name, cmd in (("api", lambda base, d: [sys.executable, str(HERE / "api_checks.py"), base]),
-                      ("ui", lambda base, d: ["node", str(HERE / "ui_checks.mjs"), base + "/", d])):
-        if name == "ui" and not shutil.which("node"):
+    blind = ["--task", str(HERE.parent / "tasks" / "kn_second_annotation_v0.1.json")]
+    dev = ["--task", str(HERE.parent / "tasks" / "kn_sentiment_dev_v0.1.json")]
+    for name, cmd, extra in (("api", lambda base, d: [sys.executable, str(HERE / "api_checks.py"), base], None),
+                             ("ui", lambda base, d: ["node", str(HERE / "ui_checks.mjs"), base + "/", d], None),
+                             ("blind_api", lambda base, d: [sys.executable, str(HERE / "task_checks.py"), base, d, "blind"], blind),
+                             ("blind_ui", lambda base, d: ["node", str(HERE / "ui_blind_checks.mjs"), base + "/", d], blind),
+                             ("dev_api", lambda base, d: [sys.executable, str(HERE / "task_checks.py"), base, d, "dev"], dev)):
+        if name.endswith("ui") and not shutil.which("node"):
             print("SKIP ui: node not found"); results[name] = None; continue
         d = tempfile.mkdtemp(prefix=f"kn_review_{name}_")
-        proc, base = start(d)
+        proc, base = start(d, extra)
         try:
             env = {**os.environ, "AUDIT_OUT": str(Path(d) / "browser")}
             print(f"== {name} suite  (server {base}, review dir {d})", flush=True)

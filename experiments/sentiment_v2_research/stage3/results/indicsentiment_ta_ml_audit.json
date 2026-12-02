@@ -1,0 +1,71 @@
+{
+ "source": "https://huggingface.co/datasets/ai4bharat/IndicSentiment (data/{validation,test}/{lang}.json)",
+ "licence": "CC0 (IndicXTREME paper, appendix G)",
+ "use": "supplementary out-of-domain evaluation only (D6)",
+ "ta": {
+  "dcm_rows_checked": 87939,
+  "validation": {
+   "file_sha256": "e5b5c6f158efdf5410531f5446af309ed76b0fc2606b089702931dca674b428b",
+   "rows": 156,
+   "labels": {
+    "Negative": 81,
+    "Positive": 75
+   },
+   "empty_text": 0,
+   "duplicate_texts": 0,
+   "parallel_with_kn_same_english_and_label": true,
+   "exact_overlap_with_dcm": 0,
+   "near_duplicates_of_dcm_ge_0.8": 0,
+   "max_jaccard_vs_dcm": 0.161
+  },
+  "test": {
+   "file_sha256": "655265517c077a52cad54e25b4e92330f665913e1a090eaf8a533a72bd47d439",
+   "rows": 1000,
+   "labels": {
+    "Negative": 492,
+    "Positive": 506,
+    "None": 2
+   },
+   "empty_text": 0,
+   "duplicate_texts": 2,
+   "parallel_with_kn_same_english_and_label": true,
+   "exact_overlap_with_dcm": 0,
+   "near_duplicates_of_dcm_ge_0.8": 0,
+   "max_jaccard_vs_dcm": 0.278
+  },
+  "test_in_validation_exact": 0
+ },
+ "ml": {
+  "dcm_rows_checked": 39626,
+  "validation": {
+   "file_sha256": "8987aad4be8fa62ead022a1b5cb9deb54591ace1ce78a3d6b331fcbe034f4ff2",
+   "rows": 156,
+   "labels": {
+    "Negative": 81,
+    "Positive": 75
+   },
+   "empty_text": 0,
+   "duplicate_texts": 0,
+   "parallel_with_kn_same_english_and_label": true,
+   "exact_overlap_with_dcm": 0,
+   "near_duplicates_of_dcm_ge_0.8": 0,
+   "max_jaccard_vs_dcm": 0.191
+  },
+  "test": {
+   "file_sha256": "d75c6c4e290d6d22e558b271af7fe7aaa10e11c30478fa48eabbd7ae5321ea22",
+   "rows": 1000,
+   "labels": {
+    "Negative": 492,
+    "Positive": 506,
+    "None": 2
+   },
+   "empty_text": 0,
+   "duplicate_texts": 2,
+   "parallel_with_kn_same_english_and_label": true,
+   "exact_overlap_with_dcm": 0,
+   "near_duplicates_of_dcm_ge_0.8": 0,
+   "max_jaccard_vs_dcm": 0.18
+  },
+  "test_in_validation_exact": 0
+ }
+}

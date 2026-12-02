@@ -13,3 +13,8 @@ prediction for any request that is valid today.
 | F6 | Explainability page: `/lab/explainability` redirects to `/lab/sentiment?tab=features`; the `Explainability` component (local + global) is no longer routed, so it is dead code (`App.tsx:51`; only `GlobalFeatures` is imported) | Keep the redirect (old links work). Remove the unused `Explainability` export after confirming no imports, or route it back if the user prefers a stand-alone page. Its local explanation already exists on the Sentiment page | None | Build + ui_audit redirect check (exists at `ui_audit.mjs:40`) |
 
 **Order:** F2, F1, F4, F5, F6 (no default change), then F3 (additive key, needs explicit approval).
+
+> **Amended 2026-12-02 by decision D7:** F3 is **v2-only**.
+> - The default v1 response does not gain a `warnings` key.
+> - Language-mismatch and forced-language warnings are emitted only when the request sets `sentiment_version: "v2"`, as specified in report 7 (§7.3).
+> - The v1 golden-response test (report 10, G1) therefore expects **no** new keys on v1 responses.

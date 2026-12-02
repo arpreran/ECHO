@@ -1,0 +1,13 @@
+{
+ "name": "kn_second_annotation",
+ "version": "v0.1",
+ "source": "datasets/gold/kn_sentiment_second_annotation/kn_second_annotation_v0.1_BLIND.csv",
+ "expected_sha256": "8c9375e4ed69d475d4ac5e20eaf22309a314cf269b97495a2411ac39391186a6",
+ "review_dir": "datasets/gold/kn_sentiment_second_annotation/reviews",
+ "blind": true,
+ "visible_columns": [
+  "id",
+  "text"
+ ],
+ "instructions": "Blind review: label each sentence by ANNOTATOR_GUIDELINES_kn_v0.1.md. No earlier labels are shown. Write 'alt: <label>' in the notes if a second label is also defensible."
+}

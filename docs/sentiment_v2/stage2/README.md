@@ -39,3 +39,6 @@ E:\ECHO\.venv\Scripts\python experiments\sentiment_v2_research\stage2\build_mani
 | D6 | Download IndicSentiment ta / ml (CC0) for supplementary out-of-domain evaluation | Approve the download into `datasets/downloads/` (gitignored) |
 | D7 | Fix F3 adds a `warnings` key to the default v1 response (additive) | Approve, or restrict warnings to v2 |
 | D8 | Dakshina (CC BY-SA 4.0) as weak-neutral training data has ShareAlike implications for a production model | Research use only unless a licence decision is made |
+
+**Stage 2 was approved on 2026-12-02 with D1–D8 as recommended** (D7: warnings v2-only). See `../DECISIONS.md`;
+Stage 3 is in `../stage3/`.

@@ -1,0 +1,9 @@
+{
+ "name": "kn_sentiment_dev",
+ "version": "v0.1",
+ "source": "datasets/gold/kn_sentiment_dev/kn_sentiment_dev_v0.1_UNVERIFIED.csv",
+ "expected_sha256": "3f80fc31522b894ce5c2b04b9641b62068a15327748384c5c94b5db045efbd8f",
+ "review_dir": "datasets/gold/kn_sentiment_dev/reviews",
+ "blind": false,
+ "instructions": "Development set (decision D3): verify each proposed label against ANNOTATION_GUIDELINES.md. These sentences are separate from the evaluation set."
+}

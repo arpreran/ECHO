@@ -10,6 +10,12 @@ Safeguards
   * Exports are new, timestamped files in reviews/. Every original column and value is copied from the source CSV;
     only verified_label and verifier_notes are filled in. Proposed labels are never changed.
   * Binds to 127.0.0.1 only. No connection to the ECHO backend, no model code imported.
+
+Review tasks (--task path/to/task.json) reuse the tool for other files, e.g. the blind second annotation:
+  {"name": "...", "version": "...", "source": "<csv relative to the worktree>", "expected_sha256": "...",
+   "review_dir": "<folder relative to the worktree>", "blind": true, "visible_columns": ["id", "text"]}
+  In a blind task the server sends ONLY the visible columns to the browser, so earlier labels cannot be seen.
+  Without --task the tool reviews the v0.1 evaluation set exactly as before.
 """
 from __future__ import annotations
 
@@ -26,6 +32,8 @@ SOURCE = EVAL_DIR / f"kn_sentiment_eval_{VERSION}_UNVERIFIED.csv"
 # KN_REVIEW_DIR is only for automated tests, so they never touch your real progress file.
 REVIEW_DIR = Path(os.environ["KN_REVIEW_DIR"]) if os.environ.get("KN_REVIEW_DIR") else EVAL_DIR / "reviews"
 PROGRESS = REVIEW_DIR / f"progress_{VERSION}.json"
+TASK: dict | None = None          # set by --task
+EXPORT_STEM = f"kn_sentiment_eval_{VERSION}"
 LABELS = {"positive", "negative", "neutral", "mixed", "drop"}
 MAX_NOTES = 2000
 LOCK = threading.Lock()
@@ -51,6 +59,8 @@ def load_source() -> tuple[list[str], list[dict], str]:
 
 
 def expected_hash() -> str | None:
+    if TASK is not None:
+        return TASK.get("expected_sha256")
     try:
         rep = json.loads((EVAL_DIR / "build_report.json").read_text(encoding="utf-8"))
         return rep["sha256"].get(SOURCE.name)
@@ -127,8 +137,14 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/data":
             fields, rows, h = load_source()
             exp = expected_hash()
+            blind = bool(TASK and TASK.get("blind"))
+            if blind:                       # never send hidden columns to the browser
+                keep = [c for c in TASK.get("visible_columns", ["id", "text"]) if c in fields]
+                fields, rows = keep, [{c: r[c] for c in keep} for r in rows]
             return self._json(200, {"version": VERSION, "source_file": SOURCE.name, "fields": fields, "rows": rows,
-                                    "source_sha256": h, "expected_sha256": exp, "hash_ok": exp == h})
+                                    "source_sha256": h, "expected_sha256": exp, "hash_ok": exp == h,
+                                    "blind": blind, "task": TASK.get("name") if TASK else None,
+                                    "instructions": TASK.get("instructions") if TASK else None})
         if path == "/api/progress":
             with LOCK:
                 return self._json(200, read_progress())
@@ -156,6 +172,8 @@ class Handler(BaseHTTPRequestHandler):
             body = self._body()
             fields, rows, h = load_source()
             reviews = validate_reviews(body.get("reviews") or {}, {r["id"] for r in rows})
+            if "verified_label" not in fields:     # task files (e.g. the blind file) carry only id, text
+                fields = fields + ["verified_label", "verifier_notes"]
             buf = io.StringIO(newline="")
             w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\r\n")
             w.writeheader()
@@ -167,7 +185,7 @@ class Handler(BaseHTTPRequestHandler):
                 w.writerow(out)
             stamp = time.strftime("%Y%m%d-%H%M%S")
             done = sum(1 for r in reviews.values() if r["label"])
-            name = f"kn_sentiment_eval_{VERSION}_REVIEWED_{stamp}_{done}of{len(rows)}.csv"
+            name = f"{EXPORT_STEM}_REVIEWED_{stamp}_{done}of{len(rows)}.csv"
             data = buf.getvalue().encode("utf-8-sig")
             write_atomic(REVIEW_DIR / name, data)
             if sha256(SOURCE) != h:
@@ -178,13 +196,26 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(400, {"error": str(e)})
 
 
+def load_task(path: str) -> None:
+    global TASK, SOURCE, VERSION, REVIEW_DIR, PROGRESS, EXPORT_STEM
+    TASK = json.loads(Path(path).read_text(encoding="utf-8"))
+    SOURCE = ROOT / TASK["source"]
+    VERSION = TASK["version"]
+    REVIEW_DIR = Path(os.environ["KN_REVIEW_DIR"]) if os.environ.get("KN_REVIEW_DIR") else ROOT / TASK["review_dir"]
+    PROGRESS = REVIEW_DIR / f"progress_{VERSION}.json"
+    EXPORT_STEM = f"{TASK['name']}_{VERSION}"
+
+
 def main():
+    if "--task" in sys.argv:
+        load_task(sys.argv[sys.argv.index("--task") + 1])
     port = int(os.environ.get("KN_REVIEW_PORT", "8765"))
     if not SOURCE.exists():
         sys.exit(f"source CSV not found: {SOURCE}")
     _, rows, h = load_source()
     exp = expected_hash()
-    print(f"source  {SOURCE.relative_to(ROOT)}  rows={len(rows)}  sha256 {'OK' if exp == h else 'MISMATCH'}")
+    print(f"source  {rel(SOURCE)}  rows={len(rows)}  sha256 {'OK' if exp == h else 'MISMATCH'}"
+          + (f"  task={TASK['name']} blind={bool(TASK.get('blind'))}" if TASK else ""))
     print(f"progress {PROGRESS}")
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     url = f"http://127.0.0.1:{port}/"

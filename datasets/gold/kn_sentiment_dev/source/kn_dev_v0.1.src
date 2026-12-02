@@ -1,0 +1,221 @@
+# ECHO Kannada sentiment DEVELOPMENT set — source (v0.1, DRAFT, labels NOT verified)
+# Decision D3 (2026-12-02): separate from the 357-row evaluation candidate; used ONLY for model selection,
+# calibration and abstention thresholds after a human has verified every label. Never used for training.
+# Drafted by Claude following ANNOTATION_GUIDELINES.md (same policy and categories as the evaluation set).
+# Format:  @category <name>   then lines:  label | alt | tags | text | English gloss
+#   label/alt: pos | neg | neu | mix   (alt "-" = no acceptable alternative)
+#   {ZWNJ} is replaced by U+200C by the builder.
+
+@category strong_positive
+pos | - | service | ಬ್ಯಾಂಕ್ ಸಿಬ್ಬಂದಿ ನನ್ನ ಕೆಲಸವನ್ನು ಬೇಗನೆ ಮುಗಿಸಿಕೊಟ್ಟರು, ತುಂಬಾ ಉಪಕಾರವಾಯಿತು. | The bank staff finished my work quickly; it was a great help.
+pos | - | product,intensifier | ಈ ಮಿಕ್ಸರ್ ತುಂಬಾ ಗಟ್ಟಿಮುಟ್ಟಾಗಿದೆ, ಬೆಲೆಗೆ ತಕ್ಕ ಮೌಲ್ಯ ಸಿಗುತ್ತದೆ. | This mixer is very sturdy; it gives value for its price.
+pos | - | food | ಆ ಪುಟ್ಟ ಹೋಟೆಲಿನ ಮಸಾಲೆ ದೋಸೆ ಅದ್ಭುತವಾಗಿತ್ತು. | That little eatery's masala dosa was wonderful.
+pos | - | movie | ಚಿತ್ರದ ಕಥೆ ಮತ್ತು ನಿರ್ದೇಶನ ಎರಡೂ ಮೆಚ್ಚುವಂತಿವೆ. | Both the film's story and direction are admirable.
+pos | - | travel | ಹಂಪಿಯ ಪ್ರವಾಸ ನನ್ನ ಜೀವನದ ಅತ್ಯಂತ ಸುಂದರ ಅನುಭವಗಳಲ್ಲಿ ಒಂದು. | The Hampi trip is one of the most beautiful experiences of my life.
+pos | - | education | ಈ ಆನ್‌ಲೈನ್ ಕೋರ್ಸ್‌ನಿಂದ ನಾನು ಸಾಕಷ್ಟು ಕಲಿತೆ, ಎಲ್ಲರಿಗೂ ಶಿಫಾರಸು ಮಾಡುತ್ತೇನೆ. | I learnt a lot from this online course; I recommend it to everyone.
+pos | - | health | ಯೋಗ ಶುರು ಮಾಡಿದ ಮೇಲೆ ನನ್ನ ಆರೋಗ್ಯ ತುಂಬಾ ಸುಧಾರಿಸಿದೆ, ಖುಷಿಯಾಗಿದೆ. | Since I started yoga my health has improved a lot; I am happy.
+pos | - | personal | ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು, ನಿಮಗೆ ಒಳ್ಳೆಯದಾಗಲಿ! | Happy birthday, may good things come to you!
+pos | - | music | ಗಾಯಕಿಯ ಧ್ವನಿ ಕೇಳುತ್ತಿದ್ದರೆ ಮೈ ಜುಮ್ಮೆನ್ನುತ್ತದೆ. | Listening to the singer's voice gives me goosebumps.
+pos | - | public | ಹೊಸ ಉದ್ಯಾನವನ ತುಂಬಾ ಸ್ವಚ್ಛವಾಗಿದೆ, ಮಕ್ಕಳಿಗೆ ಆಟವಾಡಲು ಒಳ್ಳೆಯ ಜಾಗ. | The new park is very clean; a good place for children to play.
+pos | - | product | ಈ ಹೆಡ್‌ಫೋನ್‌ನ ಧ್ವನಿ ಗುಣಮಟ್ಟ ಅತ್ಯುತ್ತಮ. | The sound quality of these headphones is excellent.
+pos | - | service | ಆಟೋ ಚಾಲಕರು ಪ್ರಾಮಾಣಿಕವಾಗಿ ಮೀಟರ್ ಪ್ರಕಾರವೇ ಹಣ ತೆಗೆದುಕೊಂಡರು, ಬಹಳ ಮೆಚ್ಚುಗೆ. | The auto driver honestly charged only by the meter; much appreciated.
+pos | - | sport | ಇಂದಿನ ಪಂದ್ಯದಲ್ಲಿ ನಮ್ಮ ನಾಯಕನ ಆಟ ಅದ್ಭುತವಾಗಿತ್ತು. | Our captain's play in today's match was amazing.
+pos | - | book | ಕಾದಂಬರಿಯ ಭಾಷೆ ಸರಳ ಮತ್ತು ಸುಂದರವಾಗಿದೆ, ಒಂದೇ ಉಸಿರಿನಲ್ಲಿ ಓದಿ ಮುಗಿಸಿದೆ. | The novel's language is simple and beautiful; I finished it in one go.
+
+@category strong_negative
+neg | - | service | ಬ್ಯಾಂಕಿನಲ್ಲಿ ಮೂರು ಗಂಟೆ ಕಾಯಿಸಿದರು, ಇಂತಹ ಕೆಟ್ಟ ಸೇವೆ ಎಲ್ಲೂ ನೋಡಿಲ್ಲ. | They made me wait three hours at the bank; I have never seen such bad service anywhere.
+neg | - | product | ಈ ಚಾರ್ಜರ್ ಎರಡು ದಿನಕ್ಕೇ ಕೆಟ್ಟುಹೋಯಿತು, ಹಣ ವ್ಯರ್ಥ. | This charger broke within two days; a waste of money.
+neg | - | food | ಊಟ ತಣ್ಣಗಾಗಿತ್ತು ಮತ್ತು ಉಪ್ಪು ಜಾಸ್ತಿಯಾಗಿತ್ತು. | The food was cold and too salty.
+neg | - | movie,intensifier | ಚಿತ್ರ ತುಂಬಾ ನೀರಸವಾಗಿತ್ತು, ಅರ್ಧಕ್ಕೇ ಎದ್ದು ಬಂದೆ. | The film was very dull; I got up and left halfway.
+neg | - | transport,negation | ಈ ಮಾರ್ಗದ ಬಸ್ಸುಗಳು ಯಾವತ್ತೂ ಸಮಯಕ್ಕೆ ಬರುವುದಿಲ್ಲ, ತುಂಬಾ ತಲೆನೋವು. | Buses on this route never come on time; a real headache.
+neg | - | health | ಕ್ಲಿನಿಕ್‌ನಲ್ಲಿ ಸ್ವಚ್ಛತೆ ಎಂಬುದೇ ಇರಲಿಲ್ಲ, ಅಸಹ್ಯವಾಗಿತ್ತು. | There was no cleanliness at all in the clinic; it was disgusting.
+neg | - | personal | ಈ ಸುದ್ದಿ ಕೇಳಿ ನನಗೆ ತುಂಬಾ ದುಃಖವಾಯಿತು. | Hearing this news made me very sad.
+neg | - | product | ಫೋನ್ ಪದೇ ಪದೇ ಹ್ಯಾಂಗ್ ಆಗುತ್ತದೆ, ತುಂಬಾ ಕಿರಿಕಿರಿ. | The phone hangs again and again; very annoying.
+neg | - | education | ಶಿಕ್ಷಕರ ವಿವರಣೆ ಗೊಂದಲಮಯವಾಗಿತ್ತು, ಏನೂ ಅರ್ಥವಾಗಲಿಲ್ಲ. | The teacher's explanation was confusing; I understood nothing.
+neg | - | travel | ರೆಸಾರ್ಟ್‌ನ ಕೋಣೆ ಕೊಳಕಾಗಿತ್ತು, ಫೋಟೋದಲ್ಲಿ ತೋರಿಸಿದ್ದಕ್ಕೂ ನಿಜಕ್ಕೂ ಸಂಬಂಧವೇ ಇಲ್ಲ. | The resort room was dirty; it had nothing to do with what the photos showed.
+neg | - | public | ನಗರದ ಕಸ ನಿರ್ವಹಣೆ ಸಂಪೂರ್ಣವಾಗಿ ವಿಫಲವಾಗಿದೆ. | The city's garbage management has failed completely.
+neg | - | service | ಆನ್‌ಲೈನ್ ಆರ್ಡರ್ ಒಂದು ವಾರ ತಡವಾಗಿ ಬಂತು, ಮತ್ತೆ ಇಲ್ಲಿ ಖರೀದಿಸುವುದಿಲ್ಲ. | The online order came a week late; I won't buy here again.
+neg | - | music | ಈ ರೀಮಿಕ್ಸ್ ಮೂಲ ಹಾಡನ್ನು ಹಾಳು ಮಾಡಿದೆ. | This remix has ruined the original song.
+neg | - | sport | ತಂಡದ ಆಟ ನಿರಾಶಾದಾಯಕವಾಗಿತ್ತು, ಅಭಿಮಾನಿಗಳಿಗೆ ಬೇಸರವಾಗಿದೆ. | The team's play was disappointing; the fans are upset.
+
+@category neutral_factual_everyday
+neu | - | schedule | ಬ್ಯಾಂಕ್ ಶನಿವಾರ ಮಧ್ಯಾಹ್ನ ಒಂದು ಗಂಟೆಯವರೆಗೆ ತೆರೆದಿರುತ್ತದೆ. | The bank is open until one o'clock on Saturday afternoon.
+neu | - | product | ಈ ಫೋನ್‌ನಲ್ಲಿ ಎರಡು ಸಿಮ್ ಕಾರ್ಡ್ ಹಾಕಬಹುದು. | Two SIM cards can be put in this phone.
+neu | - | personal | ನಾನು ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಮೈಸೂರಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ. | I am going to Mysuru tomorrow morning.
+neu | - | food | ಇಂದು ಮನೆಯಲ್ಲಿ ಚಿತ್ರಾನ್ನ ಮಾಡಿದ್ದೇವೆ. | We have made lemon rice at home today.
+neu | - | weather | ಬೆಂಗಳೂರಿನಲ್ಲಿ ಇಂದು ಸಂಜೆ ಮಳೆ ಬರುವ ಸಾಧ್ಯತೆ ಇದೆ. | There is a chance of rain in Bengaluru this evening.
+neu | - | service | ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಬುಕಿಂಗ್ ಸಂಖ್ಯೆ ಎಸ್‌ಎಂಎಸ್ ಮೂಲಕ ಬಂದಿದೆ. | The gas cylinder booking number has arrived by SMS.
+neu | - | education | ಪರೀಕ್ಷೆಯ ವೇಳಾಪಟ್ಟಿ ಮುಂದಿನ ವಾರ ಪ್ರಕಟವಾಗಲಿದೆ. | The exam timetable will be published next week.
+neu | - | transport | ವಿಮಾನ ನಿಲ್ದಾಣಕ್ಕೆ ನಗರದಿಂದ ಸುಮಾರು ಒಂದು ಗಂಟೆ ಪ್ರಯಾಣ. | The airport is about an hour's journey from the city.
+neu | - | personal | ನನ್ನ ಅಕ್ಕ ಪುಣೆಯಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಾಳೆ. | My elder sister works in Pune.
+neu | - | product | ಈ ಪ್ಯಾಕೆಟ್‌ನಲ್ಲಿ ಐನೂರು ಗ್ರಾಂ ಅಕ್ಕಿ ಇದೆ. | This packet contains five hundred grams of rice.
+neu | - | health | ವೈದ್ಯರು ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಹೇಳಿದ್ದಾರೆ. | The doctor has said to take the tablet twice a day.
+neu | - | request | ದಯವಿಟ್ಟು ಬಾಗಿಲು ಮುಚ್ಚಿ. | Please close the door.
+neu | - | movie | ಚಿತ್ರದ ಟ್ರೈಲರ್ ಇಂದು ಸಂಜೆ ಆರು ಗಂಟೆಗೆ ಹೊರಬರಲಿದೆ. | The film's trailer comes out at six this evening.
+neu | - | shopping | ಅಂಗಡಿಯಿಂದ ಹಾಲು ಮತ್ತು ಮೊಸರು ತೆಗೆದುಕೊಂಡು ಬಂದೆ. | I brought milk and curd from the shop.
+neu | - | instruction | ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಆಧಾರ್ ಕಾರ್ಡ್ ಪ್ರತಿ ಬೇಕು. | A copy of the Aadhaar card is needed to apply.
+neu | - | personal | ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಎರಡು ಬೆಕ್ಕುಗಳಿವೆ. | There are two cats in our house.
+
+@category neutral_formal
+neu | - | formal,news | ರಾಜ್ಯ ಸರ್ಕಾರವು ಹೊಸ ಶಿಕ್ಷಣ ನೀತಿಯ ಕರಡನ್ನು ಸಾರ್ವಜನಿಕರ ಅಭಿಪ್ರಾಯಕ್ಕಾಗಿ ಬಿಡುಗಡೆ ಮಾಡಿದೆ. | The state government has released the draft of the new education policy for public feedback.
+neu | - | formal,encyclopedic | ತುಂಗಭದ್ರಾ ಅಣೆಕಟ್ಟು ಹೊಸಪೇಟೆಯ ಬಳಿ ಇದೆ. | The Tungabhadra dam is near Hosapete.
+neu | - | formal,news | ಸಭೆಯು ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ವಿಧಾನಸೌಧದಲ್ಲಿ ನಡೆಯಲಿದೆ. | The meeting will be held tomorrow at ten in the morning at Vidhana Soudha.
+neu | - | formal,encyclopedic | ಕನ್ನಡ ಭಾಷೆಯು ದ್ರಾವಿಡ ಭಾಷಾ ಕುಟುಂಬಕ್ಕೆ ಸೇರಿದೆ. | The Kannada language belongs to the Dravidian language family.
+neu | - | formal,news | ಜಿಲ್ಲಾಧಿಕಾರಿಗಳು ಬೆಳೆ ಹಾನಿಯ ಸಮೀಕ್ಷೆಗೆ ಆದೇಶ ನೀಡಿದ್ದಾರೆ. | The district collector has ordered a survey of crop damage.
+neu | - | formal,economy | ರಿಸರ್ವ್ ಬ್ಯಾಂಕ್ ರೆಪೋ ದರವನ್ನು ಬದಲಾಯಿಸದೆ ಉಳಿಸಿಕೊಂಡಿದೆ. | The Reserve Bank has kept the repo rate unchanged.
+neu | - | formal,encyclopedic | ಶ್ರವಣಬೆಳಗೊಳದಲ್ಲಿ ಮಹಾಮಸ್ತಕಾಭಿಷೇಕ ಹನ್ನೆರಡು ವರ್ಷಗಳಿಗೊಮ್ಮೆ ನಡೆಯುತ್ತದೆ. | The Mahamastakabhisheka at Shravanabelagola is held once every twelve years.
+neu | - | formal,notice | ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ ಮಾರ್ಚ್ ಮೂವತ್ತೊಂದು. | The last date to apply is March thirty-first.
+neu | - | formal,science | ಭೂಮಿಯು ಸೂರ್ಯನನ್ನು ಒಮ್ಮೆ ಸುತ್ತಲು ಸುಮಾರು ಮುನ್ನೂರ ಅರವತ್ತೈದು ದಿನಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. | The Earth takes about three hundred and sixty-five days to go round the Sun once.
+neu | - | formal,news | ಚುನಾವಣಾ ಆಯೋಗವು ಮತದಾನದ ದಿನಾಂಕವನ್ನು ಘೋಷಿಸಿದೆ. | The Election Commission has announced the polling date.
+neu | - | formal,report | ಸಮೀಕ್ಷೆಯಲ್ಲಿ ಸುಮಾರು ಎರಡು ಸಾವಿರ ಕುಟುಂಬಗಳು ಭಾಗವಹಿಸಿದ್ದವು. | About two thousand families took part in the survey.
+neu | - | formal,encyclopedic | ಮೈಸೂರು ದಸರಾ ಹತ್ತು ದಿನಗಳ ಕಾಲ ನಡೆಯುತ್ತದೆ. | Mysuru Dasara is held over ten days.
+
+@category formal_opinion
+pos | - | formal | ಈ ಯೋಜನೆಯು ಗ್ರಾಮೀಣ ಮಹಿಳೆಯರ ಸಬಲೀಕರಣಕ್ಕೆ ಅತ್ಯಂತ ಶ್ಲಾಘನೀಯ ಕೊಡುಗೆ ನೀಡಿದೆ. | This scheme has made a highly commendable contribution to empowering rural women.
+pos | - | formal | ಸಮ್ಮೇಳನದ ವ್ಯವಸ್ಥೆ ಅತ್ಯಂತ ಅಚ್ಚುಕಟ್ಟಾಗಿತ್ತು ಮತ್ತು ಪ್ರಶಂಸನೀಯವಾಗಿತ್ತು. | The conference arrangements were very orderly and praiseworthy.
+pos | - | formal | ನಗರಸಭೆಯ ಈ ತೀರ್ಮಾನ ಸ್ವಾಗತಾರ್ಹವಾಗಿದೆ. | This decision of the municipal council is welcome.
+pos | - | formal | ವಿಜ್ಞಾನಿಗಳ ಈ ಸಾಧನೆ ದೇಶಕ್ಕೆ ಹೆಮ್ಮೆಯ ವಿಷಯವಾಗಿದೆ. | This achievement of the scientists is a matter of pride for the country.
+pos | - | formal | ಸಂಸ್ಥೆಯ ಪಾರದರ್ಶಕ ಕಾರ್ಯವೈಖರಿ ಇತರರಿಗೆ ಮಾದರಿಯಾಗಿದೆ. | The institution's transparent way of working is a model for others.
+pos | - | formal | ಈ ಸಂಶೋಧನಾ ಲೇಖನವು ವಿಷಯದ ಬಗ್ಗೆ ಅತ್ಯುತ್ತಮ ಒಳನೋಟವನ್ನು ನೀಡುತ್ತದೆ. | This research article offers excellent insight into the subject.
+neg | - | formal | ಈ ತೆರಿಗೆ ಹೆಚ್ಚಳ ಸಾಮಾನ್ಯ ಜನರ ಮೇಲೆ ಅನಗತ್ಯ ಹೊರೆ ಹೇರುತ್ತದೆ. | This tax increase puts an unnecessary burden on ordinary people.
+neg | - | formal | ಯೋಜನೆಯ ಅನುಷ್ಠಾನದಲ್ಲಿ ಗಂಭೀರ ಲೋಪಗಳಿರುವುದು ಖಂಡನೀಯ. | It is condemnable that there are serious lapses in implementing the scheme.
+neg | - | formal | ಅಧಿಕಾರಿಗಳ ನಿರ್ಲಕ್ಷ್ಯ ಅತ್ಯಂತ ಬೇಸರದ ಸಂಗತಿಯಾಗಿದೆ. | The officials' negligence is a most regrettable matter.
+neg | - | formal | ಸಮಿತಿಯ ಶಿಫಾರಸುಗಳು ಅಪ್ರಾಯೋಗಿಕವಾಗಿವೆ. | The committee's recommendations are impractical.
+neg | - | formal | ಪಠ್ಯಪುಸ್ತಕದಲ್ಲಿನ ತಪ್ಪುಗಳು ಶಿಕ್ಷಣ ಇಲಾಖೆಯ ಬೇಜವಾಬ್ದಾರಿತನವನ್ನು ತೋರಿಸುತ್ತವೆ. | The errors in the textbook show the education department's irresponsibility.
+neg | - | formal | ನಗರದ ಸಂಚಾರ ವ್ಯವಸ್ಥೆ ಅತ್ಯಂತ ಅಸಮರ್ಪಕವಾಗಿದೆ. | The city's traffic system is highly inadequate.
+
+@category factual_event_polarity
+neu | pos | event_positive | ಈ ವರ್ಷ ರಾಜ್ಯದಲ್ಲಿ ಭತ್ತದ ಇಳುವರಿ ಹೆಚ್ಚಾಗಿದೆ. | Paddy yield in the state has increased this year.
+neu | pos | event_positive,sport | ಭಾರತ ತಂಡ ಸರಣಿಯನ್ನು ಮೂರು-ಒಂದರಿಂದ ಗೆದ್ದಿತು. | The Indian team won the series three-one.
+neu | pos | event_positive | ಗ್ರಾಮಕ್ಕೆ ಹೊಸ ಆಸ್ಪತ್ರೆ ಮಂಜೂರಾಗಿದೆ. | A new hospital has been sanctioned for the village.
+neu | pos | event_positive | ಅವರ ಮಗಳು ರಾಜ್ಯಮಟ್ಟದ ಚೆಸ್ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ಮೊದಲ ಸ್ಥಾನ ಪಡೆದಳು. | Their daughter won first place in a state-level chess competition.
+neu | pos | event_positive,transport | ನಗರದಲ್ಲಿ ಹೊಸ ಮೇಲ್ಸೇತುವೆ ಸಂಚಾರಕ್ಕೆ ಮುಕ್ತವಾಗಿದೆ. | A new flyover in the city has opened to traffic.
+neu | pos | event_positive | ಕಾಣೆಯಾಗಿದ್ದ ಬಾಲಕ ಸುರಕ್ಷಿತವಾಗಿ ಪತ್ತೆಯಾಗಿದ್ದಾನೆ. | The missing boy has been found safe.
+neu | neg | event_negative | ನದಿಯ ನೀರಿನ ಮಟ್ಟ ಏರಿದ್ದರಿಂದ ಸೇತುವೆ ಮುಳುಗಿದೆ. | The bridge is submerged because the river level rose.
+neu | neg | event_negative,economy | ಕಾರ್ಖಾನೆ ಮುಚ್ಚಿದ್ದರಿಂದ ನೂರಾರು ಕಾರ್ಮಿಕರು ಕೆಲಸ ಕಳೆದುಕೊಂಡರು. | Hundreds of workers lost their jobs because the factory closed.
+neu | neg | event_negative | ಹೆದ್ದಾರಿಯಲ್ಲಿ ನಡೆದ ಅಪಘಾತದಲ್ಲಿ ಮೂವರು ಗಾಯಗೊಂಡರು. | Three people were injured in an accident on the highway.
+neu | neg | event_negative,sport | ಫೈನಲ್ ಪಂದ್ಯದಲ್ಲಿ ಕರ್ನಾಟಕ ತಂಡ ಸೋತಿತು. | The Karnataka team lost the final match.
+neu | neg | event_negative,economy | ತರಕಾರಿ ಬೆಲೆಗಳು ಈ ತಿಂಗಳು ದುಪ್ಪಟ್ಟಾಗಿವೆ. | Vegetable prices have doubled this month.
+neu | neg | event_negative,health | ಜಿಲ್ಲೆಯಲ್ಲಿ ಡೆಂಗ್ಯೂ ಪ್ರಕರಣಗಳು ಹೆಚ್ಚುತ್ತಿವೆ. | Dengue cases are rising in the district.
+
+@category mixed
+mix | - | product | ಪರದೆ ದೊಡ್ಡದು ಮತ್ತು ಸ್ಪಷ್ಟವಾಗಿದೆ, ಆದರೆ ಸ್ಪೀಕರ್ ಧ್ವನಿ ತುಂಬಾ ಕ್ಷೀಣ. | The screen is big and clear, but the speaker sound is very weak.
+mix | - | food | ಬಿರಿಯಾನಿ ರುಚಿಯಾಗಿತ್ತು, ಆದರೆ ಪ್ರಮಾಣ ತುಂಬಾ ಕಡಿಮೆ. | The biryani was tasty, but the quantity was very small.
+mix | - | movie | ಹಾಡುಗಳು ಸೊಗಸಾಗಿವೆ, ಕಥೆ ಮಾತ್ರ ದುರ್ಬಲ. | The songs are lovely; only the story is weak.
+mix | - | travel | ಜಲಪಾತ ಅದ್ಭುತವಾಗಿತ್ತು, ಆದರೆ ಅಲ್ಲಿಗೆ ಹೋಗುವ ರಸ್ತೆ ತುಂಬಾ ಹದಗೆಟ್ಟಿದೆ. | The waterfall was amazing, but the road to it is in very bad shape.
+mix | - | service | ಸಿಬ್ಬಂದಿ ಸ್ನೇಹಪರರು, ಆದರೆ ಕೆಲಸ ತುಂಬಾ ನಿಧಾನ. | The staff are friendly, but the work is very slow.
+mix | - | education | ಪಾಠ ಉಪಯುಕ್ತವಾಗಿತ್ತು, ಆದರೆ ತರಗತಿ ತುಂಬಾ ಉದ್ದವಾಗಿ ಬೇಸರ ತರಿಸಿತು. | The lesson was useful, but the class went on too long and became boring.
+mix | - | product | ಬಟ್ಟೆಯ ಬಣ್ಣ ಸುಂದರವಾಗಿದೆ, ಗುಣಮಟ್ಟ ಮಾತ್ರ ಕಳಪೆ. | The cloth's colour is beautiful; only the quality is poor.
+mix | - | public | ಹೊಸ ಬಸ್ ನಿಲ್ದಾಣ ವಿಶಾಲವಾಗಿದೆ, ಆದರೆ ಶೌಚಾಲಯಗಳು ಕೊಳಕಾಗಿವೆ. | The new bus stand is spacious, but the toilets are dirty.
+mix | - | health | ವೈದ್ಯರು ಒಳ್ಳೆಯವರು, ಆದರೆ ಆಸ್ಪತ್ರೆಯ ಶುಲ್ಕ ವಿಪರೀತ. | The doctor is good, but the hospital fees are excessive.
+mix | - | music | ಸಂಗೀತ ಚೆನ್ನಾಗಿದೆ, ಸಾಹಿತ್ಯ ಅರ್ಥಹೀನವಾಗಿದೆ. | The music is good; the lyrics are meaningless.
+mix | - | product | ಲ್ಯಾಪ್‌ಟಾಪ್ ವೇಗವಾಗಿದೆ, ಆದರೆ ತುಂಬಾ ಬಿಸಿಯಾಗುತ್ತದೆ. | The laptop is fast, but it gets very hot.
+mix | - | personal | ಮದುವೆ ಸಮಾರಂಭ ಅದ್ದೂರಿಯಾಗಿತ್ತು, ಊಟ ಮಾತ್ರ ಚೆನ್ನಾಗಿರಲಿಲ್ಲ. | The wedding ceremony was grand; only the food was not good.
+mix | - | sport | ಬ್ಯಾಟಿಂಗ್ ಉತ್ತಮವಾಗಿತ್ತು, ಬೌಲಿಂಗ್ ತೀರಾ ಕಳಪೆ. | The batting was good; the bowling was very poor.
+mix | - | book | ಪುಸ್ತಕದ ಮೊದಲಾರ್ಧ ಕುತೂಹಲಕಾರಿ, ಎರಡನೇ ಭಾಗ ಎಳೆದಂತಿದೆ. | The first half of the book is gripping; the second part drags.
+
+@category negation
+neg | - | negation | ಈ ಹೋಟೆಲಿನ ಊಟ ಒಂಚೂರೂ ರುಚಿಯಾಗಿರಲಿಲ್ಲ. | This eatery's food was not tasty at all.
+neg | - | negation,book | ಆ ಪುಸ್ತಕ ಓದಲು ನನಗೆ ಮನಸ್ಸೇ ಬರಲಿಲ್ಲ, ಅಷ್ಟು ನೀರಸ. | I did not even feel like reading that book; it is that dull.
+neg | - | negation,product | ಈ ಫೋನ್ ಖರೀದಿಸಲು ನಾನು ಯಾರಿಗೂ ಸಲಹೆ ನೀಡುವುದಿಲ್ಲ. | I will not advise anyone to buy this phone.
+neg | - | negation,service | ಸಿಬ್ಬಂದಿಯ ವರ್ತನೆ ಸರಿಯಿರಲಿಲ್ಲ. | The staff's behaviour was not right.
+neg | - | negation | ಅವರ ಭಾಷಣದಲ್ಲಿ ಹೊಸದೇನೂ ಇರಲಿಲ್ಲ, ನಿರಾಶೆಯಾಯಿತು. | There was nothing new in their speech; I was disappointed.
+neg | - | negation,health | ಈ ಔಷಧಿಯಿಂದ ಯಾವುದೇ ಪ್ರಯೋಜನವಾಗಲಿಲ್ಲ. | This medicine was of no use at all.
+pos | - | negation | ಪ್ರಯಾಣದಲ್ಲಿ ಯಾವ ತೊಂದರೆಯೂ ಆಗಲಿಲ್ಲ, ಎಲ್ಲವೂ ಸುಗಮವಾಗಿತ್ತು. | There was no trouble on the journey; everything went smoothly.
+pos | neu | negation,service | ಸೇವೆಯ ಬಗ್ಗೆ ನನಗೆ ಯಾವುದೇ ದೂರು ಇಲ್ಲ. | I have no complaint about the service.
+pos | - | negation,movie | ಮೂರು ಗಂಟೆಯ ಚಿತ್ರವಾದರೂ ಎಲ್ಲಿಯೂ ಬೇಸರವಾಗಲಿಲ್ಲ. | Although it is a three-hour film, it was never boring anywhere.
+pos | neu | negation,product | ಬೆಲೆ ಅಷ್ಟೇನೂ ದುಬಾರಿಯಲ್ಲ. | The price is not all that expensive.
+neu | neg | lukewarm,colloquial,food | ಹೊಸ ಅಂಗಡಿಯ ತಿಂಡಿ ಹೀಗೆ ಹಾಗೆ ಇದೆ. | The new shop's snacks are so-so.
+neu | mix | negation,lukewarm | ಪ್ರದರ್ಶನ ಅಷ್ಟೇನೂ ಮೆಚ್ಚುವಂತಿರಲಿಲ್ಲ, ಹಾಗೆಂದು ತೆಗಳುವಂತೆಯೂ ಇರಲಿಲ್ಲ. | The show was not especially praiseworthy, nor was it something to criticise.
+neu | pos | negation,lukewarm | ಪರವಾಗಿಲ್ಲ, ಓಕೆ ಅನ್ನಿಸಿತು. | It's alright; it felt OK.
+neu | - | negation,fact | ನಾಳೆ ಕಚೇರಿಗೆ ರಜೆ ಇಲ್ಲ. | There is no holiday for the office tomorrow.
+neu | - | negation,fact | ಈ ಬಸ್ ಮೈಸೂರಿಗೆ ಹೋಗುವುದಿಲ್ಲ. | This bus does not go to Mysuru.
+neu | - | negation,fact | ಅವರು ಇನ್ನೂ ಮನೆಗೆ ಬಂದಿಲ್ಲ. | They have not come home yet.
+
+@category contrastive
+pos | mix | contrast,verdict | ಬೆಲೆ ಸ್ವಲ್ಪ ಹೆಚ್ಚು, ಆದರೆ ಒಟ್ಟಾರೆ ಈ ಹೋಟೆಲ್ ಉಳಿಯಲು ಯೋಗ್ಯವಾಗಿದೆ. | The price is a bit high, but overall this hotel is worth staying at.
+neg | mix | contrast,verdict | ನಟನೆ ಚೆನ್ನಾಗಿದೆ, ಆದರೆ ಒಟ್ಟಾರೆ ಚಿತ್ರ ನೋಡುವಂಥದ್ದಲ್ಲ. | The acting is good, but overall the film is not worth watching.
+pos | mix | contrast,verdict | ಡೆಲಿವರಿ ತಡವಾಯಿತು, ಆದರೂ ಉತ್ಪನ್ನ ಅದ್ಭುತವಾಗಿರುವುದರಿಂದ ಮತ್ತೆ ಇಲ್ಲೇ ಖರೀದಿಸುತ್ತೇನೆ. | Delivery was late, yet since the product is excellent I will buy here again.
+neg | mix | contrast,verdict | ಕೋಣೆ ದೊಡ್ಡದಾಗಿದೆ, ಆದರೆ ಈ ಲಾಡ್ಜ್‌ಗೆ ಮತ್ತೆ ಬರುವುದಿಲ್ಲ. | The room is big, but I will not come to this lodge again.
+pos | mix | contrast,verdict | ಕೆಲವು ಕೊರತೆಗಳಿವೆ, ಆದರೆ ಒಟ್ಟಿನಲ್ಲಿ ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ. | There are a few shortcomings, but on the whole a good effort.
+neu | neg | contrast,non_evaluative | ನಾನು ಹೋಗಬೇಕೆಂದಿದ್ದೆ, ಆದರೆ ಬಸ್ ಸಿಗಲಿಲ್ಲ. | I meant to go, but I did not get a bus.
+neu | - | contrast,non_evaluative | ಕಚೇರಿ ಹೊಸ ಕಟ್ಟಡಕ್ಕೆ ಸ್ಥಳಾಂತರವಾಗಿದೆ, ಆದರೆ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ಬದಲಾಗಿಲ್ಲ. | The office has moved to a new building, but the phone number has not changed.
+neu | - | contrast,non_evaluative | ಅವನು ಕನ್ನಡ ಮಾತನಾಡುತ್ತಾನೆ, ಆದರೆ ಓದಲು ಬರುವುದಿಲ್ಲ. | He speaks Kannada, but he cannot read it.
+neu | - | contrast,non_evaluative | ಮಳೆ ಬಂತು, ಆದರೂ ಪಂದ್ಯ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಆರಂಭವಾಯಿತು. | It rained, yet the match started on time.
+pos | - | contrast,concessive | ಮಳೆ ಬರುತ್ತಿದ್ದರೂ ಪ್ರವಾಸ ತುಂಬಾ ಮಜವಾಗಿತ್ತು. | Even though it was raining, the trip was great fun.
+neg | - | contrast,concessive | ಇಷ್ಟು ದುಡ್ಡು ಕೊಟ್ಟರೂ ಸರಿಯಾದ ಸೇವೆ ಸಿಗಲಿಲ್ಲ. | Even after paying this much, we did not get proper service.
+pos | - | contrast,concessive | ವಯಸ್ಸಾಗಿದ್ದರೂ ಅವರ ಉತ್ಸಾಹ ಮೆಚ್ಚುವಂಥದ್ದು. | Though they are old, their enthusiasm is admirable.
+mix | - | contrast,colloquial | ಸಾಂಗ್ಸ್ ಸೂಪರ್, ಆದ್ರೆ ಕ್ಲೈಮ್ಯಾಕ್ಸ್ ಬೋರ್. | The songs are super, but the climax is boring.
+neg | mix | contrast,colloquial,verdict | ಲುಕ್ ಚೆನ್ನಾಗಿದೆ, ಆದ್ರೆ ದುಡ್ಡಿಗೆ ತಕ್ಕಂಗಿಲ್ಲ, ತಗೋಬೇಡಿ. | It looks good, but it is not worth the money; do not buy it.
+
+@category question
+neu | - | question | ಗ್ರಂಥಾಲಯದಿಂದ ಒಮ್ಮೆಗೆ ಎಷ್ಟು ಪುಸ್ತಕಗಳನ್ನು ಎರವಲು ಪಡೆಯಬಹುದು? | How many books can be borrowed from the library at a time?
+neu | - | question,product | ಈ ಮೊಬೈಲ್‌ಗೆ ಎಷ್ಟು ವರ್ಷ ವಾರಂಟಿ ಇದೆ? | How many years of warranty does this mobile have?
+neu | - | question,food | ಆ ಹೋಟೆಲಿನ ಊಟ ಚೆನ್ನಾಗಿರುತ್ತದೆಯಾ? | Is the food at that eatery good?
+neu | - | question,movie | ನೀವು ಈ ಸಿನಿಮಾ ನೋಡಿದ್ದೀರಾ? | Have you seen this film?
+neu | - | question,education | ಪರೀಕ್ಷೆ ಕಷ್ಟವಿತ್ತೇ ಅಥವಾ ಸುಲಭವಿತ್ತೇ? | Was the exam hard or easy?
+neu | - | question | ಈ ಅರ್ಜಿಯನ್ನು ಎಲ್ಲಿ ಸಲ್ಲಿಸಬೇಕು? | Where should this application be submitted?
+neg | - | question,rhetorical | ಇಂತಹ ಕೆಟ್ಟ ರಸ್ತೆಯಲ್ಲಿ ಯಾರು ತಾನೇ ವಾಹನ ಓಡಿಸುತ್ತಾರೆ? | Who on earth would drive on such a bad road?
+neg | - | question,rhetorical,product | ಇಷ್ಟು ಬೆಲೆ ಕೊಟ್ಟು ಇದನ್ನು ಯಾರು ಕೊಳ್ಳುತ್ತಾರೆ? | Who would buy this at such a price?
+pos | - | question,rhetorical,movie | ಇದಕ್ಕಿಂತ ಒಳ್ಳೆಯ ಚಿತ್ರ ಬೇಕೇ? | Could anyone want a better film than this?
+pos | - | question,rhetorical,food | ಇಂಥಾ ರುಚಿಯಾದ ಕಾಫಿ ಬೇರೆಲ್ಲಿ ಸಿಗುತ್ತೆ? | Where else would you get such tasty coffee?
+
+@category short
+pos | - | short | ಭೇಷ್! | Bravo!
+neg | - | short,colloquial | ಛೀ, ಕೆಟ್ಟ ವಾಸನೆ. | Ugh, a bad smell.
+neu | - | short | ನಾಳೆ ಸಿಗೋಣ. | Let's meet tomorrow.
+pos | - | short,colloquial | ಮಸ್ತ್ ಇದೆ. | It's great.
+neg | - | short | ದುಡ್ಡು ದಂಡ. | Money wasted.
+neu | - | short | ಐದು ನಿಮಿಷ. | Five minutes.
+pos | neu | short | ಶುಭ ಪ್ರಯಾಣ! | Have a good journey!
+neg | - | short | ನಿರಾಸೆ ಆಯ್ತು. | I was disappointed.
+neu | - | short | ಬರುತ್ತಿದ್ದೇನೆ. | I'm coming.
+neg | - | short | ಕೆಟ್ಟ ಅನುಭವ. | A bad experience.
+
+@category long
+mix | - | long,travel | ಕಳೆದ ವಾರ ನಾವು ಕುಟುಂಬ ಸಮೇತ ಚಿಕ್ಕಮಗಳೂರಿಗೆ ಹೋಗಿದ್ದೆವು, ಅಲ್ಲಿನ ಹವಾಮಾನ ಮತ್ತು ಕಾಫಿ ತೋಟಗಳು ತುಂಬಾ ಇಷ್ಟವಾದವು, ಆದರೆ ಹೋಂಸ್ಟೇಯಲ್ಲಿ ನೀರಿನ ವ್ಯವಸ್ಥೆ ಸರಿಯಿರಲಿಲ್ಲ ಮತ್ತು ಮಾಲೀಕರು ಸ್ಪಂದಿಸಲಿಲ್ಲ. | Last week we went to Chikkamagaluru with the family; we loved the weather and the coffee estates, but the water supply at the homestay was not right and the owner did not respond.
+pos | - | long,education | ನನ್ನ ಮಗನಿಗೆ ಗಣಿತ ಅಂದರೆ ಭಯವಿತ್ತು, ಆದರೆ ಹೊಸ ಶಾಲೆಯ ಶಿಕ್ಷಕರು ತಾಳ್ಮೆಯಿಂದ ಹೇಳಿಕೊಟ್ಟ ಮೇಲೆ ಅವನು ಈಗ ಖುಷಿಯಿಂದ ಲೆಕ್ಕ ಮಾಡುತ್ತಾನೆ, ಆ ಶಿಕ್ಷಕರಿಗೆ ನಾವು ಚಿರಋಣಿಗಳು. | My son was afraid of maths, but since the new school's teachers taught him patiently he now does sums happily; we are forever grateful to those teachers.
+neg | - | long,product | ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ವಾಷಿಂಗ್ ಮೆಷಿನ್ ಖರೀದಿಸಿದೆ, ಬಂದ ಮೊದಲ ವಾರದಲ್ಲೇ ಅದು ಶಬ್ದ ಮಾಡಲು ಶುರುಮಾಡಿತು, ಸರ್ವಿಸ್ ಸೆಂಟರ್‌ಗೆ ಹಲವು ಬಾರಿ ಕರೆ ಮಾಡಿದರೂ ಯಾರೂ ಬರಲಿಲ್ಲ, ಇದು ತುಂಬಾ ಬೇಸರದ ಅನುಭವ. | I bought a washing machine online; in its very first week it started making noise, and though I called the service centre many times nobody came; this is a very frustrating experience.
+neu | - | long,formal | ನಗರದ ಹೊರವಲಯದಲ್ಲಿ ನಿರ್ಮಾಣವಾಗುತ್ತಿರುವ ಹೊಸ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಸುಮಾರು ನಲವತ್ತು ಸಾವಿರ ಜನರು ಕುಳಿತುಕೊಳ್ಳುವ ವ್ಯವಸ್ಥೆ ಇರಲಿದ್ದು, ಕಾಮಗಾರಿ ಮುಂದಿನ ವರ್ಷದ ಕೊನೆಗೆ ಪೂರ್ಣಗೊಳ್ಳುವ ನಿರೀಕ್ಷೆ ಇದೆ. | The new stadium being built on the city's outskirts will seat about forty thousand people, and the work is expected to finish by the end of next year.
+neu | - | long,personal | ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಆರು ಗಂಟೆಗೆ ಮನೆಯಿಂದ ಹೊರಟು ಮೊದಲು ಅಜ್ಜಿಯ ಊರಿಗೆ ಹೋಗಿ, ಮಧ್ಯಾಹ್ನ ಊಟದ ನಂತರ ಅಲ್ಲಿಂದ ದೇವಸ್ಥಾನಕ್ಕೆ ಹೋಗಿ ಸಂಜೆ ಏಳು ಗಂಟೆಯೊಳಗೆ ವಾಪಸ್ ಬರುತ್ತೇವೆ. | Tomorrow we leave home at six in the morning, go first to grandmother's village, then after lunch go on to the temple, and return by seven in the evening.
+mix | neg | long,movie | ಚಿತ್ರದ ಮೊದಲಾರ್ಧ ತುಂಬಾ ಚೆನ್ನಾಗಿತ್ತು, ನಟರ ಅಭಿನಯವೂ ಸಹಜವಾಗಿತ್ತು, ಆದರೆ ದ್ವಿತೀಯಾರ್ಧದಲ್ಲಿ ಕಥೆ ದಾರಿ ತಪ್ಪಿತು ಮತ್ತು ಕ್ಲೈಮ್ಯಾಕ್ಸ್ ಅವಸರದಲ್ಲಿ ಮುಗಿದಂತೆ ಅನಿಸಿತು. | The film's first half was very good and the acting natural, but in the second half the story lost its way and the climax felt rushed.
+
+@category spelling_variation
+pos | - | colloquial | ಸಿನ್ಮಾ ಸಕ್ಕತ್ತಾಗಿದೆ ಗುರು. | The movie is awesome, man.
+neg | - | misspelling | ಹೊಟೆಲ್ ರೂಮು ಗಲೀಜಾಗಿತ್ತು. | The hotel room was filthy.
+pos | - | elongation | ಸೂಪರ್ರ್ರ್ ಆಗಿದೆ. | It's superrr.
+neu | - | colloquial,question | ಎಲ್ಲಿದ್ದೀಯಾ ಈಗ? | Where are you now?
+neg | - | colloquial,english_in_kannada_script | ಸುಮ್ನೆ ಟೈಮ್ ವೇಸ್ಟ್ ಆಯ್ತು. | Time got wasted for nothing.
+pos | - | colloquial,sport | ಹುಡುಗರು ಚೆನ್ನಾಗಿ ಆಡಿದ್ರು. | The boys played well.
+neu | - | colloquial,zwnj | ಬಸ್{ZWNJ}ಸ್ಟ್ಯಾಂಡ್‌ನಲ್ಲಿ ಕಾಯ್ತಾ ಇದೀನಿ. | I'm waiting at the bus stand.
+neg | - | colloquial | ಕರೆಂಟ್ ದಿನಾ ಹೋಗುತ್ತೆ, ಸಾಕಾಗೋಗಿದೆ. | The power goes off every day; I am fed up.
+
+@category romanized
+pos | - | romanized | namma ooru jaatre tumba chennagittu | Our village fair was very nice.
+pos | - | romanized,food | oota sakkath aagittu, thanks | The meal was awesome, thanks.
+pos | - | romanized | nimma kelsa nodi tumba khushi aaytu | Seeing your work made me very happy.
+pos | - | romanized,product | ee bag tumba gattiyagide, olle purchase | This bag is very sturdy; a good purchase.
+pos | - | romanized,sport | match nodi full khushi aaytu guru | Watching the match made me totally happy, man.
+neg | - | romanized,service | delivery tumba late aaytu, waste service | Delivery was very late; useless service.
+neg | - | romanized,food | aa hotel alli oota chennagilla, hogbedi | The food at that eatery is not good; don't go.
+neg | - | romanized,product | battery bega khali aagutte, tumba bejaaru | The battery drains fast; very irritating.
+neg | - | romanized | ee serial nodi tale kettu hoytu | Watching this serial drove me mad.
+neg | - | romanized,public | road ella gundi, yaaru kelorilla | The road is all potholes; nobody cares.
+neu | - | romanized | naale office ge rajaa ide | There is a holiday for the office tomorrow.
+neu | neg | romanized,transport | bus ondu gante late agi baratte antha helidru | They said the bus will come an hour late.
+neu | - | romanized,question | nimma mane yelli ide? | Where is your house?
+neu | - | romanized | naanu sanje aaru gantege barthini | I will come at six in the evening.
+neu | - | romanized | ivattu market alli tomato bele 40 rupayi | Today the tomato price in the market is 40 rupees.
+mix | - | romanized,movie | acting super aadre songs ella waste | The acting is super but the songs are all useless.
+mix | - | romanized,travel | pool chennagittu aadre wifi ne illa | The pool was nice but there is no wifi at all.
+mix | - | romanized,product | delivery fast aaytu, aadre packing hari hogittu | Delivery was fast, but the packing was torn.
+
+@category code_mixed
+pos | - | code_mixed,product | ಈ app ತುಂಬಾ useful ಆಗಿದೆ. | This app is very useful.
+neg | - | code_mixed,service | customer care ಗೆ call ಮಾಡಿದ್ರೆ ಯಾರೂ ಉತ್ತರಿಸಲ್ಲ, very bad. | If you call customer care nobody answers; very bad.
+neu | - | code_mixed,travel | ನನ್ನ flight ರಾತ್ರಿ ಒಂಬತ್ತು ಗಂಟೆಗೆ ಇದೆ. | My flight is at nine at night.
+neu | - | code_mixed,product | ನನ್ನ laptop service ಗೆ ಕೊಟ್ಟಿದ್ದೇನೆ. | I have given my laptop for service.
+pos | - | code_mixed,music | ನಿನ್ನೆ concert ಸೂಪರ್ ಆಗಿತ್ತು, totally enjoyed. | Yesterday's concert was super; totally enjoyed it.
+neg | - | code_mixed,product | ಈ update ಆದ್ಮೇಲೆ phone slow ಆಗಿದೆ. | Since this update the phone has become slow.
+mix | - | code_mixed,product | design ಚೆನ್ನಾಗಿದೆ but battery life ಕಡಿಮೆ. | The design is good but the battery life is short.
+neu | - | code_mixed,question | ನಿಮ್ಮ order status ಏನು? | What is your order status?

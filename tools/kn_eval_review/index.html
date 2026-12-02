@@ -67,6 +67,8 @@
   .choice { border: 1.5px solid var(--line2); background: var(--panel); border-radius: 10px; padding: 10px 6px; text-align: center; color: var(--ink); transition: background .12s, border-color .12s; }
   .choice kbd { display: block; font: 11px ui-monospace, Consolas, monospace; color: var(--ink3); margin-top: 2px; }
   .choice .proposed { display: block; font-size: 10.5px; color: var(--ink3); }
+  /* blind review task: nothing about earlier labels is shown (the server does not even send it) */
+  body.blind .not-blind { display: none !important; }
   .choice[data-l=positive][aria-pressed=true] { background: var(--pos-bg); border-color: var(--pos); color: var(--pos); }
   .choice[data-l=negative][aria-pressed=true] { background: var(--neg-bg); border-color: var(--neg); color: var(--neg); }
   .choice[data-l=neutral][aria-pressed=true] { background: var(--neu-bg); border-color: var(--neu); color: var(--neu); }
@@ -111,12 +113,12 @@
 <main class="wrap">
   <div class="warn" id="warn"></div>
   <div class="filters">
-    <label class="f">Category <select id="fcat"><option value="">All</option></select></label>
-    <label class="f">Proposed <select id="flab"><option value="">All</option></select></label>
+    <label class="f not-blind">Category <select id="fcat"><option value="">All</option></select></label>
+    <label class="f not-blind">Proposed <select id="flab"><option value="">All</option></select></label>
     <label class="f">Status
       <select id="fstat">
         <option value="">All</option><option value="todo">Not reviewed</option><option value="done">Reviewed</option>
-        <option value="disagree">Disagrees with draft</option><option value="notes">Has notes</option><option value="drop">Dropped</option>
+        <option value="disagree" class="not-blind">Disagrees with draft</option><option value="notes">Has notes</option><option value="drop">Dropped</option>
       </select>
     </label>
     <div class="spacer"></div>
@@ -131,14 +133,15 @@
     <button class="btn" id="next">Next →</button>
     <span class="pos" id="pos"></span>
     <div class="spacer"></div>
-    <label class="f"><input type="checkbox" id="auto"> Auto-advance after choosing</label>
+    <label class="f not-blind"><input type="checkbox" id="auto"> Auto-advance after choosing</label>
     <button class="btn" id="clear" title="Remove the verification for this sentence">Clear this review</button>
   </div>
 
   <p class="help">
     Keys: <kbd>1</kbd> positive · <kbd>2</kbd> negative · <kbd>3</kbd> neutral · <kbd>4</kbd> mixed · <kbd>5</kbd> drop ·
     <kbd>←</kbd>/<kbd>→</kbd> previous / next · <kbd>N</kbd> notes · <kbd>Esc</kbd> leave notes.
-    The proposed label is Claude's draft, not ground truth: judge each sentence yourself. Progress is saved to the
+    <span class="not-blind">The proposed label is Claude's draft, not ground truth: judge each sentence yourself.</span>
+    <span id="blindhelp"></span> Progress is saved to the
     research worktree on every change (and in this browser as a backup). The source CSV is never modified.
   </p>
 </main>
@@ -149,7 +152,7 @@
   const LABELS = ['positive', 'negative', 'neutral', 'mixed', 'drop'];
   const NAMES = { positive: 'Positive', negative: 'Negative', neutral: 'Neutral', mixed: 'Mixed', drop: 'Drop sentence' };
   const $ = (id) => document.getElementById(id);
-  let rows = [], byId = {}, reviews = {}, updatedAt = 0, view = [], cur = 0, storeKey = '', saveTimer = null, meta = null;
+  let rows = [], byId = {}, reviews = {}, updatedAt = 0, view = [], cur = 0, storeKey = '', saveTimer = null, meta = null, blind = false;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const toast = (msg, ms = 3200) => { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = 'none'), ms); };
@@ -194,7 +197,7 @@
   // ---------------------------------------------------------------- filtering
   function status(row) {
     const r = reviews[row.id];
-    return { done: !!(r && r.label), disagree: !!(r && r.label && r.label !== row.proposed_label), notes: !!(r && r.notes && r.notes.trim()), drop: !!(r && r.label === 'drop') };
+    return { done: !!(r && r.label), disagree: !!(r && r.label && row.proposed_label && r.label !== row.proposed_label), notes: !!(r && r.notes && r.notes.trim()), drop: !!(r && r.label === 'drop') };
   }
   function buildView(keepId) {
     const c = $('fcat').value, l = $('flab').value, s = $('fstat').value;
@@ -223,7 +226,7 @@
     const notes = Object.values(reviews).filter((r) => r.notes && r.notes.trim()).length;
     $('barfill').style.width = `${n ? (100 * done) / n : 0}%`;
     $('stats').innerHTML = `<span><b>${done}/${n}</b> verified</span><span>${n - done} remaining</span>` +
-      `<span>agree with draft <b>${done - dis}</b></span><span>disagree <b>${dis}</b></span>` +
+      (blind ? '' : `<span>agree with draft <b>${done - dis}</b></span><span>disagree <b>${dis}</b></span>`) +
       `<span>dropped <b>${cnt.drop}</b></span><span>with notes <b>${notes}</b></span>`;
   }
   function render() {
@@ -238,13 +241,13 @@
     const tags = (row.tags || '').split(',').filter(Boolean);
     card.innerHTML = `
       <div class="meta">
-        <span class="id">${esc(row.id)}</span><span>·</span><span>${esc(row.category.replace(/_/g, ' '))}</span><span>·</span>
-        <span>${esc(row.script)}</span><span>·</span><span>${esc(row.n_words)} words</span>
+        <span class="id">${esc(row.id)}</span>${row.category ? `<span>·</span><span>${esc(row.category.replace(/_/g, ' '))}</span>` : ''}
+        ${row.script ? `<span>·</span><span>${esc(row.script)}</span>` : ''}${row.n_words ? `<span>·</span><span>${esc(row.n_words)} words</span>` : ''}
         ${row.source === 'project_owner_manual_test' ? '<span class="chip user">your manual test sentence</span>' : ''}
       </div>
       <p class="kn" lang="kn">${esc(row.text)}</p>
-      <p class="gloss">${esc(row.gloss_en)}</p>
-      <div class="prop">
+      ${row.gloss_en ? `<p class="gloss">${esc(row.gloss_en)}</p>` : ''}
+      <div class="prop not-blind">
         <div><div class="k">Proposed label (draft)</div><span class="lab ${esc(row.proposed_label)}">${esc(row.proposed_label)}</span></div>
         <div><div class="k">Acceptable alternative</div>${row.acceptable_alternative ? `<span class="lab ${esc(row.acceptable_alternative)}">${esc(row.acceptable_alternative)}</span>` : '<span class="lab none">none</span>'}</div>
         <div style="flex:1;min-width:200px"><div class="k">Tags</div><div class="tags">${tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('') || '<span class="lab none">none</span>'}</div></div>
@@ -252,10 +255,10 @@
       <div class="decide">
         <div class="k" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em">Your label</div>
         <div class="choices" role="group" aria-label="Your label">
-          ${LABELS.map((l, i) => `<button class="choice" data-l="${l}" aria-pressed="${r.label === l}">${NAMES[l]}<kbd>${i + 1}</kbd>${l === row.proposed_label ? '<span class="proposed">proposed</span>' : ''}</button>`).join('')}
+          ${LABELS.map((l, i) => `<button class="choice" data-l="${l}" aria-pressed="${r.label === l}">${NAMES[l]}<kbd>${i + 1}</kbd>${row.proposed_label && l === row.proposed_label ? '<span class="proposed">proposed</span>' : ''}</button>`).join('')}
         </div>
         <div class="diff" id="diff"></div>
-        <label for="notes" class="k" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-top:6px">Notes · corrected Kannada or reason for disagreeing</label>
+        <label for="notes" class="k" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-top:6px">Notes · ${blind ? 'anything unclear, or why you dropped it' : 'corrected Kannada or reason for disagreeing'}</label>
         <textarea id="notes" maxlength="2000" lang="kn" placeholder="Optional">${esc(r.notes)}</textarea>
       </div>`;
     card.querySelectorAll('.choice').forEach((b) => b.addEventListener('click', () => choose(b.dataset.l)));
@@ -269,7 +272,7 @@
     if (!d) return;
     if (!r || !r.label) d.textContent = '';
     else if (r.label === 'drop') d.textContent = 'Marked to drop. Please say why in the notes.';
-    else if (r.label !== row.proposed_label) d.textContent = `Differs from the draft (${row.proposed_label}). A short reason in the notes helps.`;
+    else if (row.proposed_label && r.label !== row.proposed_label) d.textContent = `Differs from the draft (${row.proposed_label}). A short reason in the notes helps.`;
     else d.textContent = '';
   }
 
@@ -317,7 +320,8 @@
   ['fcat', 'flab', 'fstat'].forEach((id) => $(id).addEventListener('change', () => buildView(view[cur] && view[cur].id)));
   $('jump').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
-    const v = e.target.value.trim(), id = /^\d+$/.test(v) ? `kn-eval-${v.padStart(4, '0')}` : v;
+    const v = e.target.value.trim();
+    const id = /^\d+$/.test(v) ? (rows.map((r) => r.id).find((x) => ((x.match(/(\d+)$/) || [, ''])[1].replace(/^0+/, '') === v.replace(/^0+/, ''))) || v) : v;
     if (!byId[id]) { toast(`No sentence ${v}`); return; }
     $('fcat').value = ''; $('flab').value = ''; $('fstat').value = ''; buildView(id); e.target.value = ''; e.target.blur();
   });
@@ -336,7 +340,10 @@
     try {
       const [data, server] = await Promise.all([api('/api/data'), api('/api/progress')]);
       meta = data; rows = data.rows; byId = Object.fromEntries(rows.map((r) => [r.id, r]));
-      $('srcline').textContent = `${data.source_file} · ${rows.length} sentences · read-only`;
+      blind = !!data.blind; document.body.classList.toggle('blind', blind);
+      if (blind) { $('auto').checked = false; $('blindhelp').textContent = data.instructions || 'Blind review: label each sentence by the written guidelines. No earlier labels are shown.';
+                   document.title = `${data.task} · blind review`; }
+      $('srcline').textContent = `${data.task ? data.task + ' · ' : ''}${data.source_file} · ${rows.length} sentences · read-only`;
       const hb = $('hash');
       if (data.hash_ok) { hb.textContent = 'source checksum OK'; hb.className = 'badge ok'; }
       else { hb.textContent = 'source checksum MISMATCH'; hb.className = 'badge bad';
@@ -350,7 +357,7 @@
       reviews = mergeReviews(serverReviews || {}, local.reviews || {});
       for (const id of Object.keys(reviews)) if (!byId[id]) delete reviews[id];
       updatedAt = Math.max(server.updated_at || 0, local.updated_at || 0);
-      const cats = [...new Set(rows.map((r) => r.category))];
+      const cats = [...new Set(rows.map((r) => r.category).filter(Boolean))];
       $('fcat').innerHTML += cats.map((c) => `<option value="${esc(c)}">${esc(c.replace(/_/g, ' '))} (${rows.filter((r) => r.category === c).length})</option>`).join('');
       $('flab').innerHTML += ['positive', 'negative', 'neutral', 'mixed'].map((l) => `<option value="${l}">${l} (${rows.filter((r) => r.proposed_label === l).length})</option>`).join('');
       const firstTodo = rows.find((r) => !(reviews[r.id] && reviews[r.id].label));

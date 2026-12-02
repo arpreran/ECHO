@@ -81,6 +81,9 @@ SentimentIn (POST /api/nlp/sentiment, /compare, /analyze)
 - clients that ignore the new keys still get a valid label;
 - the UI shows "Not confident: best guess X".
 
+**Warnings are v2-only (decision D7):** `warnings` never appears in a v1 response. This includes
+`language_mismatch` when a language is forced.
+
 **Unsupported language (v2):** same as v1 (`supported: false, routing, message`), plus `sentiment_version`,
 `script`, `language` and `warnings`.
 
