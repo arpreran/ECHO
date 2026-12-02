@@ -1,0 +1,28 @@
+{
+  "description": "Empty and malformed input cases for POST /api/nlp/sentiment. These test the API contract (status code, response shape), not sentiment labels, so they are not part of the gold set. 'expect' records the behaviour of the current contract (routes.py TextIn: 1-2000 chars, not blank); it will be confirmed against the running service before being turned into tests.",
+  "version": "v0.1",
+  "cases": [
+    {"id": "c01", "text": "", "expect": "422"},
+    {"id": "c02", "text": "     ", "expect": "422"},
+    {"id": "c03", "text": "\n\t", "expect": "422"},
+    {"id": "c04", "text_repeat": {"unit": "ಅ", "times": 2001}, "expect": "422 (over 2000 characters)"},
+    {"id": "c05", "text_repeat": {"unit": "ಅ", "times": 2000}, "expect": "200; well-formed response"},
+    {"id": "c06", "text": "!!!", "expect": "200; supported=false or a valid label; no exception"},
+    {"id": "c07", "text": "😀😀😀", "expect": "200; supported=false or a valid label; no exception"},
+    {"id": "c08", "text": "12345", "expect": "200; supported=false or a valid label; no exception"},
+    {"id": "c09", "text": "https://example.com/page", "expect": "200; supported=false or a valid label; no exception"},
+    {"id": "c10", "text": "This product is great", "expect": "200 with language=auto: routed by LID; English is not a sentiment language, so supported=false is acceptable"},
+    {"id": "c11", "text": "ఈ సినిమా చాలా బాగుంది", "expect": "200; Telugu; supported=false with language=auto"},
+    {"id": "c12", "text": "ಅಅಅಅಅಅಅಅ", "expect": "200; valid label or uncertain; no exception"},
+    {"id": "c13", "text": "ಚೆನ್ನಾಗಿದೆ‍‌", "expect": "200; joiners must not crash tokenisation"},
+    {"id": "c14", "text": "ಸಿನಿಮಾ\u0000ಚೆನ್ನಾಗಿದೆ", "expect": "200 or 422; must not crash (NUL character)"},
+    {"id": "c15", "text": "ಚೆನ್ನಾಗಿದೆ", "language": "kn", "model": "linear_svm", "expect": "200; probabilities null, margin present (SVM contract)"}
+  ],
+  "response_invariants": [
+    "if supported: label in {negative, neutral, positive}",
+    "logreg: probabilities has exactly the 3 classes, each in [0,1], summing to 1 (+/- 1e-3 after rounding)",
+    "linear_svm: probabilities is null and margin >= 0",
+    "explanation.score equals the decision score of the predicted class (+/- 1e-3)",
+    "routing.language in {kn, ta, ml} when supported"
+  ]
+}

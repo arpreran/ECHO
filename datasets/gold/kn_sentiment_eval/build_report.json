@@ -1,0 +1,186 @@
+{
+ "version": "v0.1",
+ "status": "UNVERIFIED DRAFT - labels proposed by Claude, not gold",
+ "n": 357,
+ "by_label": {
+  "positive": 92,
+  "negative": 93,
+  "neutral": 130,
+  "mixed": 42
+ },
+ "by_category": {
+  "strong_positive": {
+   "positive": 31
+  },
+  "strong_negative": {
+   "negative": 31
+  },
+  "neutral_factual_everyday": {
+   "neutral": 33
+  },
+  "neutral_formal": {
+   "neutral": 24
+  },
+  "formal_opinion": {
+   "positive": 12,
+   "negative": 12
+  },
+  "factual_event_polarity": {
+   "neutral": 16
+  },
+  "mixed": {
+   "mixed": 30
+  },
+  "negation": {
+   "negative": 12,
+   "positive": 8,
+   "neutral": 10
+  },
+  "contrastive": {
+   "positive": 8,
+   "negative": 7,
+   "neutral": 7,
+   "mixed": 2
+  },
+  "question": {
+   "neutral": 11,
+   "negative": 4,
+   "positive": 3
+  },
+  "short": {
+   "positive": 5,
+   "negative": 6,
+   "neutral": 7
+  },
+  "long": {
+   "positive": 3,
+   "negative": 3,
+   "neutral": 4,
+   "mixed": 2
+  },
+  "spelling_variation": {
+   "positive": 7,
+   "negative": 5,
+   "neutral": 5,
+   "mixed": 1
+  },
+  "romanized": {
+   "positive": 11,
+   "negative": 10,
+   "neutral": 10,
+   "mixed": 5
+  },
+  "code_mixed": {
+   "positive": 4,
+   "negative": 3,
+   "neutral": 3,
+   "mixed": 2
+  }
+ },
+ "by_script": {
+  "mixed_script": {
+   "positive": 4,
+   "negative": 3,
+   "neutral": 3,
+   "mixed": 2
+  },
+  "native": {
+   "positive": 77,
+   "negative": 80,
+   "neutral": 117,
+   "mixed": 35
+  },
+  "romanized": {
+   "positive": 11,
+   "negative": 10,
+   "neutral": 10,
+   "mixed": 5
+  }
+ },
+ "by_length": {
+  "medium": 276,
+  "short(<=3)": 70,
+  "long(>=20)": 11
+ },
+ "by_source": {
+  "project_owner_manual_test": 7,
+  "drafted_by_claude": 350
+ },
+ "with_acceptable_alternative": 47,
+ "tag_counts": {
+  "negation": 70,
+  "formal": 69,
+  "contrast": 55,
+  "product": 54,
+  "movie": 43,
+  "romanized": 36,
+  "personal": 33,
+  "news": 30,
+  "service": 27,
+  "code_mixed": 26,
+  "public": 23,
+  "question": 23,
+  "colloquial": 22,
+  "intensifier": 18,
+  "short": 18,
+  "spelling_variant": 18,
+  "food": 17,
+  "transport": 17,
+  "negated_positive": 16,
+  "price": 14,
+  "lukewarm": 13,
+  "long": 12,
+  "music": 11,
+  "encyclopedic": 11,
+  "negated_negative": 11,
+  "info": 11,
+  "overall_verdict": 9,
+  "health": 8,
+  "travel": 8,
+  "event_positive": 8,
+  "event_negative": 8,
+  "education": 7,
+  "hotel": 7,
+  "weather": 7,
+  "schedule": 7,
+  "rhetorical": 7,
+  "literature": 6,
+  "non_evaluative": 6,
+  "concessive": 6,
+  "sport": 4,
+  "exclamation": 4,
+  "factual_negation": 4,
+  "greeting": 3,
+  "agriculture": 2,
+  "implicit": 2,
+  "place": 2,
+  "misspelling": 2,
+  "emotion": 1,
+  "notice": 1,
+  "polarity_words": 1,
+  "elongation": 1,
+  "zwnj": 1
+ },
+ "overlap_with_training_data": {
+  "dcm_kannada_rows_checked": 7671,
+  "exact_matches": [],
+  "near_duplicates_cosine_ge_0.8": [
+   [
+    "kn-eval-0263",
+    1.0,
+    "ಸೂಪರ್"
+   ],
+   [
+    "kn-eval-0264",
+    0.878,
+    "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ"
+   ]
+  ],
+  "max_similarity": 1.0
+ },
+ "sha256": {
+  "kn_eval_v0.1.src": "9f399f86f4596090e0a6723d2e28289286584b96a2c8b9d9b443369b617b8a38",
+  "kn_sentiment_eval_v0.1_UNVERIFIED.csv": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb",
+  "kn_sentiment_eval_v0.1_UNVERIFIED.jsonl": "f1817086d1543b36c6ef286ce155a315a268bf85c745f3c0eb42804dae04aced"
+ }
+}
