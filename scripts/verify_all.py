@@ -44,6 +44,8 @@ def main() -> None:
         run("second-annotation analysis (synthetic)", [PY, str(ROOT / "experiments" / "sentiment_v2_research" / "stage3" / "test_analyze_second_annotation.py")], ROOT, parse="lines"),
         run("frontend unit (vitest)", ["npx.cmd" if os.name == "nt" else "npx", "vitest", "run"], ROOT / "frontend", parse="vitest"),
         run("browser: Sentiment v2 + v1 default", ["node", str(ROOT / "scripts" / "e2e" / "sentiment_v2_ui.mjs"), BASE], ROOT, env={"AUDIT_OUT": str(SHOTS)}, parse="lines"),
+        run("browser: platform additions (native-script refinement)", ["node", str(ROOT / "scripts" / "e2e" / "platform_ui.mjs"), BASE], ROOT,
+            env={"AUDIT_OUT": str(SHOTS)}, parse="lines"),
         run("browser: full-app regression audit (ui_audit)", ["node", str(ROOT / "scripts" / "e2e" / "ui_audit.mjs"), BASE], ROOT,
             env={"AUDIT_OUT": str(ROOT / "deliverables" / "build" / "ui_audit"), "ECHO_URL": BASE}, parse="uiaudit"),
     ]

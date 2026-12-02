@@ -1,0 +1,236 @@
+[
+ {
+  "route": "/",
+  "name": "landing",
+  "text_identical": true,
+  "base_text_len": 7064,
+  "cand_text_len": 7064,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab",
+  "name": "lab",
+  "text_identical": false,
+  "base_text_len": 6917,
+  "cand_text_len": 7222,
+  "text_only_in_base": [
+   "API v2.0.0 · 37 ms",
+   "88.5 ms · 22:57:54",
+   "21.4 ms · 22:36:02"
+  ],
+  "text_only_in_cand": [
+   "API v2.0.0 · 40 ms",
+   "4.4 ms · 22:57:56",
+   "sentiment-v2",
+   "3.4 ms · 22:57:42",
+   "2.6 ms · 22:57:42",
+   "4.0 ms · 22:57:38",
+   "transliterate",
+   "5.4 ms · 22:57:33",
+   "2.7 ms · 22:57:32",
+   "5.5 ms · 22:57:31",
+   "5.0 ms · 22:57:29",
+   "transliterate"
+  ]
+ },
+ {
+  "route": "/lab/workbench",
+  "name": "lab_workbench",
+  "text_identical": true,
+  "base_text_len": 1509,
+  "cand_text_len": 1509,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/language",
+  "name": "lab_language",
+  "text_identical": false,
+  "base_text_len": 2194,
+  "cand_text_len": 2233,
+  "text_only_in_base": [],
+  "text_only_in_cand": [
+   "Hindi/Marathi · Urdu/Sindhi (research)"
+  ]
+ },
+ {
+  "route": "/lab/romanized",
+  "name": "lab_romanized",
+  "text_identical": true,
+  "base_text_len": 2286,
+  "cand_text_len": 2286,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/code-mixing",
+  "name": "lab_code-mixing",
+  "text_identical": true,
+  "base_text_len": 1560,
+  "cand_text_len": 1560,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/transliteration",
+  "name": "lab_transliteration",
+  "text_identical": true,
+  "base_text_len": 1486,
+  "cand_text_len": 1486,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/sentiment",
+  "name": "lab_sentiment",
+  "text_identical": false,
+  "base_text_len": 1995,
+  "cand_text_len": 2066,
+  "text_only_in_base": [],
+  "text_only_in_cand": [
+   "MODEL GENERATION",
+   "v1 · production (3 classes)",
+   "v2 · research (4 classes)"
+  ]
+ },
+ {
+  "route": "/lab/sentiment?tab=features",
+  "name": "lab_sentiment_tab_features",
+  "text_identical": false,
+  "base_text_len": 1885,
+  "cand_text_len": 1956,
+  "text_only_in_base": [],
+  "text_only_in_cand": [
+   "MODEL GENERATION",
+   "v1 · production (3 classes)",
+   "v2 · research (4 classes)"
+  ]
+ },
+ {
+  "route": "/lab/keywords",
+  "name": "lab_keywords",
+  "text_identical": true,
+  "base_text_len": 851,
+  "cand_text_len": 851,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/topics",
+  "name": "lab_topics",
+  "text_identical": true,
+  "base_text_len": 760,
+  "cand_text_len": 760,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/similarity",
+  "name": "lab_similarity",
+  "text_identical": true,
+  "base_text_len": 803,
+  "cand_text_len": 803,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/summarization",
+  "name": "lab_summarization",
+  "text_identical": true,
+  "base_text_len": 751,
+  "cand_text_len": 751,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/registry",
+  "name": "lab_registry",
+  "text_identical": true,
+  "base_text_len": 4689,
+  "cand_text_len": 4689,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/registry/lid-v2.0",
+  "name": "lab_registry_lid-v2.0",
+  "text_identical": true,
+  "base_text_len": 4098,
+  "cand_text_len": 4098,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/registry/sentiment-kn_logreg",
+  "name": "lab_registry_sentiment-kn_logreg",
+  "text_identical": true,
+  "base_text_len": 1392,
+  "cand_text_len": 1392,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/benchmarks",
+  "name": "lab_benchmarks",
+  "text_identical": true,
+  "base_text_len": 4750,
+  "cand_text_len": 4750,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/benchmarks?tab=sentiment",
+  "name": "lab_benchmarks_tab_sentiment",
+  "text_identical": true,
+  "base_text_len": 3660,
+  "cand_text_len": 3660,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/benchmarks?tab=v1",
+  "name": "lab_benchmarks_tab_v1",
+  "text_identical": true,
+  "base_text_len": 4451,
+  "cand_text_len": 4451,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/datasets",
+  "name": "lab_datasets",
+  "text_identical": true,
+  "base_text_len": 1739,
+  "cand_text_len": 1739,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/datasets?tab=samples",
+  "name": "lab_datasets_tab_samples",
+  "text_identical": true,
+  "base_text_len": 3214,
+  "cand_text_len": 3214,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/experiments",
+  "name": "lab_experiments",
+  "text_identical": true,
+  "base_text_len": 5745,
+  "cand_text_len": 5745,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ },
+ {
+  "route": "/lab/methodology",
+  "name": "lab_methodology",
+  "text_identical": true,
+  "base_text_len": 9884,
+  "cand_text_len": 9884,
+  "text_only_in_base": [],
+  "text_only_in_cand": []
+ }
+]

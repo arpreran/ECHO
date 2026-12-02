@@ -34,6 +34,7 @@ abl = json.loads((S4 / "kn_wiki_ablation.json").read_text(encoding="utf-8"))["mo
 lid1 = json.loads((ROOT / "experiments" / "results" / "lid_results.json").read_text(encoding="utf-8"))["sentence_model"]["test_overall"]
 lid2 = json.loads((ROOT / "experiments" / "results" / "lid_v2" / "comparison_report.json").read_text(encoding="utf-8"))["sentence_slices"]
 facts = json.loads((HERE / "presentation_facts.json").read_text(encoding="utf-8"))
+nref = json.loads((ROOT / "experiments" / "results" / "native_script" / "v1.json").read_text(encoding="utf-8"))["models"]
 SHOTS = HERE / "screenshots"
 
 
@@ -155,7 +156,7 @@ def build(base: Path, out: Path) -> None:
     # 2 Introduction --------------------------------------------------------
     s = sl[1]
     fill(by_id(s, 95), ["Introduction"])
-    fill(by_id(s, 98), ["Identify", "Language and script of every sentence and word: 13 languages, native or English letters"])
+    fill(by_id(s, 98), ["Identify", "Language and script of every sentence and word: 13 languages in English letters, 11 by native script"])
     fill(by_id(s, 101), ["Analyse", "Code-mixing scores, transliteration, sentiment, keywords, topics and summaries"])
     fill(by_id(s, 104), ["Explain and evaluate", "Exact explanations, model registry, benchmarks and dataset tools"])
     fill(by_id(s, 106), ["**Purpose:** a research lab for mixed, romanized Indian text. Classical models trained in this project; no external AI API."])
@@ -200,7 +201,7 @@ def build(base: Path, out: Path) -> None:
     # 5 Objectives ------------------------------------------------------------
     s = sl[4]
     fill(by_id(s, 95), ["Objectives"])
-    rows = [(97, 99, 100, "Identify 13 languages in native and English letters", "Done", "LID v1.1 and v2.0, sentence and word level", TEAL),
+    rows = [(97, 99, 100, "Identify 13 languages in English letters and native script", "Partial", "romanized 13/13; native 11/13 (+2 in research)", GOLD),
             (102, 104, 105, "Measure code-mixing and normalise spellings", "Done", "CMI, M-index, I-index, switch points", TEAL),
             (107, 109, 110, "4-class sentiment with calibrated confidence", "Research", "v2: abstention, batch, evidence", GOLD),
             (112, 114, 115, "Honest evaluation on independent data", "Ongoing", "gold sets, leakage audits, human review", "8A949C")]
@@ -254,7 +255,7 @@ def build(base: Path, out: Path) -> None:
         set_fill(by_id(s, bg), GOLD if st == "c" else (TEAL if st == "e" else GREY))
         set_run_color(by_id(s, tx), "FFFFFF" if st != "p" else "6C757D")
     fill(by_id(s, 122), ["**Gold** = complete and evaluated on held-out data · **teal** = experimental or research · grey = planned (no labelled data)",
-                         f"13-language LID: **{pct(lid1['accuracy'])}** on {lid1['n']:,} test sentences; DravidianCodeMix, Dakshina, Aksharantar, IndicSentiment",
+                         f"13-language romanized LID: **{pct(lid1['accuracy'])}** on {lid1['n']:,} test sentences; native Marathi/Sindhi only via the research refiner ({pct(nref['deva']['test']['test_sentences']['accuracy'])} / {pct(nref['arab']['test']['test_sentences']['accuracy'])})",
                          "Built-in dataset explorer, model registry, benchmarks and experiment history"])
     notes(s, "These are the modules. Gold ones are complete and evaluated on held-out data. Teal ones work but are "
              "experimental or research, including Sentiment v2. NER, POS and emotion are planned only, because no labelled "

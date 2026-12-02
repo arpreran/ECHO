@@ -1,0 +1,631 @@
+{
+ "endpoints": [
+  {
+   "call": "GET /api/health",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 5.6,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/status",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.2,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/modules",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.4,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/registry",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 2.3,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/benchmarks/lid",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 5.7,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/research/v2",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 2.3,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/experiments",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 2.0,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/datasets/inventory",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.6,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/datasets",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 5.0,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/datasets/samples?lang=kn&limit=5",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 8.5,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/models",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.6,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/models/kn_logreg/features?n=5",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 3.3,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/results",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 17.4,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/lid/v2/info",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.1,
+   "detail": null
+  },
+  {
+   "call": "GET /api/nlp/inference-log?n=5",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 0.9,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/language-identification",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 3.9,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/language-identification",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 6.7,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/language-identification",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 7.5,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/code-mixing",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 3.1,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/code-mixing",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 3.9,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/romanized/normalize",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 5.1,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/transliterate",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 673.0,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/sentiment",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 10.3,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/sentiment",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 8.8,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/compare",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 13.8,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/analyze",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 11.8,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/keywords",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.8,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/summarize",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 2.9,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/similarity",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 3.4,
+   "detail": null
+  },
+  {
+   "call": "POST /api/nlp/topics",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 4.4,
+   "detail": null
+  },
+  {
+   "call": "2000 chars ok",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 29.7,
+   "detail": null
+  },
+  {
+   "call": "keywords 20000 chars",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 35.5,
+   "detail": null
+  },
+  {
+   "call": "topics 500 docs",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 36.5,
+   "detail": null
+  },
+  {
+   "call": "similarity 2 identical empty-ish",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 3.1,
+   "detail": null
+  },
+  {
+   "call": "emoji only",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 1.3,
+   "detail": null
+  },
+  {
+   "call": "control chars",
+   "status": 200,
+   "expected": 200,
+   "ok": true,
+   "ms": 5.0,
+   "detail": null
+  }
+ ],
+ "validation": [
+  {
+   "call": "empty text",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.9,
+   "detail": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1"
+  },
+  {
+   "call": "whitespace text",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.9,
+   "detail": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"text\"],\"msg\":\"Value error, text must contain at least one non-space character\",\"input\":\"   \\"
+  },
+  {
+   "call": "2001 chars",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 1.0,
+   "detail": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 2000 characters\",\"input\":\"aaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "call": "missing field",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"text\"],\"msg\":\"Field required\",\"input\":{}}]}"
+  },
+  {
+   "call": "wrong type",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"text\"],\"msg\":\"Input should be a valid string\",\"input\":123}]}"
+  },
+  {
+   "call": "bad version",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"version\"],\"msg\":\"Input should be 'v1' or 'v2'\",\"input\":\"v3\",\"ctx\":{\"expected\":\"'v1' or 'v2"
+  },
+  {
+   "call": "not JSON",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.7
+  },
+  {
+   "call": "bad tagger",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.7,
+   "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"token_tagger\"],\"msg\":\"Input should be 'v1.1' or 'v2.0'\",\"input\":\"x\",\"ctx\":{\"expected\":\"'v1"
+  },
+  {
+   "call": "translit unsupported lang",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"language\"],\"msg\":\"Input should be 'kn', 'ta', 'ml' or 'te'\",\"input\":\"hi\",\"ctx\":{\"expected\""
+  },
+  {
+   "call": "translit k=11",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 1.3,
+   "detail": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"k\"],\"msg\":\"Input should be less than or equal to 10\",\"input\":11,\"ctx\":{\"le\":10}}]}"
+  },
+  {
+   "call": "keywords too short",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 1.2,
+   "detail": "{\"detail\":\"Keyword extraction needs at least 3 words.\"}"
+  },
+  {
+   "call": "keywords 20001 chars",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 1.0,
+   "detail": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 20000 characters\",\"input\":\"aaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "call": "summarize one sentence",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.9,
+   "detail": "{\"detail\":\"Summarization needs at least two sentences.\"}"
+  },
+  {
+   "call": "summarize ratio 0",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"greater_than\",\"loc\":[\"body\",\"ratio\"],\"msg\":\"Input should be greater than 0\",\"input\":0,\"ctx\":{\"gt\":0.0}}]}"
+  },
+  {
+   "call": "topics 1 doc",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":\"Topic modeling needs at least 4 documents (one per line).\"}"
+  },
+  {
+   "call": "topics n_topics 11",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"n_topics\"],\"msg\":\"Input should be less than or equal to 10\",\"input\":11,\"ctx\":{\"le\":10}}]"
+  },
+  {
+   "call": "topics stopwords only",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 1.1,
+   "detail": "{\"detail\":\"The documents contain no content words after stopword removal.\"}"
+  },
+  {
+   "call": "topics 501 docs",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 1.5,
+   "detail": "{\"detail\":[{\"type\":\"too_long\",\"loc\":[\"body\",\"documents\"],\"msg\":\"List should have at most 500 items after validation, not 501\",\"input\":[\"a\",\""
+  },
+  {
+   "call": "similarity 1 text",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.9,
+   "detail": "{\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"texts\"],\"msg\":\"List should have at least 2 items after validation, not 1\",\"input\":[\"a\"],\"ctx\":"
+  },
+  {
+   "call": "similarity 51 texts",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.9,
+   "detail": "{\"detail\":[{\"type\":\"too_long\",\"loc\":[\"body\",\"texts\"],\"msg\":\"List should have at most 50 items after validation, not 51\",\"input\":[\"a b\",\"a b\""
+  },
+  {
+   "call": "sentiment bad model",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.8,
+   "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"model\"],\"msg\":\"Input should be 'logreg' or 'linear_svm'\",\"input\":\"bert\",\"ctx\":{\"expected\":"
+  },
+  {
+   "call": "features unknown model",
+   "status": 404,
+   "expected": 404,
+   "ok": true,
+   "ms": 0.9,
+   "detail": "{\"detail\":\"Unknown model\"}"
+  },
+  {
+   "call": "samples bad lang",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.7,
+   "detail": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"query\",\"lang\"],\"msg\":\"Input should be 'kn', 'ta' or 'ml'\",\"input\":\"fr\",\"ctx\":{\"expected\":\"'kn', '"
+  },
+  {
+   "call": "samples limit 101",
+   "status": 422,
+   "expected": 422,
+   "ok": true,
+   "ms": 0.7,
+   "detail": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 100\",\"input\":\"101\",\"ctx\":{\"le\":100"
+  },
+  {
+   "call": "unknown api route",
+   "status": 404,
+   "expected": 404,
+   "ok": true,
+   "ms": 1.0,
+   "detail": "{\"detail\":\"Not found\"}"
+  },
+  {
+   "call": "companion removed",
+   "status": 404,
+   "expected": 404,
+   "ok": true,
+   "ms": 0.7,
+   "detail": "{\"detail\":\"Not found\"}"
+  },
+  {
+   "call": "companion chat removed",
+   "status": 404,
+   "expected": 404,
+   "ok": true,
+   "ms": 0.7,
+   "detail": "{\"detail\":\"Not found\"}"
+  }
+ ],
+ "latency_ms": {
+  "lid v2": {
+   "p50": 4.6,
+   "p95": 4.9,
+   "max": 5.3
+  },
+  "lid v1": {
+   "p50": 3.2,
+   "p95": 3.5,
+   "max": 3.7
+  },
+  "code-mixing v2": {
+   "p50": 3.3,
+   "p95": 3.5,
+   "max": 3.5
+  },
+  "transliterate (5 words)": {
+   "p50": 9.1,
+   "p95": 10.0,
+   "max": 18.7
+  },
+  "sentiment": {
+   "p50": 6.4,
+   "p95": 7.3,
+   "max": 8.0
+  },
+  "keywords yake": {
+   "p50": 1.6,
+   "p95": 1.9,
+   "max": 2.1
+  },
+  "lid v2, 2000 chars": {
+   "p50": 34.0,
+   "p95": 34.9,
+   "max": 48.6
+  }
+ },
+ "concurrency": {
+  "1_clients_400_requests_keepalive": {
+   "all_200": true,
+   "errors": 0,
+   "throughput_rps": 209.5,
+   "p50_ms": 4.3,
+   "p95_ms": 5.5
+  },
+  "8_clients_400_requests_keepalive": {
+   "all_200": true,
+   "errors": 0,
+   "throughput_rps": 207.8,
+   "p50_ms": 31.1,
+   "p95_ms": 39.6
+  },
+  "32_clients_400_requests_keepalive": {
+   "all_200": true,
+   "errors": 0,
+   "throughput_rps": 143.4,
+   "p50_ms": 123.6,
+   "p95_ms": 146.3
+  }
+ },
+ "security": [
+  {
+   "path": "/..%2f..%2fbackend%2f.env",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "leaked": false
+  },
+  {
+   "path": "/%2e%2e/%2e%2e/backend/.env",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "leaked": false
+  },
+  {
+   "path": "/assets/..%2f..%2f..%2fbackend%2f.env",
+   "status": 404,
+   "content_type": "application/json",
+   "leaked": false
+  },
+  {
+   "path": "/backend/.env",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "leaked": false
+  },
+  {
+   "path": "/../README.md",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "leaked": false
+  },
+  {
+   "path": "/.git/config",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "leaked": false
+  },
+  {
+   "path": "/api/../backend/.env",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "leaked": false
+  },
+  {
+   "cors_foreign_origin_allowed": false
+  },
+  {
+   "openapi_docs_exposed": true
+  }
+ ],
+ "process": {
+  "running_server_working_set_mb": 434.0,
+  "running_server_private_mb": 2147.2,
+  "cold_start_to_healthy_seconds": 0.1
+ },
+ "summary": {
+  "endpoints_ok": "36/36",
+  "validation_ok": "27/27",
+  "validation_failures": [],
+  "endpoint_failures": [],
+  "security_leaks": []
+ }
+}

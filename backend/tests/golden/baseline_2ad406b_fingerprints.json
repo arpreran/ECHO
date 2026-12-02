@@ -1,0 +1,2837 @@
+{
+"baseline_commit": "2ad406b",
+"source": "scripts/audit/golden_compare.py record (TestClient, masked volatile fields)",
+"allowed_additive_status_keys": [
+"native_refine_ready",
+"sentiment_v2_models"
+],
+"n": 471,
+"fingerprints": [
+{
+"i": 0,
+"method": "GET",
+"path": "/api/health",
+"sha256": "8fae15de75d0ea384f0e0402dbb58706ebf77e4d0230833aa5c28974db220d24"
+},
+{
+"i": 1,
+"method": "GET",
+"path": "/api/nlp/status",
+"sha256": "e100edd8b3805ae5bc350abbf08d07c24b536acf0a817d99b1e59a231eefc6c3"
+},
+{
+"i": 2,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "c1167040d2292dbcd0bfa7c778197a74259ebb463a136688e48be67fd975ac56"
+},
+{
+"i": 3,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "4cc1d046c1669e2163a3ec19fb0326b64c876f4ab5e9629d8d20cf1682c6b613"
+},
+{
+"i": 4,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "acb4fe074f4d2c163f9b954e86c218700c5dd4961ff0a215f47dd7b18ec304c4"
+},
+{
+"i": 5,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "045757655fae14d60b406121c24ed57ded442050162c46c4c1d508948cb57a54"
+},
+{
+"i": 6,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "0ef9738ae91be388b36c1d924f60a6f5950d57b22947742f251c938fd189e5d6"
+},
+{
+"i": 7,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "110d0597ad6d39abb520bac164b8e0a91d6c7f263a44ee930b186f68a1c6db05"
+},
+{
+"i": 8,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "1425f0ca1a4632561fdcc5a57d7fab3e4953809eb92588ce92e0e23fcb73cdfd"
+},
+{
+"i": 9,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "69eb3d6c8d8e40ee57c3529ac88c149777ca052a974443982d0fd4972b8059f5"
+},
+{
+"i": 10,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a79a9e81d8c2582036a00f5d6cb5efdfadfccaa91b2fc019ee2aeeddb1d77aa1"
+},
+{
+"i": 11,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d8e0ceb2fb5260512e57304c9cd70d3ce4547bb54bb98dc243590723f838be13"
+},
+{
+"i": 12,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "91f90fe49c2746abf68d3fff8844e55876362ffc23ae76831216228a9a41ffc9"
+},
+{
+"i": 13,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "e769e42c747d5d4434d2ed83ffdbd3f3e8124dfb623e03c81873baf073bba2a7"
+},
+{
+"i": 14,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "90794ae494c8b02b42dfcfd770621c3c2d9665520b3537f6553fa35732f5ac5e"
+},
+{
+"i": 15,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "c6e798472e8e679ffbde741367f5ac642deceded9c4d40f87a4316005fb03feb"
+},
+{
+"i": 16,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "8021c6c853f8f819e19966b934c1f3cf01fe98d5c2a3eec010dbef13d18df24d"
+},
+{
+"i": 17,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "218c4f9280cd139fd1b1c98ba1d54d6ed3b9221a04f1eefab3e4b63f031d65e8"
+},
+{
+"i": 18,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "963934c34ebe2cef751f86402845245c15b3d69c68876070d74bf5ba9f3587d8"
+},
+{
+"i": 19,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "8cbbfd08212904ebaa176b6fe398eec9e0ff6e779503608d09bf4de317af0345"
+},
+{
+"i": 20,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "f1459f000d574de661a6970a12bd44c3da3a65a68865536403c3c58b4860b5d6"
+},
+{
+"i": 21,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "df3cf1c26b49f83ba73722bf22a0bd430426c11f88db1d730d3f97045dba8b58"
+},
+{
+"i": 22,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "8662e0ac1f969a3018db850a13098fa058ee33fdd7091e6554a9e529594432f4"
+},
+{
+"i": 23,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "f4739c320d19b96f8295c9bd5abe2625dfce4ca5cf1cefbbb7088a680e0c9a89"
+},
+{
+"i": 24,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "01d9405b655ebc318c0ed530af89f2af694c6198e3f2bb3d516a07f1b93f3307"
+},
+{
+"i": 25,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "5e711f68b45c0a70a3f6938119a04759c9176ae4acbbf989dd840d1b5be6bf40"
+},
+{
+"i": 26,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "5bbd368b3f08f0212d75a49bb683043b2ca908aeab156b6b84e3feb1cee67b30"
+},
+{
+"i": 27,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4d818b46dea4e00eddbdeb81929252ae714c795f37aee9f7b42209ec67c337ea"
+},
+{
+"i": 28,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "9672cd86d5fc6604f6d303259a8c7e3fd1731a12e9a825725390a3a9b0915d0d"
+},
+{
+"i": 29,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "10234958a7e0605ef366fd758a6de594c82c0156faf67bd8b55298f1df202e9b"
+},
+{
+"i": 30,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b902261c412bdeceb4c76f0a11619fe53f882aca01441a895cc1be4f7dcc543a"
+},
+{
+"i": 31,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "3105bf10d573919eb31e703142104d6801b2ca31b122d15f73a2231ad03d9fc0"
+},
+{
+"i": 32,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "ede7176c9d24e71c09d91da7db5bc77291b98c3d938f9e79d47806a2b2f9a0e9"
+},
+{
+"i": 33,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "328c4c5c77ce0a3be925ab462676590db58f48fd82fa4a196135f4705af35c8c"
+},
+{
+"i": 34,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "148c63fbfd48819e63582a286aab4c1ff97c1e6ddd735388c9d1f2f3dadfe8dc"
+},
+{
+"i": 35,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "652f954b0e8d673fde0e6abe2a924ba4a99039f293b586a6bb15dd90f343cc14"
+},
+{
+"i": 36,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "af4570cd24602b67b964857e0d85b02276d81d6919e65296861dcc0a77f75974"
+},
+{
+"i": 37,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "cf9b7bdee6090343e448b7d76b0999e5fc10ce779f443a668379a68098ca9d8d"
+},
+{
+"i": 38,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "b6aa55dc6a3bc09c9a55ad6851a9e40d96a8b64c02897c24d173d329012c6573"
+},
+{
+"i": 39,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "51bb262056819a11555177187b61f82b5cbb699d3140eb3a20b852521ea0b32b"
+},
+{
+"i": 40,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "2af303cb54708e32412863cb52748e86aa1679cb23eaaef88ba7d8c967bd1309"
+},
+{
+"i": 41,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "31c02bc06220218607883e0a91351301eff1890e1e0225f987adbea2df961500"
+},
+{
+"i": 42,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "79ccaa5c88a22143bcfd0e27e411c60e019da912e6057a88d45a38b12a419009"
+},
+{
+"i": 43,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "083ca6572c254c1945c1d96c5a4d607f69b0f2afa8248b5fe6078811e06b130d"
+},
+{
+"i": 44,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "9d316415fbd8832e53dcfa3e852fece90fb54629f961484c72a62761cd9651f8"
+},
+{
+"i": 45,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "86aee0feebd8fd5a064e1c8d019098fb1f3faf148b0f3e1f6451ecf67d050854"
+},
+{
+"i": 46,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "7933cf32cda7c6f3017be6326744d345e62f61b1c4a3f2dbbe7b780f4403cc8a"
+},
+{
+"i": 47,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "bf06ce474d6a838cd46913c3403dfcb27cd942691e2f1c375008f54b7ae0d83e"
+},
+{
+"i": 48,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "2af73ce5485a538dc64f5817e3db5f10e75cdd6a480796f3762895b5094ea2b7"
+},
+{
+"i": 49,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "a6b314d6c0edd20a0715a896bd46be09817fa82316b2c49a783e4bf47013e2c5"
+},
+{
+"i": 50,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "3c50c7dfe4b23916a5073b4dfbb29f19ebcbd935224bc72dec82b8b5521869cd"
+},
+{
+"i": 51,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "5d306f7f5032238a1067790f14c98c27f77133518fea3d347dc86f1d2670c752"
+},
+{
+"i": 52,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "027c5fd43b554bef550bb713f726024821c9323b4a2c37f779b47d334a862054"
+},
+{
+"i": 53,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "102656623f1d05cc9861e3393b23542c8526a5d842f2dc026015fe100a6cab0b"
+},
+{
+"i": 54,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "576a5a04615686196a060cac887cd948bc2a5c4ecf0efe50057181b116b26e13"
+},
+{
+"i": 55,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "c3210647ddf495f413f3f87c2f01da3951c5bba2a55d3602428961547ef47fe6"
+},
+{
+"i": 56,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "c3bec1e7435eb2bed31184173f77ebaa05f2efe9e7d1613c4ff8cccc0aec0d48"
+},
+{
+"i": 57,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "beeb3877939d3224f16c71ec66c371453f531e1a7ab8451b94f6edcd119243c2"
+},
+{
+"i": 58,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d9374e1dd847ab31330d77aa6083c122472c8ff917af8ee5db84fb3a2487e179"
+},
+{
+"i": 59,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "beeb3877939d3224f16c71ec66c371453f531e1a7ab8451b94f6edcd119243c2"
+},
+{
+"i": 60,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "39f38df3125bb121a14b7dd8e9b2c17bbd263e98706d0d7572f7274742880ec6"
+},
+{
+"i": 61,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "31ab62f4519a88bdaf5c43858a1aace89d85cd064364b8d4b6f5c88ad91f8bde"
+},
+{
+"i": 62,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "90f1a66a16a3e0b90e137df7352033af579f73dd709b53f9b3d720eb66980b07"
+},
+{
+"i": 63,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b46d02b47e1520a46ec6bdea4c962b0426c3fa9d522ba093f1876429240028fb"
+},
+{
+"i": 64,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "bde90d2d7aaeef868afd923c4072b62702cec39d3ab3e288142e62d5ff281cf2"
+},
+{
+"i": 65,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "66a1690d7b1efbd82ce3a9b18d41a2666d582354dd4dbc75643c88c0e59ceff9"
+},
+{
+"i": 66,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "e6c42f68518599421f98766e82623c5449e4e588a4213a94bfc3df69ff6f2636"
+},
+{
+"i": 67,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "fae9b27f19cadc857ae48d472ea39413cbcb769ad95cf969e51e74da41aa8cdd"
+},
+{
+"i": 68,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "fd18f18723b680333fb6954eaaeb44f688a9dc46eb4be938f765195b0ddf0e6d"
+},
+{
+"i": 69,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "e3d118dd5c18a94753965ca466a0964f5f09a6c54c34d7fc0d5344f6e5155b1f"
+},
+{
+"i": 70,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "3090df27869390ec6bdfb60a8dde037dc7b0f8f58d6e784e07f29c1704742bd7"
+},
+{
+"i": 71,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "437248cdb9e27f866305e4b209b4d2b557d0d983fb2839829a52b98ed7d57133"
+},
+{
+"i": 72,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "afe420b652985054cab408ae020ae88e85cc80df1fdf476fa2b71a2b68e51dce"
+},
+{
+"i": 73,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d53b9780e23b93ea40492f44bd631430b685bbe4be6cb9b52ccc9b7eb5893051"
+},
+{
+"i": 74,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "9e9ee99960a8fcc4aea8ed9ed6698092adf71c5feb92861022e87a1b80ab647a"
+},
+{
+"i": 75,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "6f829944ad0062c3a749542797ed82809047300d488b2ba58122cca19ce38fce"
+},
+{
+"i": 76,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "06fe9eadb2585c07626970882bc752b6665a2c22c8782d8399871d9677fdcb34"
+},
+{
+"i": 77,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d28ca82167f70dd9d1882301a1a4712aa467d4a392a13230a2aafe3893f3eb1f"
+},
+{
+"i": 78,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "5b12eca712f4cc663c8fa1b661a50f43da7b296a35066407b978a53710535f77"
+},
+{
+"i": 79,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "e52560dc7519529f8231699e799abba414dfb341ed9564c1664393da80b889d7"
+},
+{
+"i": 80,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "d181f017d5a36a61d06b4b003227861be0533f952c0d90840c743fef173b25cb"
+},
+{
+"i": 81,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "31d8a4e4f0650c280f117a720ae0988f47b9a94d60c5ae6bfa97a5d81faa906e"
+},
+{
+"i": 82,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "4c37cdcaa6afbdd95fc5a8443e8085637e9286c4314493e9de6bd702a4d69bb9"
+},
+{
+"i": 83,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "c7e935988d6df7d6b222df5f5e7433877aa6d3345035e171580681ace7aed13f"
+},
+{
+"i": 84,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "4816e9808be93192addee8ebc93c58dc0393444dc01c9227b33c31fdba9ec88f"
+},
+{
+"i": 85,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "90887958275e5f39ccb8dc951aea766d78241898399c926f5912fbc5545ac0e6"
+},
+{
+"i": 86,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "a87055a52617fbcfef035e5dae741e7a26947e6ab941a85410086461c510d1e2"
+},
+{
+"i": 87,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "6a8cef00bdac2888f01911c6acc2b74a76aa5e04e97c1e88ab3a65538cbf8b21"
+},
+{
+"i": 88,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "2084a2bae2689da40a4b8b2261ef53704491d175150f5b7d466fe2a9565210e4"
+},
+{
+"i": 89,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "3dc62b23c72ade2e2482586ad28e57b5ac618c1d68442cfd19b72ff7950b1b7f"
+},
+{
+"i": 90,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2eddb6ea789ea1a0309e2b525ad47a261a316d86956c076ff244711874e40348"
+},
+{
+"i": 91,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "1afe4fe39834f4f81515cfb97dc14beecd98ce7584a349d4620ccb158884ce5c"
+},
+{
+"i": 92,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "1ecb61cb97e9be7d1179a5b6b964dca56f80e7fbc66c25af59265a83a4a56f1f"
+},
+{
+"i": 93,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4bf227187cab0bf34c0de04181f85586049c4a2d2a7690e3cccb0a51ee50308c"
+},
+{
+"i": 94,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "e0b50d936a60adff78ebca4f5871895e4922f56f877c68a2b9d4f1e62b3ee0ad"
+},
+{
+"i": 95,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "81555155367e45b9174a778d78eeacdcfc3fd241d767c6b70c5b83a4ef7f4ea8"
+},
+{
+"i": 96,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "de596a2467c2835e3faedd6fb2e67b633103a02398c501b7b5538557a8f24a48"
+},
+{
+"i": 97,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "6489eef9a7aab1d3abe43f24cab97f40d5ce99aa506e21fa2bdebcae9aeb8644"
+},
+{
+"i": 98,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "d5290a766bd5e01898be34ba1f34b0365757876ce155d5bffb46858f31014406"
+},
+{
+"i": 99,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "4c475eaad768db821a480487f855c353b7fc18194c6ab25fc598c499eb704ad2"
+},
+{
+"i": 100,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "4450191ffe09373c169b3cf62fd36469ff75699888d87a05adbc44fac7a93f01"
+},
+{
+"i": 101,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "e7f8ec6ee49678933e588a3a307886ac939bdc224eceeebf8fa79d9119f8c13d"
+},
+{
+"i": 102,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "809fc44386a64d4b7c438b999ee67b9c166bc9d5ccdd496cd452891d6bee227f"
+},
+{
+"i": 103,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "1456d5044325296e7e82cbd5682b46e1ea8f412db7ea7f15d335dc79f504ab50"
+},
+{
+"i": 104,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "4fbb096423f4f7d26221620acf715eb1973a7970d1d6ae7ec888551f8d2e016b"
+},
+{
+"i": 105,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "3e38a3011737b6da32372d07a60989e64884c18cb39fd537fac80ce5ce2b471a"
+},
+{
+"i": 106,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2c690b8beaeae44392455b3c29b66d5cca8fb946e094d76c9c06007674d75cb0"
+},
+{
+"i": 107,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2db6507b1736c6171a7083fe244295bb6c9896f36ff8a356efe62d99e4f47934"
+},
+{
+"i": 108,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "929489bacfe2f78fdcdd6800dc54ec63cd100de2a067279503729f25af37ac3e"
+},
+{
+"i": 109,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "fd2def662ebfd42ef5088c1689436ce3f0cea5e4fbe5b8510e168c21e2aa3811"
+},
+{
+"i": 110,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "620a6f35ec2e853a92881eda5b3c4dc6e3e72e001a98494e3fa34ab7d3d15a27"
+},
+{
+"i": 111,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "1266139160fd7a7957339e088f49e5f76dd2400b3ea9c45594425e338f43a128"
+},
+{
+"i": 112,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "ae507d0f95f5e0015361b09a4169e3c9e072e7fd8227477f155ba08a27507c45"
+},
+{
+"i": 113,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "5019e3e36963e24d8904658127a50c08376bd10645b714b4461d5261aa3bca87"
+},
+{
+"i": 114,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "3aa05a43d1b593c3965ed8515a7c00eee26a1a6d5931a56c6c72e02c080ee28a"
+},
+{
+"i": 115,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "da4b264f087ef90dd006b507bd063ba18e550ada3a54aa72630a8dc816014fa6"
+},
+{
+"i": 116,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "a75b9137baedf76bbac81f03eb9d16a60622b0d71dffa79bd71cd6557f2ac854"
+},
+{
+"i": 117,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "73720963cdd8e9d8ffd7fed3c30a9a97b9bc1857b9db581200f525a76654aa41"
+},
+{
+"i": 118,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "ec9e8f181301b03b7703a0c988859d4a405389aef6152c3f73b735d9328519a6"
+},
+{
+"i": 119,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "669aad8d5e50eb178d18a5706ad4c8822ddf28c9976f008ac56532982132432d"
+},
+{
+"i": 120,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "cd65079ddd7898814785f1c3fc7f0d0aa38dcb6adfb3a31c687f50cd3c3a23f0"
+},
+{
+"i": 121,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "42cc8d293f482e52c1cf29bfac3fbbc8683cff0d1fc2eea6b08f8d1562ff544a"
+},
+{
+"i": 122,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "e11df4d9a976dde881aef86f7ac6d6b30d31dabcc7ddaa5413ad1bb2b14054da"
+},
+{
+"i": 123,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "bc3d1390e1637684e82faa0e753dd92b0dec43e1e1fb3974fe355d6dc63cc890"
+},
+{
+"i": 124,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b0497be85219156434e018ca5515f9579f6bccf846dcc72a97a06fe49e3f7d3a"
+},
+{
+"i": 125,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "89098d903b23306bcb55ac8a07dc2b4172cd521397b1287e7519c2e6c8ad1c3b"
+},
+{
+"i": 126,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "6ae4bea93bccaf582f0a14cd942c432d7290147d4445878142b6339007404a22"
+},
+{
+"i": 127,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "70956fa5e729db76bc77756691f16790169ba0b66f900e1b9636ea873c2a5d4d"
+},
+{
+"i": 128,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "88ff65cb8df8df9ebd812c936f301a0ab2c0d08cd3f93588e7d685d50d2a37fd"
+},
+{
+"i": 129,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "de2bd0c860580503994e0fce17684dbfdb121906981a6c8831ea067324f3a769"
+},
+{
+"i": 130,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "4d67fe69a521f1ba1f68bae3ca8bdc094c1a15986588d1a9447b01f55ef98585"
+},
+{
+"i": 131,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "e80348109c445dbe2642eee6b18be6d641151b950003b04686a395a218b1dd43"
+},
+{
+"i": 132,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "3e1699f7b4ff65bb2c780135377bfa978ec9a4d630fd5f2ea11966ab73b894eb"
+},
+{
+"i": 133,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "67b2b3508ef6fc2bcd30ac79123c60779a00a010acf83be5b41954bc8adc5e4b"
+},
+{
+"i": 134,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "84dd4c72f5e3d6123d2508f5eee2f27d3df0d24cb90b8530a0b8a99aba914d29"
+},
+{
+"i": 135,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "45d3fac946b6b82c456a0fe46c2a52494fae509da170858c1115150c4013fa18"
+},
+{
+"i": 136,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "915079059eb5cb90d3d3a0614b00a907893c129755d923f751661271488dfcdf"
+},
+{
+"i": 137,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2baa39aa5278bc395d1fa09423cc827e62cc664f931da7ca7597a7c84303c659"
+},
+{
+"i": 138,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4cfcbaa342bf3c23f02f4deb2d2461d9617394341bafdb388d9456c95cd827a6"
+},
+{
+"i": 139,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2baa39aa5278bc395d1fa09423cc827e62cc664f931da7ca7597a7c84303c659"
+},
+{
+"i": 140,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4cfcbaa342bf3c23f02f4deb2d2461d9617394341bafdb388d9456c95cd827a6"
+},
+{
+"i": 141,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "511efb791c68a09662218649e0a2af2e1d67107814dfad3f24b57c5ecebdcc83"
+},
+{
+"i": 142,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "8ad3e3283a3ad9dc5904e3645e1e93cfafd09ac93b65d7647f3604f08de7bc30"
+},
+{
+"i": 143,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "c318ad3b4c37e917724fcdfebe4607827c4a7c7be3b051fd6169859159bef97b"
+},
+{
+"i": 144,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "3ae4e5ed4bd8d19c19f86f0080a57c3cfdf91cbdbe514157999abdd72824b2ef"
+},
+{
+"i": 145,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "73277f27c533ede4a698469ebd6eff5188b6b8ca61ef18cb10232d2fdc90835b"
+},
+{
+"i": 146,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "7624316e2058c20cb6258d932d7312d6954a14b3a68b0a736101f2d956743a76"
+},
+{
+"i": 147,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "41ef6f3b21c62bb662bc7f3aa1e048797f4244f7710b76b35c611a33f50a21d3"
+},
+{
+"i": 148,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "f08295ea5c4c7ce6de82232159bcf3b90b84ac6c2194ad6a1bdcc65480da8711"
+},
+{
+"i": 149,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "82dcfa6b945b78970b62cd900b5ac9ed03b3548ed3f52bd884a79fefb5c65911"
+},
+{
+"i": 150,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "250ce2051f65bab0ec3ec4092c69777b88a4cf8150c0cadafe28d4966766f306"
+},
+{
+"i": 151,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "609237df0df42139b7901852715de1b7175d8bfbba87949bc168a65f2ba33222"
+},
+{
+"i": 152,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "c851ec32b106c82a44f3923648d03df22d1f73ebec975ecae99b15dbfd7beb66"
+},
+{
+"i": 153,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "38514dd86c07e01af132a6c19d74d6006e1a2c2030c917a5563bf32a2d2dff5c"
+},
+{
+"i": 154,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "987cf48b5599c3f70cbddfcce98ca540dd43fdd428491fe07201da604786b9f2"
+},
+{
+"i": 155,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "38514dd86c07e01af132a6c19d74d6006e1a2c2030c917a5563bf32a2d2dff5c"
+},
+{
+"i": 156,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "987cf48b5599c3f70cbddfcce98ca540dd43fdd428491fe07201da604786b9f2"
+},
+{
+"i": 157,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "f8caa152e9320dcd95a57eb45aff8bc49a9cddf51d9aa12f6f2569dcf205d2bc"
+},
+{
+"i": 158,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "99caf263f590276481ed5222097d65f8a745b4ad735c70dfeb05cefc8e0d80fe"
+},
+{
+"i": 159,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "fed66b300f57b03f89d13b1f4e4df62619b33dc0c320640aaa1ced933dac6fa6"
+},
+{
+"i": 160,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "6db6119646bbc2770ee395707515ffccc39d33daf7f4390ea2e08d82ecefaf8e"
+},
+{
+"i": 161,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "659839f67b70bafcd9bc5a56e3246c2f6d284db444c207cbe3c1d415607a9ddc"
+},
+{
+"i": 162,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "93dc3666eb5d5a15a53f7114e249f44889f9cb3f6cc11a294e14fd13452bf310"
+},
+{
+"i": 163,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "604e755790bd1364650b04f65ac35db79a3594161648c574372045de609e9460"
+},
+{
+"i": 164,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "4d1a27e7e59822d6ea8c4390f136a13cdff188ded29ce74c2dfbc4cb907aa1d4"
+},
+{
+"i": 165,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "7e515dbc0df0b7beb7e51bd50744ab3ef26f567799501c0350025ec99ae5ba44"
+},
+{
+"i": 166,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "4b0b0d9689dba88606f22293dea1bcc5ee4ce58f94810fde88ad24b7323dc8b2"
+},
+{
+"i": 167,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "fa13dcca042046002b13f3c97f0981091c3f1ef219f337984ff4a5c14453267d"
+},
+{
+"i": 168,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "d79be635c30a5ace9705fa06c30b1e00191dfbb5ba989becf98cc6fac09533b8"
+},
+{
+"i": 169,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "55663c45011ab1123d422291b13477493b25d08750d8966e4e20afcae8c136a4"
+},
+{
+"i": 170,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 171,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "55663c45011ab1123d422291b13477493b25d08750d8966e4e20afcae8c136a4"
+},
+{
+"i": 172,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 173,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a26e7789e66c4840c66b550ceca4c83f23fe7114e4216634677c58528c6942da"
+},
+{
+"i": 174,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "8b63e35ac803f9d97ec4cdfea1b1586a8b54cf181a6ad19a9833433bf07a1ff0"
+},
+{
+"i": 175,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "3c783829804361a4545d4b76c0708ef676e40b96400ec64b7305c44ace572757"
+},
+{
+"i": 176,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "99b3f13e077c57614e228eddca0202bc527aa6bc76a7050ad1c50d8fb2eadcfd"
+},
+{
+"i": 177,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "c46bffc4a29c2fb83abb1f7ec6dea57bdd8b582c7a1b438d7255ae0e3f6ada40"
+},
+{
+"i": 178,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "693163205f1aa923379f5d5f25a3ae579cc470434e7074b32f24ae52a3ac5ce3"
+},
+{
+"i": 179,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "37f675849c66b93b7795670e0fa306179ee9e715fc8c717f3e7d1c4cf7d60427"
+},
+{
+"i": 180,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "3ea11f4feb6438313214aa83101dd9208714712712d9bb428218d415e26d694e"
+},
+{
+"i": 181,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "e653a53eff0e53481c47d2f21ca596aee54148b96b95a921fcdfddb3e741b4db"
+},
+{
+"i": 182,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "bb718cf44283f53bca64fa1c10b07e7fb5d4b1133225ec693c025a361a5584fe"
+},
+{
+"i": 183,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "824219c140ab0ee3359f222699674d19a579327a85e0b83e457fa0ec252b1c2d"
+},
+{
+"i": 184,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "ce8ac7198d4f2e8bc2f20d2b0feb1022d26d377c515a41c1058f0857528501e1"
+},
+{
+"i": 185,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d6e1e39cc521a7dc55c39298ee45000e686e0f536ff857d3b97c625c25a6352c"
+},
+{
+"i": 186,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "0bbf740552bb2a737267a3bb30dea72c8bf9933651d153d35b4d12da5f6c7a60"
+},
+{
+"i": 187,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d6e1e39cc521a7dc55c39298ee45000e686e0f536ff857d3b97c625c25a6352c"
+},
+{
+"i": 188,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "0bbf740552bb2a737267a3bb30dea72c8bf9933651d153d35b4d12da5f6c7a60"
+},
+{
+"i": 189,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a1931a8f41d5264668ae2d70d210ad46f4f6274db74282ebc9bc4267bd90b579"
+},
+{
+"i": 190,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "870b811a68dbb2493d23e368b83e381e238d654167569c62d5fbc66815545645"
+},
+{
+"i": 191,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "9cb8e5f0cd9dd3b45333354798d857ddb4d8bfec85e4eaf7abc9ac85610b1df6"
+},
+{
+"i": 192,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "79335d67a4107ed8a7415e2c690181c63ca920abbae67d65452893a8b5ec5c95"
+},
+{
+"i": 193,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "fa68a140b2defaa22b9bad0cc9fa29baa469631b194cce2e38e1a31928b18689"
+},
+{
+"i": 194,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "c5cf3150e03d0a6e51a3eca2dafb0e4d35efa1a62bb98ac891ea1f862b7b316c"
+},
+{
+"i": 195,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "dbe5b97d92649da24d34808565f953241f4c284ffb4670c60f77b786b2855f03"
+},
+{
+"i": 196,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "a930600de8aa76613200c87a73c2385eb16cc60f6fe8efcf4c906c8a3d04f832"
+},
+{
+"i": 197,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "7cfe0ccc77bd2dd9f0c9e721f36288f1d0edf156b2ba6a8b775692796d61e1a1"
+},
+{
+"i": 198,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "fdb53e11735060888a365ee9f5a184c4aed530c8dd4994451843cf2af3aa29e3"
+},
+{
+"i": 199,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "58eb5e8526e2d118cfe033c0ed8db0e5792b9176b109e6dc6fab37b91023b97f"
+},
+{
+"i": 200,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "fd07c55789f33e21a42798f210f960a4aa1ef8468644ab369ba0cb2f6f6b61e2"
+},
+{
+"i": 201,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "55663c45011ab1123d422291b13477493b25d08750d8966e4e20afcae8c136a4"
+},
+{
+"i": 202,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 203,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "55663c45011ab1123d422291b13477493b25d08750d8966e4e20afcae8c136a4"
+},
+{
+"i": 204,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 205,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "f04a6de6e8b6ee732bb8618bc0e07a79590738d47f6c6e8481ef8cd9eedeb62e"
+},
+{
+"i": 206,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "f9f98aaf0e5597aaeb47b28948a85efca898d7652120686d924ca1dce5786739"
+},
+{
+"i": 207,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "7bf9647254053c72c4cc588cdcfef21cdf5f4b89532bb61875795ca2547a969e"
+},
+{
+"i": 208,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "99b3f13e077c57614e228eddca0202bc527aa6bc76a7050ad1c50d8fb2eadcfd"
+},
+{
+"i": 209,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "d0d025603a28a58044e97a88f1a9b93f95cec5c9cdf8dffdec9da84e06c6318d"
+},
+{
+"i": 210,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "974cfb6a0e2c6ccd89c5fc133170a4f33e9d171028511396fd045607d66221e1"
+},
+{
+"i": 211,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "36669f95dd0f311a8f4e49157df1eb4f7a37527055f1f4101ed4d8fe7723faf9"
+},
+{
+"i": 212,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "8c1e6e2a36ca21bde3c6ed7d598b42009eb4e51c6ef06a8db100e7d0e97f7843"
+},
+{
+"i": 213,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "caebc5ed1f99b1ce113de15a4f664944aaa4b1d68c454d2a8810025e689672f0"
+},
+{
+"i": 214,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "1fbc278c20c1135f682990e76d775612ba4ad49b04ef5de8078c99b6b87a2825"
+},
+{
+"i": 215,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "68071d7fb7e609150d2ca075e7e76ce96a698016dafe60b195b3d5c2a3132114"
+},
+{
+"i": 216,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "706018da432159e41982c57030fe763a276858409c493c0a4c7696d850d05149"
+},
+{
+"i": 217,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a4b429c3e522f7c7c74b9acd52d0d31abe7b257d70fe3c7e6b499020e26a5d51"
+},
+{
+"i": 218,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 219,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a4b429c3e522f7c7c74b9acd52d0d31abe7b257d70fe3c7e6b499020e26a5d51"
+},
+{
+"i": 220,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 221,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "e660851450dc66487f7c0366e5d4e860d89f606db854e80153e850d2db4c3d6b"
+},
+{
+"i": 222,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b4d8b12759cc8590a4240a2cadc0a7339f6f0650523caa4891e65943e17eb3b5"
+},
+{
+"i": 223,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "100f20f45a1ea8605fbf6c99bbd5b1e143cd99ac7b43c12bd1ad4e6b7ebd23e4"
+},
+{
+"i": 224,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "8e1b9cdb5773390a111f546b15161675b74cf6effc831010b81fe80a37e1be4e"
+},
+{
+"i": 225,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "7e7b729c9ec7db994a95608e1e402520721f2bfdf9a25ed7d341564d62b79d21"
+},
+{
+"i": 226,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "2ec5ccfd3a638eefabd1d4a9229afeb5f5a74988c322a520f2661e82c9dbed7f"
+},
+{
+"i": 227,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "0670e47d67f27edfe036854cb5c01ebd94b85cdb534ca42502b95d06f5dec6d7"
+},
+{
+"i": 228,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "6356266ca36d4f8d303a2f04cf184826abeed944edb7ae5f282de623b545445c"
+},
+{
+"i": 229,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "69263fe09ee2d4aafb5b420478a406e0674c5e1d1b322af49e4cb4a0e49c23f3"
+},
+{
+"i": 230,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "f0455b5c81294600dfab4ee9378651b2205ea8513ade84e2f9ce494bfa8f6965"
+},
+{
+"i": 231,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "bb4594e9fa63b0548a0a56e07c2ec5564b4f654ea6e1dce800d4f41db7aebfd5"
+},
+{
+"i": 232,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "e6268e7ace7a51486c8c84bb230412e1aabf7c3b57ad006c3d9591e7b8f683fb"
+},
+{
+"i": 233,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d843a5aceb221f5f97d2f4e1f655872cb0f7b4e35ff84fa5464e8c0cc796457b"
+},
+{
+"i": 234,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "02f7fa46c4b18f5c56bc277ac6c469c6a30e34e00d271afc93b3fc7bb01eecb8"
+},
+{
+"i": 235,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d843a5aceb221f5f97d2f4e1f655872cb0f7b4e35ff84fa5464e8c0cc796457b"
+},
+{
+"i": 236,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "02f7fa46c4b18f5c56bc277ac6c469c6a30e34e00d271afc93b3fc7bb01eecb8"
+},
+{
+"i": 237,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "e3ca660267c66db1ab6708f59d0e357b34dd1f647b96c5b98fd7d50d725299a5"
+},
+{
+"i": 238,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "dfb5782ba42bf4dd02659be931a09113ee85de840d2b1b3d0c3ddfd4cb708cb4"
+},
+{
+"i": 239,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "7d4665e7086ea62a96f2ce270d174dea09e28ac1eafae9792ca9eb7e96e22aaa"
+},
+{
+"i": 240,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "6fcdca1fba1c57dbf0ac0a4e47199cfeade14fe438f14452168730661c43447e"
+},
+{
+"i": 241,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "c7c4e46ec3a31d052ecc0f4bbfe626792078c77c48e6695252ef7a22cd40cdfb"
+},
+{
+"i": 242,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "4b13af2fbcff9bd329f15c0e4786f74858cd31d9ae6a962081ebbf741ae8d8f1"
+},
+{
+"i": 243,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "a263837e3ff7d4ffe824404fe450f7f4ea819873f296145266cc8315d5e5b7b6"
+},
+{
+"i": 244,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "751db215cd8dcfa4ce586367be07d29b6c3981af969371dd9e76686e729d7745"
+},
+{
+"i": 245,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "5c08cf663bd3b3457c84735f9e57a00d69800edaa2952f80947b2f284fc977aa"
+},
+{
+"i": 246,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "67dea4353580b3a696d72639e066791303e29aa5178fc0db69b77bf45c717b08"
+},
+{
+"i": 247,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "44d69d2f57500f3c6dfb7a31133274a95eefa52fc960f9336b61c423bee1b946"
+},
+{
+"i": 248,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "d71cafc74cb1497e266f0708c7f6b249719500e211b3c0e719640b2362589053"
+},
+{
+"i": 249,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "f3f4e01e8850ddc6c5167b16fff9429ea47efb6e18e425d7721d98b2585cb7f9"
+},
+{
+"i": 250,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 251,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "f3f4e01e8850ddc6c5167b16fff9429ea47efb6e18e425d7721d98b2585cb7f9"
+},
+{
+"i": 252,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 253,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "21ebd3a0f2da36701189671e218c7e6a0c9867bcfcf82df045955ef1e185ce6d"
+},
+{
+"i": 254,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "825d5301bea4439c6397cd341cfdfe9367585b4841edcee593458204e8585111"
+},
+{
+"i": 255,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "1140c281ed74a80c743801df3c198ee263cd3bbd36db78cc92433eb8b89abac7"
+},
+{
+"i": 256,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "c320de409ae9d0c2dc4bdf42e96008d71c2f720496fc138519d5eb792d8cd37e"
+},
+{
+"i": 257,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "7e636b8aba4ff80706a6e19d12e5c20ccc354d8eb0b66bbe064aafc306601b91"
+},
+{
+"i": 258,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "e63d959a80dc747a324e4143256f5a170a8b9aff5c3b639a061d99e54123b347"
+},
+{
+"i": 259,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "2f8623087f126dcbdb63f574b31ac633051fc350aca8c5be15683566593529fa"
+},
+{
+"i": 260,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "7a93837d6ce7586d28e2a11242a813058bf0005cb3038bdfdb27743f17cb9fe5"
+},
+{
+"i": 261,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "0c1d73077da5f1efe6f69242bdd2f6305b7a70285e35c76dc5b2544e73e49b0a"
+},
+{
+"i": 262,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "f755af79f48580131da0e2ca78acd10cc4aa40cbff314e2ceb20d6c34fa996d6"
+},
+{
+"i": 263,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "d7e19ea5bc089c4a88d75797a5c0c9ad1ae577f5598e900bd48fdce3740a26ff"
+},
+{
+"i": 264,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "d8e45f69919ed41070f17fcacfa18817acbcfae93f36aa50927f61ca4ca1de52"
+},
+{
+"i": 265,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0b30083c03dfaa5d22f2abbbd8dead563f49cc83cf2ef1c196b69ecfab714b5"
+},
+{
+"i": 266,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 267,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0b30083c03dfaa5d22f2abbbd8dead563f49cc83cf2ef1c196b69ecfab714b5"
+},
+{
+"i": 268,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 269,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ab470c2129e310abe7ad2316581d0cf840f2bc0be4b724c608c2ed789da51732"
+},
+{
+"i": 270,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ea6a3ea57bb98f3b78b46ef76de44f85f3d70b72753e5d0a23d6db6c64a4e420"
+},
+{
+"i": 271,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "29c69616836fef9d406390c1de56a21f4e061219be0bc609bca05b77ba57b1e8"
+},
+{
+"i": 272,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "95fdd6af1b866c67ac7486f3ce9fffb0a6ebcb19f599a01b608e5d1123d33707"
+},
+{
+"i": 273,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "1d8ed967dff20a671d1bf0abe5266ccb6b901c586a0c48a7fac752e2cc6bf5a4"
+},
+{
+"i": 274,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "01ad09132385300baf729bf278aa01ece60e24a63e80bc4f02c73c095c5bae7e"
+},
+{
+"i": 275,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "becc8aaffdd9f1140c5ce8a44285015e89c1c34a3d203e220fe91a787ba1563e"
+},
+{
+"i": 276,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "a49d384f07d4153a7e05714d4c6373b2a2b748efa8fe446f5aec356583482a8a"
+},
+{
+"i": 277,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "dc6848ba85e8f63e3871e26b666628ae42ef53c7337809841b21643197121d20"
+},
+{
+"i": 278,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "8d1c35db3c065c0407f2b2b63eeaabdb03259044fd507e3e818599ec958815c2"
+},
+{
+"i": 279,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "3733658aa21c843c1c4d67f63a03e7796fa76660b5cee3bbdbdcb1920cb5f92e"
+},
+{
+"i": 280,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "68f160b4249ecfb0dd6e6d32d339e8ed746ece8a49ebd9e4e94685e3766279c5"
+},
+{
+"i": 281,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d430b021963054979bb83dc24fa1b177fa7f96afcd9ab0cf949be1895d5030c7"
+},
+{
+"i": 282,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b703156cff656c153bfe45cae72d95a6fc4aa819a2a5cec5c9989e7b9dc040f1"
+},
+{
+"i": 283,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d430b021963054979bb83dc24fa1b177fa7f96afcd9ab0cf949be1895d5030c7"
+},
+{
+"i": 284,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b703156cff656c153bfe45cae72d95a6fc4aa819a2a5cec5c9989e7b9dc040f1"
+},
+{
+"i": 285,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "53493d1d79d027a3a3ddab0de34524f226604b749fd1f39dee950365cc24ef26"
+},
+{
+"i": 286,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "5d207136aefb9d13a98c9b83abb777e4909205c084491b019c6b61f916fb3ee8"
+},
+{
+"i": 287,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d66a078a27a4260e67f08d655ee9f815cf72015e3b9c3528f62f98a95396365a"
+},
+{
+"i": 288,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "683365d18ebe7ab2a686ac024fad8819b9e9ffd582d7da25b21721f211d5ef1e"
+},
+{
+"i": 289,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "38c107d4e8e9428ac4d0a8ff9f8cc590eb4bb09514fb89a64421f1dd0b034b0f"
+},
+{
+"i": 290,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "ec0cafbcb9ccc3dff5d37c93709cfd2b98f81ccf5c819c7d50ad632d346334e7"
+},
+{
+"i": 291,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "095f3c16be34112fe85c1ef81b2144111ecc94400d00fc49d05bc8c57bb6873b"
+},
+{
+"i": 292,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "67b7a8a6f85d8e4ae3d886804a5ea8b5acdfcd4411f1745c91ca1d36f8f47483"
+},
+{
+"i": 293,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "028ce661d3bcce4b277c2cc24ef94732c1d62c8bd49f8fec91b0eb1e181be8c0"
+},
+{
+"i": 294,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "7170204e3221abadbda8feed6041f42a85fca780f260ba3200c49e9138b260a5"
+},
+{
+"i": 295,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "3f4127d3d347360b456d8087101f111ce8930838c975931fb1580fc06cd0fd8d"
+},
+{
+"i": 296,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "48f5c214ed433c4bd926678fa2304bed913b19ae8f81b7e5a6e2157374b1f33e"
+},
+{
+"i": 297,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4a287c6d705c11218341b8ba2ab62313eac9777ed50302a3d132d5d17209f33d"
+},
+{
+"i": 298,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 299,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4a287c6d705c11218341b8ba2ab62313eac9777ed50302a3d132d5d17209f33d"
+},
+{
+"i": 300,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d0e68900829cbe5a50a8ae93816ccfc057f77a5a15a7913f7d0c3c2b4141f481"
+},
+{
+"i": 301,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "274d17805c7224ab4e5006d17fc69c4c6feda233031c5b3413737ab61ab795fe"
+},
+{
+"i": 302,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "43cd041b60d819e44ba78aba2db048dca85f24f73a8bfb6f22a313259d09ce17"
+},
+{
+"i": 303,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4ce5783b82d503c68582a2f8878a73e4fef6425ed0e37d5772c606c35f591511"
+},
+{
+"i": 304,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "27d653021ed4489811a998e44c9757adaa6a457ae21cb597217e0406954b2625"
+},
+{
+"i": 305,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "35cf82b6a6bd5e7e4ebe48ab7613222e55b8a2a72008b80bd331ccbcdac8c446"
+},
+{
+"i": 306,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "8f4331924a671ef6f3e812d071858776a98d980ecfcd76d12ac8638f381e6cb9"
+},
+{
+"i": 307,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "5ddfc09a58d1c1606e49c48733f6b289f8f086ef39488728ad5acb1f3cf58130"
+},
+{
+"i": 308,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "5735e92628e274b2e4f93b23e70ea49b86fb1f2701a5d7e78dcce927e4779d2a"
+},
+{
+"i": 309,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "8236f76539906417cc08186baa1502faf84b4e7d97fbe7eed3f437cad71e22f3"
+},
+{
+"i": 310,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "74657deb6196703a54880f81665815ceb8f098488c96a816e40e9823bc915473"
+},
+{
+"i": 311,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "d807ac971329acdb5b03064c474e986f7cffbefb5985e9f4d061107224d1b064"
+},
+{
+"i": 312,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "905b15466498b83781a2b3a222e4938151899115c067ac5e4f9fc016cb7d1bd6"
+},
+{
+"i": 313,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "50c11446880b9cdf3140969e32f4358a7b102a4dcc74e5ebd32a2a336acd4e53"
+},
+{
+"i": 314,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ddefa6d0b900272e09f51d3af4603f8277161079691a821733cd4261bd9de9f7"
+},
+{
+"i": 315,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "50c11446880b9cdf3140969e32f4358a7b102a4dcc74e5ebd32a2a336acd4e53"
+},
+{
+"i": 316,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ddefa6d0b900272e09f51d3af4603f8277161079691a821733cd4261bd9de9f7"
+},
+{
+"i": 317,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "7e750caed3c5589f03b23531824fdaa92f854c237fc6d0a47b761787299fb9c3"
+},
+{
+"i": 318,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "8d70478298ac4437a7793777526df9d6edde8f7caa9fc1063e5f7945c91369d8"
+},
+{
+"i": 319,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a1386c3b8c65ec62b2d46f38aeeb9d48152b09ce069857d62c1d6e0b87803c51"
+},
+{
+"i": 320,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "aad80e68344b68bfaeef904403999a8bd111b9ddaa06d01673dcf0bad91cc4cd"
+},
+{
+"i": 321,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "6e19f021b8f35ab852a63182a7aa5712bc0d55650cdb01d9c27f3e12400a64af"
+},
+{
+"i": 322,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "7e93d5d394a32429181876d864f5d9d67e8380d916c5ff8794909075a34cae07"
+},
+{
+"i": 323,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "4d523c6c3c2dcb9cea85b5c9fe2442a19ba159c980ddde2f7f3db6e4fd985096"
+},
+{
+"i": 324,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "54cfa9b0771941f0623a17ef3a059bac44a4869dffc058e90da8e4ba697ddf08"
+},
+{
+"i": 325,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "1c7fcc041a247f439e1832a18793d0f3b764c994d188b23915932d6af062b0b8"
+},
+{
+"i": 326,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "cd6d27446ac189d632be309d0b34c365f1a49d7f79fd915b4db4619d50768b18"
+},
+{
+"i": 327,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "cff5585b00b92699e75842ad6da9392392da287ea95b25d2e4481cc7c84dead1"
+},
+{
+"i": 328,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "3b31f1f902864e3b5844aa77480fceeea856de29882ea3a1bb20968bd2f5f546"
+},
+{
+"i": 329,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "748d3f80ca903173860fd8c213bcbc7359bc3b95942c0ebf09e8308559aecf92"
+},
+{
+"i": 330,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "06e17659e65149e0f14d99e69652f9eb93767bd2ce56b9464c16ab1651f40226"
+},
+{
+"i": 331,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "748d3f80ca903173860fd8c213bcbc7359bc3b95942c0ebf09e8308559aecf92"
+},
+{
+"i": 332,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "04a2243b70c33548093bfe96f0e89e3b31faf4750191da6fcde77c4f8ec06d54"
+},
+{
+"i": 333,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4df0f3418d521d3b36bd7dbd129de7eebbed31bc35a4a341acc6310328d66fcd"
+},
+{
+"i": 334,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "60c808eed0583eb2409904c035b6a88b2be3cea9f72098b815fadfbf2c4cf10f"
+},
+{
+"i": 335,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d6a03debab9549d0bb53f889e355b03cd95be2500d27ab8ead4e1bc63eed366d"
+},
+{
+"i": 336,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "ae0faa6f033c494cebd644c47c2e0084997ea1483e69e02704e4fc45d14ece54"
+},
+{
+"i": 337,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "711079fb197a44ee8e5a59049c994ce0a41559a28f87d53a44a91738613cb13e"
+},
+{
+"i": 338,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "90a1ec76a18c1683522a04c688f38cc5b2634190fd4a9c377ed2b59f375872a7"
+},
+{
+"i": 339,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "c12377c0f0ae62de80ce947897d1c00d15dd24a6cee9677eb0cd2e10952b61e2"
+},
+{
+"i": 340,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "5431cd50b7f9ef46f2edf02bc0af7c808d394ff46e765d15633a7664f94e9258"
+},
+{
+"i": 341,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "67b3894ebd850facb37ed15df9362c360d2a7a266fffbfcd0543ecc38ff725d7"
+},
+{
+"i": 342,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "00e1aa0f3329fa6a2e8cd9bcf547ab728d85f6bf6bf0e3e52eacc46a72c4065c"
+},
+{
+"i": 343,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "3bea46f35492dbb05bbf05e9f356296adfd552b5b5f5f77201b5e438c264c472"
+},
+{
+"i": 344,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "aaa5e1a23d6544f78ce654015e5b3a51a9b48c6cee9876bd7ad277ee9e5f6f1e"
+},
+{
+"i": 345,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2d0fa465b2e7e25a7293c5b03cd3d6a8de217716e292ddbfcfe34cca97b907e4"
+},
+{
+"i": 346,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "15a18c66f83bef2f10cc3ef9a3a59ba9367ac388f017d71642ef110a4c849a64"
+},
+{
+"i": 347,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2d0fa465b2e7e25a7293c5b03cd3d6a8de217716e292ddbfcfe34cca97b907e4"
+},
+{
+"i": 348,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "15a18c66f83bef2f10cc3ef9a3a59ba9367ac388f017d71642ef110a4c849a64"
+},
+{
+"i": 349,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "50a6845d63fbc2c8d457de43c7ccfee4c7481d293add270ae7632086e0c0a56a"
+},
+{
+"i": 350,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "33f14361f2aa33678887d71655176a6141176bde7f9a339b256b7b2f76d7076b"
+},
+{
+"i": 351,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ad5c3d5c31697e5ac94b118067309ea5aca73afed8aafac42c733e65a2f12cc4"
+},
+{
+"i": 352,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "34eb8da403c259c344a6192ca8d41b66b92936f8785274a05885d727ea5fa5c6"
+},
+{
+"i": 353,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "f81fb302e5796626ab8c3981f2851ce2bd4c0567da689e1d2f67796f1c801093"
+},
+{
+"i": 354,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "f594f42066b2352fb04be58a79f283b09376b209fc08478cad0fb4ba2598ec35"
+},
+{
+"i": 355,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "97637d36b8e5df59db097fbe4fb07444271fe5c013bfd0544ddc14a5d93e1a6d"
+},
+{
+"i": 356,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "b78513e94cfcb8facf711b95e1e2df776b423e6dfcc652beb41c1c81673587fb"
+},
+{
+"i": 357,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "a51df1e247425f01819e330bae7fce5f0c2e8cbb9eff9acec1ee05525fc7f0fe"
+},
+{
+"i": 358,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "196d5e282873931645e7ea702ead02c0ae05645e2179644278623ac1fdf67e69"
+},
+{
+"i": 359,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "d62b9322ead18690c655e42017c8e542b523e3345d955175dd73380e0ef4757b"
+},
+{
+"i": 360,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "ad1b63e0776f62382b083bd8146ad13f4240a7b9c34845523376ade6d6c3a682"
+},
+{
+"i": 361,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2d0fa465b2e7e25a7293c5b03cd3d6a8de217716e292ddbfcfe34cca97b907e4"
+},
+{
+"i": 362,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "15a18c66f83bef2f10cc3ef9a3a59ba9367ac388f017d71642ef110a4c849a64"
+},
+{
+"i": 363,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2d0fa465b2e7e25a7293c5b03cd3d6a8de217716e292ddbfcfe34cca97b907e4"
+},
+{
+"i": 364,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "15a18c66f83bef2f10cc3ef9a3a59ba9367ac388f017d71642ef110a4c849a64"
+},
+{
+"i": 365,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "5392018765217126ede838cfecd433c0eb21815b436944abfa73d43a4fbaaaa6"
+},
+{
+"i": 366,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "b712ddb7dc60318ccbbe01b851944481b77f4a819c9efa706aac633e4ee493b6"
+},
+{
+"i": 367,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4ac2d5a39b793546f61ca17fbb4aa355abce6ebcbd81bd1cabcc127e40712d97"
+},
+{
+"i": 368,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "34eb8da403c259c344a6192ca8d41b66b92936f8785274a05885d727ea5fa5c6"
+},
+{
+"i": 369,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "89b7dd7a6aa4f9e94cc8909b706d33559710071cbb130009b9ffff618ea4bff1"
+},
+{
+"i": 370,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "b2606c6f9c678156195c47aed00ebaba22e8cfdec73f5beec42d724138b93701"
+},
+{
+"i": 371,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "2588b8d5aa763be6391b3f1ee60cb9a6310ee5e6a510171ee3a0c2b3f518245b"
+},
+{
+"i": 372,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "a793278ce55b8ae54de640092c09df10c2d82a065ca614ddd4cd5fdcf63f3cbd"
+},
+{
+"i": 373,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "c67b8f59d768f015c8a491c3fa0b198881e6834f3f43a7fe97e9091bc830156c"
+},
+{
+"i": 374,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "d77c7688e73b8110248eab588a42008f2d1d00ec26d81d6246badba7f82c5678"
+},
+{
+"i": 375,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "e86fdbf047e55bc03a46b260440b82fdc684b70bd15b17f9a29b56b8d3a484f9"
+},
+{
+"i": 376,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "7fcf38949c2fe988a5a11315d38c8a6025892b19c68c2ba904fb1ad3b69e6685"
+},
+{
+"i": 377,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ca9b346de53b99fdec195ff34dbbdfe4e4207dcb8b9c77d76927ba74668202fa"
+},
+{
+"i": 378,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "6bc91508c198e98959a74c8dc691c83df6f063c3e4c1b695e108c8faf5123d53"
+},
+{
+"i": 379,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "42391fe22be1855374856ef41b5cec1c92977397f936a581644ae47d5adf86b8"
+},
+{
+"i": 380,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "6bc91508c198e98959a74c8dc691c83df6f063c3e4c1b695e108c8faf5123d53"
+},
+{
+"i": 381,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "2c09b338eae7976ebb7f91d7d2fa5f40b7a2c92915dada6794b0b677f1f095fd"
+},
+{
+"i": 382,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "c8c0ffe71812a85d8aa0c71a4a3f5f643e66dcd8ebd9b0d19d3a3f8b5341a342"
+},
+{
+"i": 383,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "fad307d77a05d494a8987b8f546c2a09a5026a793fd352425035b4a34cea0437"
+},
+{
+"i": 384,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "a7128ca69b562f69a14222e3309fc0a0dfb6a87795000b6e65cff905eb3301a6"
+},
+{
+"i": 385,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "3989f7f868b7c118dca18ab02cee2bb0601325045ca188f6826296bf97d4e3e4"
+},
+{
+"i": 386,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "767da13c9f84d70f28c50880cd27acb1a72f196215161d2560798179075f7100"
+},
+{
+"i": 387,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "60268f8285a5bb8a8366281d7039ce34d1655dbb66116655f9a6f97a5c7027a5"
+},
+{
+"i": 388,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "1d106a50dd8d4915defa683c1bd89b66c7da06a8bab2046ab6ad720533e2e777"
+},
+{
+"i": 389,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "28bf0a1b9a2021e31e87114b37c38f08627c2f03537635cabf3f3d6e9819dbcb"
+},
+{
+"i": 390,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "735ee513000070ad8ea51417b7aabb5587fd2a14e0c0b3aba7774469c21f69d8"
+},
+{
+"i": 391,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "64117a9b1e1103a3a1574cf5122fb768e92dfc9ca778627fe247188dbe9dc5d4"
+},
+{
+"i": 392,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "35e0353986673a7eb5823de9a09c92c48ae18d4e97b7fd0d2d54bd2bbb7e1e69"
+},
+{
+"i": 393,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "08871f75fc43478021bfafe1d45b13c9dcbc21605a0a90f7365e25ccaddf8260"
+},
+{
+"i": 394,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "c9c2da4ab7ec5fe1c3d419c9993ac90ec88ac27fbce342eb104814e9b38484aa"
+},
+{
+"i": 395,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "90e4edbce468186c8106e44d5c2f9fb07217a582631446bd5f2a8eb2bdd012ea"
+},
+{
+"i": 396,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ffe821e1b198969823ed692dbbdfeaa81bc643854703ed43c27e34c46e480bce"
+},
+{
+"i": 397,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "1a131a612d36933b734e51a3fce0e8485fafe864bb58531a24fac9d27d3f6032"
+},
+{
+"i": 398,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "1ac697cb5765d38b6eb2d96956ab8e7ac8b1438c3159a984b71ab0807d8eefe8"
+},
+{
+"i": 399,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "4fc0ece7796e3e3e116198282674579ac2e014649bf5897f10147e5d381fb306"
+},
+{
+"i": 400,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "3f25681b9cd7f1d263d03ea3267c8c77d5ad3bd4046b1fe286c9250347124d08"
+},
+{
+"i": 401,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "25ab61a6681a85ea86fce615fdd0f44fc1060ac8b403ca7d8b94ac4b7320300e"
+},
+{
+"i": 402,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "d770615b9db80f35cb184a3c6b787afd12d51d87d99979ecd2a1d415dea89af3"
+},
+{
+"i": 403,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "b9e98068b725399085eeafac94992be584b4e15ba162e99572dcd5f7cf5c02b4"
+},
+{
+"i": 404,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "1a16f7a871ab371353abbd0020a597aead0b010a4898b4d6f59546b8907c6de4"
+},
+{
+"i": 405,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "2e86aad033ee0f3034b57d56a9b28ad5a2e0f42343374da3e61db251aec3d813"
+},
+{
+"i": 406,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "51cf8e795aadc73747912f768ca55b07c0caa634cb6589c48777cf753efe22aa"
+},
+{
+"i": 407,
+"method": "POST",
+"path": "/api/nlp/code-mixing",
+"sha256": "d722935c74f3e6547af9845a53d39e3261339f98ae53d7e370468457f4adc3d8"
+},
+{
+"i": 408,
+"method": "POST",
+"path": "/api/nlp/romanized/normalize",
+"sha256": "a822eacf5aa9645ab59780ce9a8e7964aaaf8d4364b0624f1bdbdb9b03e16853"
+},
+{
+"i": 409,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "87f81c1626f483f9b7f08fa90f34cb4c87c9f32065d4ea3dd21b811b5ed283e0"
+},
+{
+"i": 410,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "8fcc2e86b583259aa549c569d6e3f90f24a55123956be4c8690fae84f8354bb6"
+},
+{
+"i": 411,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "6864528a0233883a3925db39bfcc082f364d99a295e30d85efad34eeeeec5c5c"
+},
+{
+"i": 412,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "6f7bf842798ffdc99e070719d8ae906daa59bb7aaac02b6d15e0b810dc0cbd7a"
+},
+{
+"i": 413,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "ad29b948994eb5d0796ce3a26852e371470958aef36b5ad143b9f36c6256707f"
+},
+{
+"i": 414,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "68adc9a98f77722809db68f24bc1197ac6631f683273ee5337131190de9a408c"
+},
+{
+"i": 415,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "a6e7929922874d2514ece129692d9b1d6edcb5c11d171ea765a94f13fc9250c4"
+},
+{
+"i": 416,
+"method": "POST",
+"path": "/api/nlp/compare",
+"sha256": "15619eaddbff5e7c9a60c6225302efd6bfee8df98ade6424c92556e1331c1c7c"
+},
+{
+"i": 417,
+"method": "POST",
+"path": "/api/nlp/analyze",
+"sha256": "5ee825bcae010c3451a4bc305f52c0601031538f331556813e3c0e42c5de1296"
+},
+{
+"i": 418,
+"method": "POST",
+"path": "/api/nlp/transliterate",
+"sha256": "c11f531fc65b16040236917cabf4302de662e8ef184c4985a5d2d8fb1aa09aaf"
+},
+{
+"i": 419,
+"method": "POST",
+"path": "/api/nlp/transliterate",
+"sha256": "b0b81fcf3ba503b5dbf528a91f4d767efacb9988faad63e08c40a3c73efa521d"
+},
+{
+"i": 420,
+"method": "POST",
+"path": "/api/nlp/transliterate",
+"sha256": "d6be26c2170d6c4c373c72bc0aa00d94f27757581514b1d58006a0b46cbffe6e"
+},
+{
+"i": 421,
+"method": "POST",
+"path": "/api/nlp/transliterate",
+"sha256": "2deb27555a067839e8f9ad55d92796c6e19a0bd72fabb9dda90759136d214ac1"
+},
+{
+"i": 422,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "c62cf35154f47fe2da3e918e4be58b25d26ca88f276ee6dc7fd5720223a67c8f"
+},
+{
+"i": 423,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "f0346056f54553957de8fb21bd47a7290d82ba3907dbc483de3edf3a57e48c8d"
+},
+{
+"i": 424,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "3e76fb5f89aa38bb3c7f96615974c42e28138f48a6e23feb0b23f24767bf8180"
+},
+{
+"i": 425,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "7dcbee6851c37f83b885002b73470c652460f48c4f1665d3e72c26cd060fc591"
+},
+{
+"i": 426,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "c74af8955cce6d51a94c9e0b8140a898ac2b2ed463e422069c3fd4aceab09c8d"
+},
+{
+"i": 427,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "456d9ec97440bbf84889d6e1575d94ede06022a42ec30a3674441ecd2a40088d"
+},
+{
+"i": 428,
+"method": "POST",
+"path": "/api/nlp/topics",
+"sha256": "4e5ffd2a1c6b351d9efe191caeaf82e0d67b990fdbaa940a93c51a1a3411f464"
+},
+{
+"i": 429,
+"method": "POST",
+"path": "/api/nlp/topics",
+"sha256": "cf2a3a3a6d5f98419ef618279514b383f8d281773e785713e45e95506936bee3"
+},
+{
+"i": 430,
+"method": "POST",
+"path": "/api/nlp/topics",
+"sha256": "8467256ee6e630e1ffb8733fd0779ca73d40da4d57626c2444f868494dffada8"
+},
+{
+"i": 431,
+"method": "POST",
+"path": "/api/nlp/similarity",
+"sha256": "715c1dba3083f07b1cc1fafd7faa642ecb033289e75be33981c491608eff9220"
+},
+{
+"i": 432,
+"method": "POST",
+"path": "/api/nlp/similarity",
+"sha256": "1dc6c93b6aabc9ab60d7e6b0b43737d2a3b756a264c37b71d1e18a19e0f5bf6a"
+},
+{
+"i": 433,
+"method": "POST",
+"path": "/api/nlp/summarize",
+"sha256": "06910b7b9da68a7f1fffe6b43bb8cf3eb47dfbbf0f740162a5f9491722dfc7ca"
+},
+{
+"i": 434,
+"method": "POST",
+"path": "/api/nlp/summarize",
+"sha256": "071ff6258265ae2cf1e0b58049859ca7602beed0359374d8ec7906c9bef2ed40"
+},
+{
+"i": 435,
+"method": "GET",
+"path": "/api/nlp/models",
+"sha256": "69ac2a89359691d670ccb0a573abda85f6364e2da6ce0cc3a941f034f40ff26f"
+},
+{
+"i": 436,
+"method": "GET",
+"path": "/api/nlp/results",
+"sha256": "3e14bd3280d959689571c182d12b7daed68682d032cf127153a3b63c5ff5ec62"
+},
+{
+"i": 437,
+"method": "GET",
+"path": "/api/nlp/datasets",
+"sha256": "32da85f075d9498c0fb2039f776d4f0a141e2c6b589b0c2b5e6ead7d217ebcb0"
+},
+{
+"i": 438,
+"method": "GET",
+"path": "/api/nlp/lid/v2/info",
+"sha256": "88ee3083bdb0495431bc2a605a0a57af2acf964fd1b8f28090c5d896437ac3fc"
+},
+{
+"i": 439,
+"method": "GET",
+"path": "/api/nlp/registry",
+"sha256": "0edf1b6ea6c6661f81af61ab262b3b5cc264ec7e4330ac5eb27abb0ef37cb2c9"
+},
+{
+"i": 440,
+"method": "GET",
+"path": "/api/nlp/modules",
+"sha256": "a7aff3523493a4bb295d05af4fa48824d6f38e1ee2c287df50ae170f1624e77a"
+},
+{
+"i": 441,
+"method": "GET",
+"path": "/api/nlp/benchmarks/lid",
+"sha256": "44eeff8c386f0e0eaf86a09d4f23198282276fa730314bd54bfb0c82779b5dc2"
+},
+{
+"i": 442,
+"method": "GET",
+"path": "/api/nlp/research/v2",
+"sha256": "92ef07674ecea46fd3840238a3a35d0e8033403bbf47e511e85527bf06648d67"
+},
+{
+"i": 443,
+"method": "GET",
+"path": "/api/nlp/datasets/inventory",
+"sha256": "c794a4a18d3fa91a27b706f5853c19711265fda4002b671eaaf0d507164adb7e"
+},
+{
+"i": 444,
+"method": "GET",
+"path": "/api/nlp/experiments",
+"sha256": "e6241249d436a07517f999e736a698a3e2cf16fb93a72521196282ee305f5d1c"
+},
+{
+"i": 445,
+"method": "GET",
+"path": "/api/nlp/models/kn_logreg/features?n=10",
+"sha256": "d3c3419a7e40ce1d547bab220a024363a5d205ceb0f296f4432fd3b419858303"
+},
+{
+"i": 446,
+"method": "GET",
+"path": "/api/nlp/models/kn_linear_svm/features?n=10",
+"sha256": "b459fd71b83baac8704d7f85469db3b704eacb5e230bca2e40ac612288470e61"
+},
+{
+"i": 447,
+"method": "GET",
+"path": "/api/nlp/models/ta_logreg/features?n=10",
+"sha256": "6e987ff4dd20d39d95c460ff3a532e5849e1eefadbe015fbc563dde17eb7c66a"
+},
+{
+"i": 448,
+"method": "GET",
+"path": "/api/nlp/models/ta_linear_svm/features?n=10",
+"sha256": "da33b62dca3130890fde9ffa12f98f617ab906162132e2ec9cb868bc6c7740b0"
+},
+{
+"i": 449,
+"method": "GET",
+"path": "/api/nlp/models/ml_logreg/features?n=10",
+"sha256": "3b8ddeb0e4c9af9be43787a5fe4786eb7923942f73a283d6ca017c3d2b8869ae"
+},
+{
+"i": 450,
+"method": "GET",
+"path": "/api/nlp/models/ml_linear_svm/features?n=10",
+"sha256": "6cc69cbd5f14bca5bbb556b1d217cee65a777af5f952267a67eeaef4449d952a"
+},
+{
+"i": 451,
+"method": "GET",
+"path": "/api/nlp/models/xx_logreg/features",
+"sha256": "0937b210d1ff839004eaa161de655f71d13ddfecec8bd7e7dbbfadf422af31bf"
+},
+{
+"i": 452,
+"method": "GET",
+"path": "/api/nlp/datasets/samples?lang=kn&label=negative&limit=5",
+"sha256": "8bfe06062851bce73dbb68543327906c1b3492e04038074b1deb172a002d00df"
+},
+{
+"i": 453,
+"method": "GET",
+"path": "/api/nlp/datasets/samples?lang=ta&text_type=native&split=test&limit=3",
+"sha256": "4532a23a8172afaeb68d7ae36010ba47e6aa1d7981c3c09c5369cf70db8de4bb"
+},
+{
+"i": 454,
+"method": "GET",
+"path": "/api/nlp/datasets/samples?q=super&limit=4&offset=2",
+"sha256": "5e2cae35b858602211e1733ea11b9d5403752777fefb22690ff7390e4a4123da"
+},
+{
+"i": 455,
+"method": "GET",
+"path": "/api/nlp/datasets/samples?lang=ml&label=neutral&limit=2",
+"sha256": "504891bf6f0b68290296e69cdda77107cdfdf3355398f62187d4a81051450df9"
+},
+{
+"i": 456,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "02e327028bf4cc1191987e0175cc84d7838cdefe1d608fa9193b0db3d8c76516"
+},
+{
+"i": 457,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "d2d441f7ff2c7dc8da5dae083dbb53247f834e273b9dca3b8f6ad02e97647741"
+},
+{
+"i": 458,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "18c5ed7acbd1e310bd24cf15e66fe421b899f7a1a0a4aaf32e995f9fab1e644e"
+},
+{
+"i": 459,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "bc0a5d5128140967953bdaf018a8af4838799a49a74e757fb3060a8b8570f4b9"
+},
+{
+"i": 460,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "8ee19ac6e6d10343f1c72fc29e5cec3cf046e0b52d62cdcf972bdcd8c73991fc"
+},
+{
+"i": 461,
+"method": "POST",
+"path": "/api/nlp/sentiment",
+"sha256": "55d26660c0593b44ed98f9ac9736f513bace1c591240beaeff883aa69dea8efb"
+},
+{
+"i": 462,
+"method": "POST",
+"path": "/api/nlp/language-identification",
+"sha256": "746b57bbf46102b1678dac8df4accc9e72d34e56f6a6c88833349bb4e56d07ef"
+},
+{
+"i": 463,
+"method": "POST",
+"path": "/api/nlp/transliterate",
+"sha256": "2cac3262bbf5cfe882c1a5c0257a15244dccb9f4ee14d0984b8958d743c02876"
+},
+{
+"i": 464,
+"method": "POST",
+"path": "/api/nlp/keywords",
+"sha256": "96e1c2764b18b7576ccf93dd0d834406a7ea40814056fbec744ad4b395e8378c"
+},
+{
+"i": 465,
+"method": "POST",
+"path": "/api/nlp/topics",
+"sha256": "e75c24fa84e3935d15e6efe2ea6a0a61ea7a73eb3422a7ccb0c901352c390dec"
+},
+{
+"i": 466,
+"method": "POST",
+"path": "/api/nlp/similarity",
+"sha256": "7bad8e792d36cc0e5b528bd93bb96af62a5b78beeccad75b564c4ed938b5d18f"
+},
+{
+"i": 467,
+"method": "POST",
+"path": "/api/nlp/summarize",
+"sha256": "06e53f925aa15f28af87e857656ade0efbe0bb8ae4a2f7f621447c92743419ca"
+},
+{
+"i": 468,
+"method": "GET",
+"path": "/api/nlp/inference-log?n=0",
+"sha256": "73f8cde54c92709a422d43dcdf2fa014f93a3ab9ec048d49c03b0b4ed4a4d78d"
+},
+{
+"i": 469,
+"method": "POST",
+"path": "/api/companion/chat",
+"sha256": "2f6563d2a91048751e49f1783bf9a97fdae2d8a459c6d32140b99b3bb5e95f6b"
+},
+{
+"i": 470,
+"method": "GET",
+"path": "/api/does-not-exist",
+"sha256": "2f6563d2a91048751e49f1783bf9a97fdae2d8a459c6d32140b99b3bb5e95f6b"
+}
+]
+}

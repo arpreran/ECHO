@@ -1,0 +1,41 @@
+{
+ "requests": 471,
+ "identical": 469,
+ "different": 2,
+ "diffs": [
+  {
+   "i": 0,
+   "method": "GET",
+   "path": "/api/health",
+   "body": null,
+   "status": [
+    200,
+    200
+   ],
+   "difference": {
+    "added_keys": [],
+    "removed_keys": [],
+    "changed_keys": [
+     "nlp_lab"
+    ]
+   }
+  },
+  {
+   "i": 1,
+   "method": "GET",
+   "path": "/api/nlp/status",
+   "body": null,
+   "status": [
+    200,
+    200
+   ],
+   "difference": {
+    "added_keys": [
+     "sentiment_v2_models"
+    ],
+    "removed_keys": [],
+    "changed_keys": []
+   }
+  }
+ ]
+}

@@ -151,6 +151,8 @@ await check('detector: type, run, result, token inspector, tabs', async () => {
   await b.goto(B + '/lab/language')
   await type('textarea', 'Naanu office ge hogbeku but meeting ide')
   await click('Detect language'); await b.settle()
+  // wait for the token strip (a cold server can answer after settle() returns); a wrong result still fails below
+  await b.waitFor(`[...document.querySelectorAll('button[aria-pressed]')].some(b => b.textContent === 'meeting')`, 20000)
   const dom = await ev(`[...document.querySelectorAll('.eyebrow')].find(e=>e.textContent==='Dominant language')?.parentElement.innerText`)
   const tokens = await ev(`document.querySelectorAll('button[aria-pressed]').length`)
   await ev(`[...document.querySelectorAll('button[aria-pressed]')].find(b => b.textContent === 'meeting').click()`); await sleep(200)
@@ -167,6 +169,7 @@ await check('detector: samples dropdown, Clear disables run, Ctrl+Enter runs', a
   await type('textarea', 'Nenu intiki velthunnanu')
   await ev(`document.querySelector('textarea').dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', ctrlKey:true, bubbles:true}))`)
   await b.settle()
+  await b.waitFor(`/Telugu/.test([...document.querySelectorAll('.eyebrow')].find(e=>e.textContent==='Dominant language')?.parentElement.innerText ?? '')`, 20000)
   const res = await ev(`[...document.querySelectorAll('.eyebrow')].find(e=>e.textContent==='Dominant language')?.parentElement.innerText`)
   return { pass: v.length > 0 && disabled && /Telugu/.test(res ?? ''), sample: v, afterCtrlEnter: res?.replace(/\n/g, ' ') }
 })

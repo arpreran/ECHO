@@ -1,13 +1,13 @@
-== backend pytest (v1 + v2): 89/89 exit 0
-........................................................................ [ 80%]
-.................                                                        [100%]
+== backend pytest (v1 + v2): 104/104 exit 0
+........................................................................ [ 69%]
+................................                                         [100%]
 ============================== warnings summary ===============================
 ..\..\..\ECHO\.venv\Lib\site-packages\fastapi\testclient.py:1
   E:\ECHO\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-89 passed, 1 warning in 48.55s
+104 passed, 1 warning in 67.02s (0:01:07)
 
 
 == review tool (5 suites): 115/115 exit 0
@@ -25,7 +25,7 @@ PASS after reload: progress restored (1/100)
 PASS progress file has kn2a-001 = neutral
 PASS no console errors  [[],[]]
 14/14 passed
-== dev_api suite  (server http://127.0.0.1:50561, review dir E:\claude_tmp\kn_review_dev_api_o_ixx709)
+== dev_api suite  (server http://127.0.0.1:57142, review dir E:\claude_tmp\kn_review_dev_api_tko2q4th)
 PASS data loads (with a query string)  184 rows
 PASS source checksum OK against the task file
 PASS task name reported
@@ -35,7 +35,7 @@ PASS save progress (same origin)
 PASS progress written to the task's review dir
 PASS foreign origin still rejected
 PASS ids from another dataset rejected
-PASS export ok, named after the task  kn_sentiment_dev_v0.1_REVIEWED_20261202-222505_1of184.csv
+PASS export ok, named after the task  kn_sentiment_dev_v0.1_REVIEWED_20261202-225525_1of184.csv
 PASS export columns = source columns + verified_label/verifier_notes  ['id', 'source', 'category', 'proposed_label', 'acceptable_alternative', 'tags', 'script', 'n_words', 'length_bucket', 'text', 'gloss_en', 'verified_label', 'verifier_notes']
 PASS export keeps every source value
 PASS export carries the label and notes
@@ -62,8 +62,8 @@ PASS C: incomplete export refused
 
  Test Files  2 passed (2)
       Tests  7 passed (7)
-   Start at  22:25:06
-   Duration  188ms (import 67%, transform 19%, tests 7%, worker 7%)
+   Start at  22:55:26
+   Duration  184ms (import 66%, transform 18%, tests 8%, worker 7%)
 
 
 
@@ -95,6 +95,20 @@ PASS phone width: no horizontal page overflow
 PASS no console errors or exceptions  []
 PASS no failed API responses  []
 26/26 passed  (screenshots: E:\ECHO-research\kn-sentiment-v2\deliverables\screenshots)
+
+
+== browser: platform additions (native-script refinement): 10/10 exit 0
+PASS research toggle present and off by default
+PASS default: no refinement panel (unchanged behaviour)
+PASS toggle on
+PASS refinement shows Marathi  Marathi predicted Hindi 2.1% Marathi 97.9% Threshold 0.500  Held-out test senten
+PASS refinement shows Hindi  Hindi predicted Hindi 97.5% Marathi 2.5% Threshold 0.500  Held-out test sentence
+PASS refinement shows Sindhi  Sindhi predicted Urdu 0.1% Sindhi 99.9% Threshold 0.576  Held-out test sentences
+PASS refinement shows Urdu  Urdu predicted Urdu 100.0% Sindhi 0.0% Threshold 0.576  Held-out test sentences:
+PASS other native scripts: refinement says not needed
+PASS no console errors or exceptions  []
+PASS no failed API responses  []
+10/10 passed
 
 
 == browser: full-app regression audit (ui_audit): 82/82 exit 0

@@ -1,0 +1,97 @@
+{
+ "artifacts": {
+  "n": 20,
+  "all_exist": true,
+  "all_sha_match": true,
+  "problems": []
+ },
+ "service_uses_registry_artifacts": {
+  "lid-v1.1": true,
+  "lid-v2.0": true,
+  "sentiment-kn_logreg": true,
+  "sentiment-kn_linear_svm": true,
+  "sentiment-ta_logreg": true,
+  "sentiment-ta_linear_svm": true,
+  "sentiment-ml_logreg": true,
+  "sentiment-ml_linear_svm": true,
+  "translit-kn-v1": true,
+  "translit-ta-v1": true,
+  "translit-ml-v1": true,
+  "translit-te-v1": true
+ },
+ "registry_models_not_served": [
+  "lid-v1.0"
+ ],
+ "label_space": {
+  "lid_v2_sentence_classes": true,
+  "lid_v2_word_classes": true,
+  "sentiment_classes": [
+   "negative",
+   "neutral",
+   "positive"
+  ]
+ },
+ "reproduce_stored_predictions": {
+  "n": 3000,
+  "same_label": 3000,
+  "same_abstention": 3000
+ },
+ "metric_recomputation": {
+  "all": {
+   "recomputed": {
+    "n": 129548,
+    "accuracy": 0.9816,
+    "macro_f1": 0.9655,
+    "weighted_f1": 0.9818
+   },
+   "report": {
+    "n": 129548,
+    "accuracy": 0.9816,
+    "macro_f1": 0.9655,
+    "weighted_f1": 0.9818
+   },
+   "match": true
+  },
+  "romanized_clean": {
+   "recomputed": {
+    "n": 66264,
+    "accuracy": 0.9767,
+    "macro_f1": 0.9638,
+    "weighted_f1": 0.9767
+   },
+   "report": {
+    "n": 66264,
+    "accuracy": 0.9767,
+    "macro_f1": 0.9638,
+    "weighted_f1": 0.9768
+   },
+   "match": true
+  },
+  "romanized_short_1to3_clean": {
+   "recomputed": {
+    "n": 6245,
+    "accuracy": 0.8668,
+    "macro_f1": 0.8148,
+    "weighted_f1": 0.8639
+   },
+   "report": {
+    "n": 6245,
+    "accuracy": 0.8668,
+    "macro_f1": 0.8148,
+    "weighted_f1": 0.8639
+   },
+   "match": true
+  }
+ },
+ "integrity": {
+  "train_test_overlap": 0,
+  "train_val_overlap": 0,
+  "val_test_overlap": 0,
+  "train_windows_equal_to_test_sentence": 0,
+  "train_windows_equal_to_val_sentence": 0,
+  "lexicon_words_equal_to_test_sentence": 0,
+  "training_texts_equal_to_test_sentence": 2,
+  "test_sentences_seen_by_v1": 0,
+  "within_test_duplicate_keys": 0
+ }
+}

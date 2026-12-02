@@ -30,6 +30,11 @@ class VersionedTextIn(TextIn):
     token_tagger: Literal["v1.1", "v2.0"] = "v1.1"
 
 
+class LIDIn(VersionedTextIn):
+    # research, opt-in: adds `native_script_refinement` (Hindi vs Marathi, Urdu vs Sindhi in native script)
+    native_refine: bool = False
+
+
 class SentimentIn(TextIn):
     model: Literal["logreg", "linear_svm"] = "logreg"
     language: Literal["auto", "kn", "ta", "ml"] = "auto"
@@ -105,9 +110,9 @@ def status(request: Request):
 
 
 @router.post("/language-identification")
-def language_identification(body: VersionedTextIn, request: Request):
+def language_identification(body: LIDIn, request: Request):
     return timed(request, f"lid-{body.version}", nlp(request).language_identification, body.text, body.version,
-                 body.token_tagger)
+                 body.token_tagger, body.native_refine)
 
 
 @router.post("/code-mixing")

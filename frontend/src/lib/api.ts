@@ -206,6 +206,13 @@ export interface V2Token {
   word_model_probabilities?: Record<string, number>
 }
 export interface V2Explanation { target_class: string; raw_score: number; bias: number; score_type: string; features: { feature: string; contribution: number }[]; method: string }
+// research, opt-in (native_refine: true): Hindi vs Marathi in Devanagari, Urdu vs Sindhi in Arabic script
+export interface NativeRefinement {
+  applies: boolean; script: string | null; reason?: string; label?: string; best_guess?: string; label_name?: string
+  status?: 'predicted' | 'uncertain'; probabilities?: Record<string, number>; probability_type?: string; threshold?: number
+  short_input?: boolean; model_version?: string; licence_note?: string; note?: string
+  evaluation?: Record<string, { n: number; accuracy: number; coverage_at_tau: number; selective_accuracy: number | null }>
+}
 export interface LIDv2Result {
   model_version: string
   label: string; label_name: string; forced_label: string | null; forced_label_name: string | null
@@ -293,7 +300,8 @@ export interface RoutingComparison {
 }
 
 export const api2 = {
-  lid: (text: string, token_tagger: TokenTagger = 'v1.1') => post<LIDv2Result>('/api/nlp/language-identification', { text, version: 'v2', token_tagger }),
+  lid: (text: string, token_tagger: TokenTagger = 'v1.1', native_refine = false) =>
+    post<LIDv2Result & { native_script_refinement?: NativeRefinement }>('/api/nlp/language-identification', native_refine ? { text, version: 'v2', token_tagger, native_refine } : { text, version: 'v2', token_tagger }),
   codeMixing: (text: string, token_tagger: TokenTagger = 'v1.1') => post<CodeMixV2Result>('/api/nlp/code-mixing', { text, version: 'v2', token_tagger }),
   romanized: (text: string) => post<RomanizedResult>('/api/nlp/romanized/normalize', { text }),
   transliterate: (text: string, language: 'kn' | 'ta' | 'ml' | 'te', k = 5) => post<TranslitResult>('/api/nlp/transliterate', { text, language, k }),

@@ -1,0 +1,201 @@
+{
+ "version": "native-script-refine-v1",
+ "seed": 42,
+ "target_val_error": 0.05,
+ "models": {
+  "deva": {
+   "classes": [
+    "hi",
+    "mr"
+   ],
+   "C": 1.0,
+   "val_macro_f1": 0.9722,
+   "temperature": 0.6085,
+   "tau": 0.5001,
+   "tau_short_le3_words": 0.7576,
+   "n_train": 58961,
+   "n_val": 1012,
+   "leakage_removed": {
+    "hi/val": 10,
+    "hi/test": 99,
+    "hi/test_words": 350,
+    "mr/val": 17,
+    "mr/test": 124,
+    "mr/test_words": 391
+   },
+   "test": {
+    "test_sentences": {
+     "n": 9777,
+     "accuracy": 0.9673,
+     "macro_f1": 0.9673,
+     "confusion_matrix": {
+      "labels": [
+       "hi",
+       "mr"
+      ],
+      "rows_true_cols_pred": [
+       [
+        4819,
+        82
+       ],
+       [
+        238,
+        4638
+       ]
+      ]
+     },
+     "coverage_at_tau": 0.9546,
+     "selective_accuracy": 0.9839
+    },
+    "test_windows_1to3_words": {
+     "n": 4000,
+     "accuracy": 0.8708,
+     "macro_f1": 0.8705,
+     "confusion_matrix": {
+      "labels": [
+       "hi",
+       "mr"
+      ],
+      "rows_true_cols_pred": [
+       [
+        1832,
+        168
+       ],
+       [
+        349,
+        1651
+       ]
+      ]
+     },
+     "coverage_at_tau": 0.7228,
+     "selective_accuracy": 0.9561
+    },
+    "test_lexicon_words": {
+     "n": 4259,
+     "accuracy": 0.8422,
+     "macro_f1": 0.8418,
+     "confusion_matrix": {
+      "labels": [
+       "hi",
+       "mr"
+      ],
+      "rows_true_cols_pred": [
+       [
+        1899,
+        251
+       ],
+       [
+        421,
+        1688
+       ]
+      ]
+     },
+     "coverage_at_tau": 0.7067,
+     "selective_accuracy": 0.9252
+    }
+   },
+   "artifact": {
+    "path": "models/native_script/v1/deva.joblib",
+    "sha256": "9430fe5b0bdef1b8c42a4d0acff7ab87aba9ae0d88427d5cbe7ffd4b9be0218a"
+   }
+  },
+  "arab": {
+   "classes": [
+    "ur",
+    "sd"
+   ],
+   "C": 0.3,
+   "val_macro_f1": 0.996,
+   "temperature": 0.3539,
+   "tau": 0.5761,
+   "tau_short_le3_words": 0.5505,
+   "n_train": 48864,
+   "n_val": 1004,
+   "leakage_removed": {
+    "ur/val": 7,
+    "ur/test": 158,
+    "ur/test_words": 155,
+    "sd/val": 3,
+    "sd/test": 39,
+    "sd/test_words": 315
+   },
+   "test": {
+    "test_sentences": {
+     "n": 9683,
+     "accuracy": 0.9948,
+     "macro_f1": 0.9948,
+     "confusion_matrix": {
+      "labels": [
+       "ur",
+       "sd"
+      ],
+      "rows_true_cols_pred": [
+       [
+        4710,
+        12
+       ],
+       [
+        38,
+        4923
+       ]
+      ]
+     },
+     "coverage_at_tau": 0.9995,
+     "selective_accuracy": 0.9951
+    },
+    "test_windows_1to3_words": {
+     "n": 4000,
+     "accuracy": 0.94,
+     "macro_f1": 0.9399,
+     "confusion_matrix": {
+      "labels": [
+       "ur",
+       "sd"
+      ],
+      "rows_true_cols_pred": [
+       [
+        1952,
+        48
+       ],
+       [
+        192,
+        1808
+       ]
+      ]
+     },
+     "coverage_at_tau": 0.9842,
+     "selective_accuracy": 0.9469
+    },
+    "test_lexicon_words": {
+     "n": 4530,
+     "accuracy": 0.9433,
+     "macro_f1": 0.9431,
+     "confusion_matrix": {
+      "labels": [
+       "ur",
+       "sd"
+      ],
+      "rows_true_cols_pred": [
+       [
+        2256,
+        89
+       ],
+       [
+        168,
+        2017
+       ]
+      ]
+     },
+     "coverage_at_tau": 0.9892,
+     "selective_accuracy": 0.9476
+    }
+   },
+   "artifact": {
+    "path": "models/native_script/v1/arab.joblib",
+    "sha256": "c7d66283fd62bc60c37cc0ff0a6de8968d6509e2c031d16a0a514ee37dd20f73"
+   }
+  }
+ },
+ "protocol_note": "The short-input threshold (tau_short, fitted on validation windows) was added after a first test readout that used only the sentence threshold; that readout had the same accuracies (thresholds do not change labels) with ~100% coverage on short inputs. Model, C and temperature were not changed.",
+ "seconds": 23.0
+}

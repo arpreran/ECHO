@@ -1,0 +1,365 @@
+{
+ "status_endpoint": {
+  "sentiment_models": [
+   "kn_logreg",
+   "kn_linear_svm",
+   "ta_logreg",
+   "ta_linear_svm",
+   "ml_logreg",
+   "ml_linear_svm"
+  ],
+  "transliteration_languages": [
+   "kn",
+   "ta",
+   "ml",
+   "te"
+  ]
+ },
+ "stopword_languages": [
+  "kn",
+  "ml",
+  "ta",
+  "te",
+  "en"
+ ],
+ "lid_v2_label_space": [
+  "en",
+  "kn",
+  "ta",
+  "ml",
+  "te",
+  "other_indic"
+ ],
+ "native_script_rule": "backend/nlp_lab/script.py NATIVE_SCRIPT_LANG (Devanagari->hi, Arabic->ur)",
+ "rows": {
+  "kn": {
+   "name": "Kannada",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "kn": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.98,
+   "romanized_v1_top_predictions": {
+    "kn_rom": 196,
+    "en": 2,
+    "gu_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 0.985,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.925,
+   "heldout_sentence_f1_v1": 0.937,
+   "heldout_word_f1_v1": 0.707,
+   "transliteration_top1": 0.5284,
+   "sentiment": true,
+   "sentiment_test_macro_f1_lr_svm": [
+    0.6801,
+    0.6925
+   ],
+   "stopwords": true
+  },
+  "ta": {
+   "name": "Tamil",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "ta": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.98,
+   "romanized_v1_top_predictions": {
+    "ta_rom": 196,
+    "te_rom": 2,
+    "ml_rom": 2
+   },
+   "romanized_v2_accuracy_forced": 0.99,
+   "romanized_v2_abstained": 0.015,
+   "romanized_token_tag_accuracy_v1": 0.912,
+   "heldout_sentence_f1_v1": 0.954,
+   "heldout_word_f1_v1": 0.745,
+   "transliteration_top1": 0.4963,
+   "sentiment": true,
+   "sentiment_test_macro_f1_lr_svm": [
+    0.6145,
+    0.6151
+   ],
+   "stopwords": true
+  },
+  "ml": {
+   "name": "Malayalam",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "ml": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.98,
+   "romanized_v1_top_predictions": {
+    "ml_rom": 196,
+    "ta_rom": 1,
+    "gu_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 1.0,
+   "romanized_v2_abstained": 0.01,
+   "romanized_token_tag_accuracy_v1": 0.876,
+   "heldout_sentence_f1_v1": 0.936,
+   "heldout_word_f1_v1": 0.662,
+   "transliteration_top1": 0.3816,
+   "sentiment": true,
+   "sentiment_test_macro_f1_lr_svm": [
+    0.7719,
+    0.7575
+   ],
+   "stopwords": true
+  },
+  "te": {
+   "name": "Telugu",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "te": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.98,
+   "romanized_v1_top_predictions": {
+    "te_rom": 196,
+    "gu_rom": 1,
+    "en": 1
+   },
+   "romanized_v2_accuracy_forced": 0.965,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.89,
+   "heldout_sentence_f1_v1": 0.91,
+   "heldout_word_f1_v1": 0.639,
+   "transliteration_top1": 0.5283,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": true
+  },
+  "hi": {
+   "name": "Hindi",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "hi": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.935,
+   "romanized_v1_top_predictions": {
+    "hi_rom": 187,
+    "ur_rom": 7,
+    "mr_rom": 4
+   },
+   "romanized_v2_accuracy_forced": 0.995,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.809,
+   "heldout_sentence_f1_v1": 0.906,
+   "heldout_word_f1_v1": 0.332,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "mr": {
+   "name": "Marathi",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 0.0,
+   "native_v1_top_predictions": {
+    "hi": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.97,
+   "romanized_v1_top_predictions": {
+    "mr_rom": 194,
+    "hi_rom": 3,
+    "gu_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 1.0,
+   "romanized_v2_abstained": 0.005,
+   "romanized_token_tag_accuracy_v1": 0.897,
+   "heldout_sentence_f1_v1": 0.902,
+   "heldout_word_f1_v1": 0.521,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "bn": {
+   "name": "Bengali",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "bn": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.995,
+   "romanized_v1_top_predictions": {
+    "bn_rom": 199,
+    "ur_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 0.995,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.845,
+   "heldout_sentence_f1_v1": 0.942,
+   "heldout_word_f1_v1": 0.584,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "gu": {
+   "name": "Gujarati",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "gu": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.94,
+   "romanized_v1_top_predictions": {
+    "gu_rom": 188,
+    "hi_rom": 4,
+    "te_rom": 3
+   },
+   "romanized_v2_accuracy_forced": 0.995,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.896,
+   "heldout_sentence_f1_v1": 0.949,
+   "heldout_word_f1_v1": 0.581,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "pa": {
+   "name": "Punjabi",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "pa": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.975,
+   "romanized_v1_top_predictions": {
+    "pa_rom": 195,
+    "ta_rom": 1,
+    "gu_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 0.99,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.798,
+   "heldout_sentence_f1_v1": 0.946,
+   "heldout_word_f1_v1": 0.36,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "ur": {
+   "name": "Urdu",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "ur": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 1.0,
+   "romanized_v1_accuracy": 0.98,
+   "romanized_v1_top_predictions": {
+    "ur_rom": 196,
+    "gu_rom": 1,
+    "sd_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 0.985,
+   "romanized_v2_abstained": 0.005,
+   "romanized_token_tag_accuracy_v1": 0.802,
+   "heldout_sentence_f1_v1": 0.906,
+   "heldout_word_f1_v1": 0.35,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "sd": {
+   "name": "Sindhi",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 0.0,
+   "native_v1_top_predictions": {
+    "ur": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 1.0,
+   "romanized_v1_accuracy": 0.97,
+   "romanized_v1_top_predictions": {
+    "sd_rom": 194,
+    "ur_rom": 5,
+    "hi_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 1.0,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.893,
+   "heldout_sentence_f1_v1": 0.965,
+   "heldout_word_f1_v1": 0.523,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "si": {
+   "name": "Sinhala",
+   "n_native": 200,
+   "n_romanized": 200,
+   "native_v1_accuracy": 1.0,
+   "native_v1_top_predictions": {
+    "si": 200
+   },
+   "native_v2_accuracy_forced": 1.0,
+   "native_v2_abstained": 0.0,
+   "romanized_v1_accuracy": 0.99,
+   "romanized_v1_top_predictions": {
+    "si_rom": 198,
+    "te_rom": 1,
+    "pa_rom": 1
+   },
+   "romanized_v2_accuracy_forced": 1.0,
+   "romanized_v2_abstained": 0.0,
+   "romanized_token_tag_accuracy_v1": 0.97,
+   "heldout_sentence_f1_v1": 0.97,
+   "heldout_word_f1_v1": 0.656,
+   "transliteration_top1": null,
+   "sentiment": false,
+   "sentiment_test_macro_f1_lr_svm": null,
+   "stopwords": false
+  },
+  "en": {
+   "name": "English",
+   "heldout_sentence_f1_v1": 0.968,
+   "heldout_word_f1_v1": 0.703,
+   "note": "Latin script; Tatoeba test split (3,000) in the stored report; no live readout here",
+   "stopwords": true,
+   "sentiment": false,
+   "transliteration_top1": null
+  }
+ }
+}

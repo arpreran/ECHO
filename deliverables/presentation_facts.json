@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-02T22:26:53",
+ "generated": "2026-12-02T22:57:42",
  "base_url": "http://127.0.0.1:8010",
- "tests_passed": 326,
- "tests_total": 326,
+ "tests_passed": 351,
+ "tests_total": 351,
  "suites": [
   {
    "name": "backend pytest (v1 + v2)",
-   "passed": 89,
-   "total": 89,
+   "passed": 104,
+   "total": 104,
    "exit_code": 0,
    "ok": true
   },
@@ -36,6 +36,13 @@
    "name": "browser: Sentiment v2 + v1 default",
    "passed": 26,
    "total": 26,
+   "exit_code": 0,
+   "ok": true
+  },
+  {
+   "name": "browser: platform additions (native-script refinement)",
+   "passed": 10,
+   "total": 10,
    "exit_code": 0,
    "ok": true
   },

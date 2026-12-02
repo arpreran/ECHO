@@ -15,6 +15,7 @@ from .normalize import FOLD_RULES_DOC
 from .paths import MODELS_DIR, RESULTS_DIR
 from .sentiment import CONFIG_DESCRIPTIONS, MODEL_NAMES, views_from_tags
 from .sentiment_v2 import CLASSES4, CUE_STATUS, detect_cues, script_info
+from .native_refine import NativeRefiner
 
 SENTIMENT_LANGS = {"kn": "Kannada", "ta": "Tamil", "ml": "Malayalam"}
 KINDS = ("logreg", "linear_svm")
@@ -76,6 +77,7 @@ class NLPService:
             self.lid_v2 = LIDv2.load()
         except FileNotFoundError:
             self.errors.append("LID v2 models missing: run experiments/lid_v2/train_v2.py (final, word, tune-context)")
+        self.native_refiner = NativeRefiner.load()   # research, opt-in (native_refine=true); None if not trained
         self.inference_log: list[dict] = []   # in-memory ring buffer: endpoint, latency, status (no text)
 
     # ---------------------------------------------------------------- status
@@ -83,7 +85,8 @@ class NLPService:
         return {"lid_ready": self.lid is not None, "sentiment_models": [f"{l}_{k}" for l, k in self.models],
                 "short_text_fusion_alpha": self.lid.short_text_alpha if self.lid else None, "errors": self.errors,
                 "lid_v2_ready": self.lid_v2 is not None, "transliteration_languages": transliterate.available(),
-                "sentiment_v2_models": [f"{l}_{k}" for l, k in self.models_v2]}
+                "sentiment_v2_models": [f"{l}_{k}" for l, k in self.models_v2],
+                "native_refine_ready": self.native_refiner is not None}
 
     def log(self, endpoint: str, started: float, ok: bool = True) -> None:
         self.inference_log.append({"endpoint": endpoint, "ms": round(1000 * (time.perf_counter() - started), 2),
@@ -133,7 +136,16 @@ class NLPService:
             return v2_tokens if v2_tokens is not None else self._need_v2().tag(text)
         return self.v1_tokens_as_v2(text)
 
-    def language_identification(self, text: str, version: str = "v1", token_tagger: str = "v1.1") -> dict:
+    def language_identification(self, text: str, version: str = "v1", token_tagger: str = "v1.1",
+                                native_refine: bool = False) -> dict:
+        r = self._language_identification(text, version, token_tagger)
+        if native_refine:     # research, opt-in: separate Hindi/Marathi and Urdu/Sindhi in native script
+            if self.native_refiner is None:
+                raise NotReady("Native-script refinement models are not trained (experiments/native_script/train_native_refine.py).")
+            r = {**r, "native_script_refinement": self.native_refiner.refine(text)}
+        return r
+
+    def _language_identification(self, text: str, version: str = "v1", token_tagger: str = "v1.1") -> dict:
         if version == "v2":
             r = self._need_v2().identify(text, tokens=token_tagger == "v2.0")
             r["tokens"] = self._tokens(text, token_tagger, r.get("tokens"))

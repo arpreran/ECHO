@@ -19,7 +19,7 @@
    "detail": {
     "pass": true,
     "h1": "Research Dashboard",
-    "textLength": 6714,
+    "textLength": 6680,
     "alerts": ""
    },
    "newConsole": [],
@@ -45,7 +45,7 @@
    "detail": {
     "pass": true,
     "h1": "Language Detector",
-    "textLength": 1668,
+    "textLength": 1707,
     "alerts": ""
    },
    "newConsole": [],
@@ -450,7 +450,7 @@
    "pass": true,
    "detail": {
     "pass": true,
-    "text": "Language Intelligence\nTransliteration Studio\nSearch tools…\nCtrl\nK\nv2.0.0\nSYSTEM STATUS\nAPI\nv2.0.0 · 4 ms\nLID v2.0\nloaded\nLID v1.1\nloaded\nSentiment models\n6\nTransliteration\nkn, ta, ml, te\nStarted\n2026-"
+    "text": "Language Intelligence\nTransliteration Studio\nSearch tools…\nCtrl\nK\nv2.0.0\nSYSTEM STATUS\nAPI\nv2.0.0 · 6 ms\nLID v2.0\nloaded\nLID v1.1\nloaded\nSentiment models\n6\nTransliteration\nkn, ta, ml, te\nStarted\n2026-"
    },
    "newConsole": [],
    "newExceptions": [],

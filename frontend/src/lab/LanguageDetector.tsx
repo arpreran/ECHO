@@ -1,7 +1,7 @@
 import { Languages } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Badge, Empty, ErrorState, Panel, Segmented, Tabs, Toggle, useAsync } from '../components/ui'
-import { api, api2, type LIDResult, type LIDv2Result, type TokenTagger } from '../lib/api'
+import { api, api2, type LIDResult, type LIDv2Result, type NativeRefinement, type TokenTagger } from '../lib/api'
 import { PageHeader, Workspace } from './LabLayout'
 import { LANG_LABEL, TextInput, useDeepLink } from './shared'
 import { AnnotatedText, DecisionBadge, KV, LangChip, Limitations, ModelCard, Note, OffsetTable, TokenInspector, V2_COLOR, V2_LABEL, V2Legend, V2ProbBars } from './v2'
@@ -25,6 +25,8 @@ export function LanguageDetector() {
   const [text, setText] = useState('nan office ge hogbeku today, traffic thumba jaasti ide')
   const [tagger, setTagger] = useState<TokenTagger>('v1.1')
   const [compare, setCompare] = useState(false)
+  const [refine, setRefine] = useState(false)
+  const [nref, setNref] = useState<NativeRefinement | null>(null)
   const [res, setRes] = useState<LIDv2Result | null>(null)
   const [ran, setRan] = useState('')
   const [v1, setV1] = useState<LIDResult | null>(null)
@@ -36,8 +38,8 @@ export function LanguageDetector() {
   const run = async (input: string = text) => {
     setLoading(true); setErr(null)
     try {
-      const [a, b] = await Promise.all([api2.lid(input, tagger), compare ? api.nlp.lid(input) : Promise.resolve(null)])
-      setRes(a); setV1(b); setRan(input)
+      const [a, b] = await Promise.all([api2.lid(input, tagger, refine), compare ? api.nlp.lid(input) : Promise.resolve(null)])
+      setRes(a); setV1(b); setRan(input); setNref(a.native_script_refinement ?? null)
       const firstLang = a.tokens.findIndex((t) => t.label && !['univ', 'other'].includes(t.label))
       setSel(firstLang >= 0 ? firstLang : null)
       if (!b && tab === 'v1') setTab('probs')
@@ -54,6 +56,7 @@ export function LanguageDetector() {
       <TextInput value={text} onChange={setText} onSubmit={() => void run()} loading={loading} submitLabel="Detect language">
         <Segmented size="sm" value={tagger} onChange={setTagger} options={[{ value: 'v1.1', label: 'Tokens v1.1' }, { value: 'v2.0', label: 'Tokens v2.0' }]} />
         <Toggle checked={compare} onChange={setCompare} label="Compare v1.1" />
+        <Toggle checked={refine} onChange={setRefine} label="Hindi/Marathi · Urdu/Sindhi (research)" />
       </TextInput>
       {err != null && <ErrorState error={err} onRetry={() => void run()} />}
       {!res && !err && <Empty icon={<Languages className="size-5" />} title="Run the detector on any text" hint="Native script, Latin letters or both. Try a sample from the toolbar, then click a highlighted word to inspect it." />}
@@ -130,6 +133,7 @@ export function LanguageDetector() {
     <>
       <Panel title="Token inspector">{res ? <TokenInspector token={sel != null ? res.tokens[sel] : null} index={sel} /> : <p className="text-[12.5px] text-mist">Results appear here.</p>}</Panel>
       {res && <Panel title="Script profile"><ScriptProfile profile={res.script_profile} /></Panel>}
+      {res && nref && <NativeRefinementPanel r={nref} />}
       <ModelCard registryId="lid-v2.0" rows={[
         ['Version', 'lid-v2.0'],
         ['Sentence model', sm.feature ? `${sm.feature} · ${sm.classifier}` : '…'],
@@ -154,5 +158,24 @@ export function LanguageDetector() {
       </PageHeader>
       <Workspace main={main} aside={aside} />
     </div>
+  )
+}
+
+function NativeRefinementPanel({ r }: { r: NativeRefinement }) {
+  return (
+    <Panel title="Native-script refinement" eyebrow="research · opt-in">
+      {!r.applies ? <p className="native-refine text-[12.5px] text-mist">{r.reason}</p> : (
+        <div className="native-refine space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="native-refine-label text-[18px] font-semibold text-snow">{r.status === 'predicted' ? r.label_name : 'Uncertain'}</span>
+            {r.status === 'uncertain' && <span className="text-[12px] text-fog">best guess {r.label_name}</span>}
+            <Badge tone={r.status === 'predicted' ? 'pos' : 'warn'}>{r.status}</Badge>
+          </div>
+          <KV rows={Object.entries(r.probabilities ?? {}).map(([k, v]) => [LANG_LABEL[k] ?? k, <span key={k} className="num text-snow">{(v * 100).toFixed(1)}%</span>] as [string, ReactNode])
+            .concat([['Threshold', <span key="t" className="num">{r.threshold?.toFixed(3)}{r.short_input ? ' (≤ 3 words)' : ''}</span>]])} />
+          {r.evaluation?.test_sentences && <Note>Held-out test sentences: {(r.evaluation.test_sentences.accuracy * 100).toFixed(1)}% correct (n = {r.evaluation.test_sentences.n.toLocaleString()}); short inputs are harder. {r.note} {r.licence_note}.</Note>}
+        </div>
+      )}
+    </Panel>
   )
 }
