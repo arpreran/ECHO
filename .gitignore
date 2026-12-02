@@ -32,3 +32,6 @@ experiments/results/lid_v2/train/train_data_cache.joblib
 models/lid_v2/v2.0/superseded/
 experiments/results/lid_v2/logs/server.log
 scripts/e2e/out/
+
+# headless-Chrome profiles created by scripts/e2e/cdp.mjs next to its screenshots
+**/profile-[0-9]*/

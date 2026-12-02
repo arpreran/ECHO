@@ -1,0 +1,59 @@
+{
+ "generated": "2026-12-02T22:26:53",
+ "base_url": "http://127.0.0.1:8010",
+ "tests_passed": 326,
+ "tests_total": 326,
+ "suites": [
+  {
+   "name": "backend pytest (v1 + v2)",
+   "passed": 89,
+   "total": 89,
+   "exit_code": 0,
+   "ok": true
+  },
+  {
+   "name": "review tool (5 suites)",
+   "passed": 115,
+   "total": 115,
+   "exit_code": 0,
+   "ok": true
+  },
+  {
+   "name": "second-annotation analysis (synthetic)",
+   "passed": 7,
+   "total": 7,
+   "exit_code": 0,
+   "ok": true
+  },
+  {
+   "name": "frontend unit (vitest)",
+   "passed": 7,
+   "total": 7,
+   "exit_code": 0,
+   "ok": true
+  },
+  {
+   "name": "browser: Sentiment v2 + v1 default",
+   "passed": 26,
+   "total": 26,
+   "exit_code": 0,
+   "ok": true
+  },
+  {
+   "name": "browser: full-app regression audit (ui_audit)",
+   "passed": 82,
+   "total": 82,
+   "exit_code": 0,
+   "ok": true
+  }
+ ],
+ "v1_factual_example": {
+  "text": "ಕಂಪನಿಯ ವಾರ್ಷಿಕ ಸಭೆ ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಹತ್ತು ಗಂಟೆಗೆ ನಡೆಯಲಿದೆ.",
+  "gloss": "The company's annual meeting will be held tomorrow at ten in the morning.",
+  "v1_label": "positive",
+  "v1_confidence": 0.5402,
+  "v2_label": "negative",
+  "v2_confidence": 0.3547,
+  "v2_abstained": true
+ }
+}

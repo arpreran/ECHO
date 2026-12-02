@@ -1,6 +1,7 @@
 """NLP Lab inference service. Classical models only; no external AI calls."""
 from __future__ import annotations
 
+import hashlib
 import json
 import threading
 import time
@@ -13,6 +14,7 @@ from .lid_v2 import NAMES as V2_NAMES, LIDv2
 from .normalize import FOLD_RULES_DOC
 from .paths import MODELS_DIR, RESULTS_DIR
 from .sentiment import CONFIG_DESCRIPTIONS, MODEL_NAMES, views_from_tags
+from .sentiment_v2 import CLASSES4, CUE_STATUS, detect_cues, script_info
 
 SENTIMENT_LANGS = {"kn": "Kannada", "ta": "Tamil", "ml": "Malayalam"}
 KINDS = ("logreg", "linear_svm")
@@ -60,6 +62,15 @@ class NLPService:
                     self.models[(lang, kind)] = joblib.load(p)
         if not self.models:
             self.errors.append("Sentiment models missing: run experiments/run_sentiment.py")
+        # Sentiment v2 (research): separate artifacts, used only when a request asks for sentiment_version "v2"
+        self.models_v2: dict[tuple[str, str], object] = {}
+        self.models_v2_sha: dict[tuple[str, str], str] = {}
+        for lang in SENTIMENT_LANGS:
+            for kind in KINDS:
+                p = MODELS_DIR / "sentiment_v2" / f"{lang}_{kind}.joblib"
+                if p.exists():
+                    self.models_v2[(lang, kind)] = joblib.load(p)
+                    self.models_v2_sha[(lang, kind)] = hashlib.sha256(p.read_bytes()).hexdigest()
         self.lid_v2: LIDv2 | None = None
         try:
             self.lid_v2 = LIDv2.load()
@@ -71,7 +82,8 @@ class NLPService:
     def status(self) -> dict:
         return {"lid_ready": self.lid is not None, "sentiment_models": [f"{l}_{k}" for l, k in self.models],
                 "short_text_fusion_alpha": self.lid.short_text_alpha if self.lid else None, "errors": self.errors,
-                "lid_v2_ready": self.lid_v2 is not None, "transliteration_languages": transliterate.available()}
+                "lid_v2_ready": self.lid_v2 is not None, "transliteration_languages": transliterate.available(),
+                "sentiment_v2_models": [f"{l}_{k}" for l, k in self.models_v2]}
 
     def log(self, endpoint: str, started: float, ok: bool = True) -> None:
         self.inference_log.append({"endpoint": endpoint, "ms": round(1000 * (time.perf_counter() - started), 2),
@@ -221,6 +233,128 @@ class NLPService:
         return {"language_identification": self.language_identification(text), "code_mixing": self.code_mixing(text),
                 "sentiment": self.sentiment(text, model, language)}
 
+    # ------------------------------------------------------- sentiment v2
+    def _v2_language_block(self, text: str, r: dict, language: str) -> tuple[dict, list[dict]]:
+        """Detected language (always measured, also when a language is forced) and v2-only warnings (decision D7)."""
+        from .script import tokenize
+        warnings = []
+        if r["lid"] is not None:
+            det, name, conf = r["lid"]["primary_language"], r["lid"]["primary_language_name"], r["lid"]["confidence"]
+        else:
+            ident = self._need_lid().identify(text)
+            det, name, conf = ident["primary_language"], ident["primary_language_name"], ident["confidence"]
+        base = det.replace("_rom", "")
+        if language != "auto" and base != language:
+            if base in SENTIMENT_LANGS:
+                warnings.append({"code": "language_mismatch", "message": f"LID detects {name}, but the {SENTIMENT_LANGS[language]} model "
+                                 f"was selected manually.", "detected": base, "selected": language})
+            else:
+                warnings.append({"code": "unsupported_language_forced", "message": f"LID detects {name}; no sentiment model exists for it. "
+                                 f"The {SENTIMENT_LANGS[language]} model's output is out of distribution.", "detected": det, "selected": language})
+        n_words = sum(1 for t in tokenize(text) if any(c.isalnum() for c in t))
+        if n_words <= 2:
+            warnings.append({"code": "very_short_input", "message": f"Only {n_words} word(s): predictions on very short inputs are less reliable."})
+        return ({"detected": det, "detected_name": name, "lid_confidence": conf, "selected_by": "user" if language != "auto" else r["source"],
+                 "model_language": r["language"]}, warnings)
+
+    def sentiment_v2(self, text: str, model: str = "logreg", language: str = "auto", lid_version: str = "v1", abstain: bool = True) -> dict:
+        r = self.route(text, language, lid_version)
+        lang_block, warnings = self._v2_language_block(text, r, language)
+        common = {"sentiment_version": "v2", "routing": r, "script": script_info(text), "language": lang_block}
+        if r["language"] is None:
+            return {"supported": False, **common, "warnings": warnings,
+                    "message": f"Detected {r['lid']['primary_language_name']}. Sentiment models exist only for Kannada, Tamil and "
+                               "Malayalam (DravidianCodeMix). Choose a model language manually to run an out-of-distribution prediction."}
+        m = self.models_v2.get((r["language"], model))
+        if m is None:
+            raise NotReady(f"Sentiment v2 model {r['language']}_{model} is not trained (run experiments/sentiment_v2_research/stage4/train_v2.py).")
+        out = m.predict(text, self.lid, abstain)
+        if out["abstained"]:
+            warnings.append({"code": "low_confidence", "message": out["abstention"]["reason"] + ": treat the label as a best guess."})
+        cues = detect_cues(text, r["language"])
+        cfg = out["feature_config"].replace("+cues", "")
+        out.update({"supported": True, **common, "language_name": SENTIMENT_LANGS[r["language"]],
+                    "feature_config_description": CONFIG_DESCRIPTIONS[cfg] + (" + negation/contrast cue features" if m.cues else ""),
+                    "test_macro_f1": m.meta["test_4class_macro_f1"],
+                    "model_version": m.meta["model_version"], "artifact_sha256_16": self.models_v2_sha[(r["language"], model)][:16],
+                    "licence_note": m.meta["licence_note"], "warnings": warnings,
+                    "linguistic_evidence": {**cues, "used_by_model": bool(m.cues), "status": CUE_STATUS[r["language"]],
+                                            "method": "Rule-based cue detection; cues are evidence, not the reason for the prediction."},
+                    "model_metrics": {"dataset": f"DravidianCodeMix-2020 {r['language']} test (4-class, v2 cleaning)",
+                                      "macro_f1": m.meta["test_4class_macro_f1"],
+                                      "note": "Model-level held-out score. Not a reliability estimate for this prediction."}})
+        return out
+
+    def compare_v2(self, text: str, language: str = "auto", lid_version: str = "v1", abstain: bool = True) -> dict:
+        res = [self.sentiment_v2(text, kind, language, lid_version, abstain) for kind in KINDS]
+        if not res[0]["supported"]:
+            return {"supported": False, "sentiment_version": "v2", "routing": res[0]["routing"], "results": [],
+                    "warnings": res[0].get("warnings", [])}
+        return {"supported": True, "sentiment_version": "v2", "routing": res[0]["routing"], "language_name": res[0]["language_name"],
+                "results": res, "agree": len({x["label"] for x in res}) == 1}
+
+    def analyze_v2(self, text: str, model: str = "logreg", language: str = "auto", lid_version: str = "v1", abstain: bool = True) -> dict:
+        return {"language_identification": self.language_identification(text), "code_mixing": self.code_mixing(text),
+                "sentiment": self.sentiment_v2(text, model, language, lid_version, abstain)}
+
+    def batch(self, texts: list, model: str, language: str, lid_version: str, sentiment_version: str, abstain: bool) -> dict:
+        t0 = time.perf_counter()
+        results, counts = [], {}
+        for i, t in enumerate(texts):
+            if not isinstance(t, str) or not t.strip():
+                results.append({"index": i, "ok": False, "error": {"code": "blank", "message": "text must contain at least one non-space character"}})
+                continue
+            if len(t) > 2000:
+                results.append({"index": i, "ok": False, "error": {"code": "too_long", "message": "text must be at most 2000 characters"}})
+                continue
+            try:
+                r = (self.sentiment_v2(t, model, language, lid_version, abstain) if sentiment_version == "v2"
+                     else self.sentiment(t, model, language, lid_version))
+            except NotReady as e:
+                results.append({"index": i, "ok": False, "error": {"code": "not_ready", "message": str(e)}})
+                continue
+            results.append({"index": i, "ok": True, **r})
+            if r.get("supported"):
+                counts[r["label"]] = counts.get(r["label"], 0) + 1
+        ok = [r for r in results if r["ok"]]
+        return {"sentiment_version": sentiment_version, "n": len(texts), "results": results,
+                "summary": {"label_counts": counts, "abstained": sum(1 for r in ok if r.get("abstained")),
+                            "unsupported": sum(1 for r in ok if not r.get("supported")), "errors": len(results) - len(ok)},
+                "ms": round(1000 * (time.perf_counter() - t0), 1)}
+
+    def _v2_results(self, lang: str) -> dict:
+        p = RESULTS_DIR.parent / "sentiment_v2_research" / "stage4" / "results" / f"{lang}.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+    def models_info_v2(self) -> list[dict]:
+        out = []
+        for (lang, kind), m in sorted(self.models_v2.items()):
+            ev = self._v2_results(lang).get("models", {}).get(kind, {})
+            cand = {k: v for k, v in ev.get("kn_candidate", {}).items() if k != "predictions"}
+            out.append({"id": f"{lang}_{kind}", "sentiment_version": "v2", "language": lang, "language_name": SENTIMENT_LANGS[lang],
+                        "model": MODEL_NAMES[kind], "model_kind": kind, "feature_config": m.config + ("+cues" if m.cues else ""),
+                        "classes": m.classes, "C": m.meta["C"], "train_size": m.meta["n_train"], "model_version": m.meta["model_version"],
+                        "artifact_sha256_16": self.models_v2_sha[(lang, kind)][:16], "licence_note": m.meta["licence_note"],
+                        "temperature": m.meta["temperature"], "abstention_threshold": m.meta["tau"],
+                        "dev_macro_f1": m.meta["dev_macro_f1_4"], "n_features": len(m._names),
+                        "test_metrics": ev.get("test_4class"),
+                        "evaluation": {k: ev.get(k) for k in ("selected", "abstention", "v1_test_rows", "indicsentiment")},
+                        "kn_candidate": cand or None})
+        return out
+
+    def sentiment_v2_info(self) -> dict:
+        abl = RESULTS_DIR.parent / "sentiment_v2_research" / "stage4" / "results" / "kn_wiki_ablation.json"
+        return {"sentiment_version": "v2", "status": "RESEARCH", "classes": CLASSES4, "models": self.models_info_v2(),
+                "ablations": {"kn_wikipedia_weak_neutral": json.loads(abl.read_text(encoding="utf-8")) if abl.exists() else None},
+                "cue_detection": CUE_STATUS, "emotion": "PLANNED (no labelled emotion data; not implemented)",
+                "limitations": [
+                    "Selected and calibrated on DravidianCodeMix dev only (YouTube comments); other domains are evaluated, not tuned.",
+                    "Kannada candidate results are provisional: the 357-row set is unfrozen until a second annotator has reviewed it.",
+                    "Kannada DravidianCodeMix test is development-contaminated (decision D2).",
+                    "IndicSentiment is binary and translated: it measures positive/negative transfer only.",
+                    "Tamil and Malayalam negation/contrast cue lists are unvalidated.",
+                    "Models trained with transliteration augmentation are research-only (Dakshina CC BY-SA 4.0, decision D8)."]}
+
     # -------------------------------------------------------- models / results
     def models_info(self) -> list[dict]:
         out = []
@@ -235,9 +369,9 @@ class NLPService:
                         "n_features": len(m._names)})
         return out
 
-    def global_features(self, model_id: str, n: int = 20) -> dict:
+    def global_features(self, model_id: str, n: int = 20, sentiment_version: str = "v1") -> dict:
         lang, _, kind = model_id.partition("_")
-        m = self.models.get((lang, kind))
+        m = (self.models_v2 if sentiment_version == "v2" else self.models).get((lang, kind))
         if m is None:
             raise KeyError(model_id)
         return {"id": model_id, "classes": m.classes, "features": m.global_top_features(n)}

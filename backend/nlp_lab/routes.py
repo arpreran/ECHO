@@ -34,6 +34,18 @@ class SentimentIn(TextIn):
     model: Literal["logreg", "linear_svm"] = "logreg"
     language: Literal["auto", "kn", "ta", "ml"] = "auto"
     lid_version: Literal["v1", "v2"] = "v1"
+    # Sentiment v2 (research, opt-in). Without it the v1 contract is unchanged.
+    sentiment_version: Literal["v1", "v2"] = "v1"
+    abstain: bool = True        # v2 only: apply the calibrated abstention threshold
+
+
+class BatchIn(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=100)
+    model: Literal["logreg", "linear_svm"] = "logreg"
+    language: Literal["auto", "kn", "ta", "ml"] = "auto"
+    lid_version: Literal["v1", "v2"] = "v1"
+    sentiment_version: Literal["v1", "v2"] = "v1"
+    abstain: bool = True
 
 
 class TranslitIn(TextIn):
@@ -106,28 +118,47 @@ def code_mixing(body: VersionedTextIn, request: Request):
 
 @router.post("/sentiment")
 def sentiment(body: SentimentIn, request: Request):
+    if body.sentiment_version == "v2":
+        return timed(request, "sentiment-v2", nlp(request).sentiment_v2, body.text, body.model, body.language, body.lid_version, body.abstain)
     return timed(request, "sentiment", nlp(request).sentiment, body.text, body.model, body.language, body.lid_version)
+
+
+@router.post("/sentiment/batch")
+def sentiment_batch(body: BatchIn, request: Request):
+    return timed(request, f"sentiment-batch-{body.sentiment_version}", nlp(request).batch, body.texts, body.model, body.language,
+                 body.lid_version, body.sentiment_version, body.abstain)
+
+
+@router.get("/sentiment/v2/info")
+def sentiment_v2_info(request: Request):
+    """Sentiment v2 (research): models, calibration, abstention, evaluation summaries and limitations."""
+    return nlp(request).sentiment_v2_info()
 
 
 @router.post("/compare")
 def compare(body: SentimentIn, request: Request):
+    if body.sentiment_version == "v2":
+        return guard(nlp(request).compare_v2, body.text, body.language, body.lid_version, body.abstain)
     return guard(nlp(request).compare, body.text, body.language)
 
 
 @router.post("/analyze")
 def analyze(body: SentimentIn, request: Request):
+    if body.sentiment_version == "v2":
+        return guard(nlp(request).analyze_v2, body.text, body.model, body.language, body.lid_version, body.abstain)
     return guard(nlp(request).analyze, body.text, body.model, body.language)
 
 
 @router.get("/models")
-def models(request: Request):
-    return nlp(request).models_info()
+def models(request: Request, sentiment_version: Literal["v1", "v2"] = "v1"):
+    return nlp(request).models_info_v2() if sentiment_version == "v2" else nlp(request).models_info()
 
 
 @router.get("/models/{model_id}/features")
-def model_features(model_id: str, request: Request, n: int = Query(20, ge=5, le=100)):
+def model_features(model_id: str, request: Request, n: int = Query(20, ge=5, le=100),
+                   sentiment_version: Literal["v1", "v2"] = "v1"):
     try:
-        return nlp(request).global_features(model_id, n)
+        return nlp(request).global_features(model_id, n, sentiment_version)
     except KeyError:
         raise HTTPException(404, "Unknown model")
 

@@ -1,0 +1,96 @@
+{
+ "status": "ABLATION, research-only (Dakshina CC BY-SA 4.0, decision D8); not selected, not served by default",
+ "weak_neutral_sentences": 1200,
+ "models": {
+  "logreg": {
+   "config": {
+    "config": "word+char+norm+lang",
+    "cues": true,
+    "aug": true,
+    "kind": "logreg",
+    "C": 3.0,
+    "dev_macro_f1_4": 0.5738,
+    "dev_macro_f1_3_nonmixed": 0.7085,
+    "seconds": 6.3
+   },
+   "dev_macro_f1_4": 0.559,
+   "base_dev_macro_f1_4": 0.5738,
+   "dcm_test_4class_macro_f1": 0.5724,
+   "base_dcm_test_4class_macro_f1": 0.5837,
+   "candidate_strict_3class_macro_f1": 0.4173,
+   "base_candidate_strict_3class_macro_f1": 0.3558,
+   "candidate_strict_ci95": [
+    0.3644,
+    0.4695
+   ],
+   "candidate_4class_macro_f1": 0.3286,
+   "base_candidate_4class_macro_f1": 0.299,
+   "factual_neutral_false_polarity": 0.0137,
+   "base_factual_neutral_false_polarity": 0.9452,
+   "per_category_strict_acc": {
+    "code_mixed": 0.6667,
+    "contrastive": 0.3333,
+    "factual_event_polarity": 1.0,
+    "formal_opinion": 0.0417,
+    "long": 0.3333,
+    "mixed": 0.0,
+    "negation": 0.3667,
+    "neutral_factual_everyday": 0.9697,
+    "neutral_formal": 1.0,
+    "question": 0.5556,
+    "romanized": 0.4444,
+    "short": 0.6667,
+    "spelling_variation": 0.5,
+    "strong_negative": 0.0,
+    "strong_positive": 0.3548
+   },
+   "indicsentiment_test_polar_macro_f1": 0.634,
+   "base_indicsentiment_test_polar_macro_f1": 0.572
+  },
+  "linear_svm": {
+   "config": {
+    "config": "word+char+lang",
+    "cues": false,
+    "aug": true,
+    "kind": "linear_svm",
+    "C": 0.1,
+    "dev_macro_f1_4": 0.5938,
+    "dev_macro_f1_3_nonmixed": 0.7229,
+    "seconds": 0.4
+   },
+   "dev_macro_f1_4": 0.5659,
+   "base_dev_macro_f1_4": 0.5938,
+   "dcm_test_4class_macro_f1": 0.5674,
+   "base_dcm_test_4class_macro_f1": 0.5651,
+   "candidate_strict_3class_macro_f1": 0.381,
+   "base_candidate_strict_3class_macro_f1": 0.2951,
+   "candidate_strict_ci95": [
+    0.3298,
+    0.4267
+   ],
+   "candidate_4class_macro_f1": 0.2869,
+   "base_candidate_4class_macro_f1": 0.2328,
+   "factual_neutral_false_polarity": 0.0137,
+   "base_factual_neutral_false_polarity": 0.9863,
+   "per_category_strict_acc": {
+    "code_mixed": 0.4167,
+    "contrastive": 0.3333,
+    "factual_event_polarity": 1.0,
+    "formal_opinion": 0.0417,
+    "long": 0.3333,
+    "mixed": 0.0,
+    "negation": 0.4,
+    "neutral_factual_everyday": 0.9697,
+    "neutral_formal": 1.0,
+    "question": 0.6111,
+    "romanized": 0.3889,
+    "short": 0.6111,
+    "spelling_variation": 0.5,
+    "strong_negative": 0.0,
+    "strong_positive": 0.2903
+   },
+   "indicsentiment_test_polar_macro_f1": 0.5848,
+   "base_indicsentiment_test_polar_macro_f1": 0.4151
+  }
+ }
+}

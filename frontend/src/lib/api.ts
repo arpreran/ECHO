@@ -329,3 +329,88 @@ export interface Experiment {
   id: string; title: string; category: string; date: string; script: string; status: string; models: string[]; dataset: string
   metrics: Record<string, number | string>; note: string; source: string; bytes: number
 }
+
+// ------------------------------------------------------------------ Sentiment v2 (research, opt-in)
+export type SentimentClass = 'positive' | 'negative' | 'neutral' | 'mixed'
+export interface SentimentWarning { code: string; message: string; detected?: string; selected?: string }
+export interface Cue { cue: string; start: number; end: number; subtype: string }
+export interface SentimentPredictionV2 {
+  supported: boolean
+  sentiment_version: 'v2'
+  message?: string
+  routing: SentimentPrediction['routing']
+  script: { text_type: string; scripts: Record<string, number> }
+  language: { detected: string; detected_name: string; lid_confidence: number | null; selected_by: string; model_language: string | null }
+  warnings: SentimentWarning[]
+  label?: SentimentClass
+  classes?: SentimentClass[]
+  model?: string
+  model_kind?: string
+  feature_config?: string
+  feature_config_description?: string
+  trained_on?: string
+  language_name?: string
+  decision_scores?: Record<string, number>
+  probabilities?: Record<string, number>
+  uncalibrated_probabilities?: Record<string, number> | null
+  confidence?: number
+  confidence_type?: string
+  margin?: number | null
+  abstained?: boolean
+  abstention?: { enabled: boolean; threshold: number | null; chosen_on: string; reason: string | null }
+  explanation?: Explanation
+  test_macro_f1?: number
+  model_version?: string
+  artifact_sha256_16?: string
+  licence_note?: string
+  linguistic_evidence?: { negation: Cue[]; contrast: Cue[]; clauses: [number, number][]; used_by_model: boolean; status: string; method: string }
+  model_metrics?: { dataset: string; macro_f1: number; note: string }
+}
+export interface BatchResultV2 {
+  sentiment_version: 'v1' | 'v2'
+  n: number
+  results: ((SentimentPredictionV2 | SentimentPrediction) & { index: number; ok: boolean; error?: { code: string; message: string } })[]
+  summary: { label_counts: Record<string, number>; abstained: number; unsupported: number; errors: number }
+  ms: number
+}
+export interface PairedDelta { delta_macro_f1: number; ci95: [number, number]; p_delta_le_0: number }
+export interface ModelInfoV2 {
+  id: string; language: string; language_name: string; model: string; model_kind: string; feature_config: string; classes: string[]
+  C: number; train_size: number; model_version: string; artifact_sha256_16: string; licence_note: string
+  temperature: number; abstention_threshold: number; dev_macro_f1: number; n_features: number
+  test_metrics: (Metrics & { macro_f1_ci95: [number, number]; calibration: { ece_15bin: number; brier: number; nll: number; mean_confidence: number; accuracy: number }; selective: { tau: number; coverage: number; selective_accuracy: number | null; full_accuracy: number } }) | null
+  evaluation: {
+    selected: { config: string; cues: boolean; aug: boolean; kind: string; C: number; dev_macro_f1_4: number; dev_macro_f1_3_nonmixed: number } | null
+    abstention: { tau: number; dev_coverage: number; dev_selective_risk: number; target_risk: number; min_coverage: number; rule: string } | null
+    v1_test_rows: { n: number; v1: { macro_f1: number }; v2: { macro_f1: number; share_predicted_mixed: number }; v2_minus_v1: PairedDelta; native_script: { n: number; v1: number; v2: number }; note?: string } | null
+    indicsentiment: Record<string, { n: number; v1_polar_macro_f1: number; v2_polar_macro_f1: number; v2_minus_v1: PairedDelta; v2_prediction_share: Record<string, number> }> | null
+  }
+  kn_candidate: {
+    status: string
+    strict_3class: Metrics & { macro_f1_ci95: [number, number] }
+    lenient_3class_macro_f1: number
+    v1_strict_3class_macro_f1: number
+    v2_minus_v1_strict_3class: PairedDelta
+    four_class: Metrics & { macro_f1_ci95: [number, number] }
+    mixed_rows: { n: number; recall: number; predicted_as: Record<string, number> }
+    factual_neutral_false_polarity: { n: number; v1: number; v2: number }
+    per_category_strict_acc: Record<string, { n: number; v1: number; v2: number }>
+    per_script_3class_macro_f1: Record<string, { n: number; v1: number; v2: number }>
+    calibration_4class: { ece_15bin: number; mean_confidence: number; accuracy: number }
+    selective_4class: { tau: number; coverage: number; selective_accuracy: number | null; full_accuracy: number }
+  } | null
+}
+export interface WikiAblation { status: string; weak_neutral_sentences: number; models: Record<string, Record<string, number | unknown> & { per_category_strict_acc: Record<string, number> }> }
+export interface SentimentV2Info { sentiment_version: 'v2'; status: string; classes: string[]; models: ModelInfoV2[]; cue_detection: Record<string, string>; emotion: string; limitations: string[]; ablations?: { kn_wikipedia_weak_neutral: WikiAblation | null } }
+
+export const apiV2 = {
+  sentiment: (text: string, model: ModelKind, language: SentimentLang, lid_version: 'v1' | 'v2' = 'v1', abstain = true) =>
+    post<SentimentPredictionV2>('/api/nlp/sentiment', { text, model, language, lid_version, abstain, sentiment_version: 'v2' }),
+  compare: (text: string, language: SentimentLang, lid_version: 'v1' | 'v2' = 'v1', abstain = true) =>
+    post<{ supported: boolean; sentiment_version: 'v2'; routing: SentimentPrediction['routing']; language_name?: string; results: SentimentPredictionV2[]; agree?: boolean; warnings?: SentimentWarning[] }>(
+      '/api/nlp/compare', { text, language, lid_version, abstain, sentiment_version: 'v2' }),
+  batch: (texts: string[], model: ModelKind, language: SentimentLang, sentiment_version: 'v1' | 'v2', lid_version: 'v1' | 'v2' = 'v1', abstain = true) =>
+    post<BatchResultV2>('/api/nlp/sentiment/batch', { texts, model, language, sentiment_version, lid_version, abstain }),
+  info: () => cached<SentimentV2Info>('/api/nlp/sentiment/v2/info'),
+  features: (id: string, n = 20) => request<{ id: string; classes: string[]; features: Record<string, { positive: { feature: string; block: string; weight: number }[]; negative: { feature: string; block: string; weight: number }[] }> }>(`/api/nlp/models/${id}/features?n=${n}&sentiment_version=v2`),
+}

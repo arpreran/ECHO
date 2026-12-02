@@ -7,6 +7,13 @@ import { GlobalFeatures } from './Explainability'
 import { PageHeader, Workspace } from './LabLayout'
 import { ExplanationView, ModelControls, SENT_COLOR, SentimentSummary, TextInput } from './shared'
 import { Limitations, ModelCard, Note } from './v2'
+import { V2Panel } from './SentimentV2'
+
+type V2Tab = 'analyse' | 'compare' | 'batch' | 'evaluation' | 'features'
+const V2_TABS: { value: V2Tab; label: string }[] = [
+  { value: 'analyse', label: 'Analyse & explain' }, { value: 'compare', label: 'LR vs SVM' }, { value: 'batch', label: 'Batch' },
+  { value: 'evaluation', label: 'Evaluation' }, { value: 'features', label: 'Model features (global)' },
+]
 
 const SAMPLES = [
   { text: 'Movie thumba chennagide, must watch', note: 'Kannada–English, positive' },
@@ -19,6 +26,8 @@ const SAMPLES = [
 export function Sentiment() {
   const [params, setParams] = useSearchParams()
   const tab = (params.get('tab') === 'features' ? 'features' : 'analyse') as 'analyse' | 'features'
+  const gen = params.get('gen') === 'v2' ? 'v2' : 'v1'
+  const v2tab = (V2_TABS.some((t) => t.value === params.get('tab')) ? params.get('tab') : 'analyse') as V2Tab
   const [text, setText] = useState(SAMPLES[0].text)
   const [model, setModel] = useState<ModelKind>('logreg')
   const [lang, setLang] = useState<SentimentLang>('auto')
@@ -93,10 +102,27 @@ export function Sentiment() {
   return (
     <div className="space-y-5">
       <PageHeader eyebrow="Text Analysis" title="Sentiment Analysis">
-        Three-class sentiment for Kannada, Tamil and Malayalam, including romanized and code-mixed comments. Both classifiers are linear, so each prediction decomposes exactly into feature contributions.
+        {gen === 'v2'
+          ? 'Sentiment v2 (research): positive, negative, neutral or mixed for Kannada, Tamil and Malayalam, with calibrated confidence, abstention, negation/contrast evidence and batch analysis. v1 stays the production default.'
+          : 'Three-class sentiment for Kannada, Tamil and Malayalam, including romanized and code-mixed comments. Both classifiers are linear, so each prediction decomposes exactly into feature contributions.'}
       </PageHeader>
-      <Tabs value={tab} onChange={(t) => setParams(t === 'features' ? { tab: 'features' } : {})} tabs={[{ value: 'analyse', label: 'Analyse & explain' }, { value: 'features', label: 'Model features (global)' }]} />
-      {tab === 'analyse' ? analyse : <GlobalFeatures />}
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="eyebrow">Model generation</span>
+        <Segmented size="sm" value={gen} onChange={(g) => setParams(g === 'v2' ? { gen: 'v2' } : {})}
+          options={[{ value: 'v1', label: 'v1 · production (3 classes)' }, { value: 'v2', label: 'v2 · research (4 classes)' }]} />
+        {gen === 'v2' && <Badge tone="warn">research · opt-in · not the production default</Badge>}
+      </div>
+      {gen === 'v1' ? (
+        <>
+          <Tabs value={tab} onChange={(t) => setParams(t === 'features' ? { tab: 'features' } : {})} tabs={[{ value: 'analyse', label: 'Analyse & explain' }, { value: 'features', label: 'Model features (global)' }]} />
+          {tab === 'analyse' ? analyse : <GlobalFeatures />}
+        </>
+      ) : (
+        <>
+          <Tabs value={v2tab} onChange={(t) => setParams(t === 'analyse' ? { gen: 'v2' } : { gen: 'v2', tab: t })} tabs={V2_TABS} />
+          <V2Panel tab={v2tab} />
+        </>
+      )}
     </div>
   )
 }

@@ -18,7 +18,7 @@ export const LANG_LABEL: Record<string, string> = {
   ur: 'Urdu', ur_rom: 'Urdu (Rom.)', sd: 'Sindhi', sd_rom: 'Sindhi (Rom.)', si: 'Sinhala', si_rom: 'Sinhala (Rom.)',
   other_indic: 'Other Indic', univ: 'Language-independent', other: 'Unsupported',
 }
-export const SENT_COLOR: Record<string, string> = { positive: '#3ecf8e', negative: '#f87171', neutral: '#93a4ff' }
+export const SENT_COLOR: Record<string, string> = { positive: '#3ecf8e', negative: '#f87171', neutral: '#93a4ff', mixed: '#f5b041' }
 
 export const EXAMPLES: { text: string; note: string }[] = [
   { text: 'Yeno hengidiyaa', note: 'Informal Kannada, 2 words' },

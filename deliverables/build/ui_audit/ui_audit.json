@@ -1,0 +1,1133 @@
+{
+ "results": [
+  {
+   "name": "render /",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "UNDERSTANDING HUMAN LANGUAGE THROUGH INTELLIGENCE.",
+    "textLength": 6765,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Research Dashboard",
+    "textLength": 6714,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/workbench",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Pipeline Workbench",
+    "textLength": 995,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/language",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Language Detector",
+    "textLength": 1668,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/romanized",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Romanized Language Lab",
+    "textLength": 1755,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/code-mixing",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Code-Mixing Analyzer",
+    "textLength": 1031,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/transliteration",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Transliteration Studio",
+    "textLength": 955,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/sentiment",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Sentiment Analysis",
+    "textLength": 1547,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/keywords",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Keyword Extraction",
+    "textLength": 332,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/topics",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Topic Modeling",
+    "textLength": 245,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/similarity",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Text Similarity",
+    "textLength": 287,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/summarization",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Text Summarization",
+    "textLength": 232,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/registry",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Model Registry",
+    "textLength": 4179,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/registry/lid-v2.0",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "lid-v2.0",
+    "textLength": 3588,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/benchmarks",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Model Benchmarking",
+    "textLength": 4234,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/datasets",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Dataset Explorer",
+    "textLength": 1227,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/experiments",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Experiment History",
+    "textLength": 5231,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "render /lab/methodology",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "Methodology",
+    "textLength": 9377,
+    "alerts": ""
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "redirect/404 /companion",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "landedOn": "/lab"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "redirect/404 /lab/analytics",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "landedOn": "/lab/benchmarks"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "redirect/404 /lab/explainability",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "landedOn": "/lab/sentiment"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "redirect/404 /lab/nope",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "landedOn": "/lab"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "redirect/404 /lab/registry/does-not-exist",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "landedOn": "/lab/registry/does-not-exist"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: hero CTA \"ENTER ECHO NLP LAB\" opens the dashboard at /lab",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "h1": "UNDERSTANDING HUMAN LANGUAGE THROUGH INTELLIGENCE."
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: \"Explore research\" scrolls to the capabilities section",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "top": 71.5
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: capability statuses equal /api/nlp/modules (not hardcoded)",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "n": 9,
+    "mismatches": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: live sample shows the tokens the backend returns",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "text": "Naanu office ge hogbeku but meeting ide",
+    "shown": [
+     "Naanu KN",
+     "office EN",
+     "ge KN",
+     "hogbeku KN",
+     "but EN",
+     "meeting EN",
+     "ide KN"
+    ],
+    "expected": [
+     "NAANU KN",
+     "OFFICE EN",
+     "GE KN",
+     "HOGBEKU KN",
+     "BUT EN",
+     "MEETING EN",
+     "IDE KN"
+    ],
+    "same": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: capability card navigates to its tool",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: 3D field animates in view and pauses off-screen",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "atTop": [
+     "true",
+     "false"
+    ],
+    "atBottom": [
+     "false",
+     "true"
+    ]
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: prefers-reduced-motion gives a still frame and visible content",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "animating": [
+     "false",
+     "false"
+    ],
+    "drawn": 58307,
+    "hidden": 0,
+    "marquee": "none"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "landing: backend unreachable → no stuck loaders, explicit message",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "skeletons": 0,
+    "cards": 9,
+    "message": true,
+    "junk": false
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "command palette: Ctrl+K, search, Enter navigates",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "firstResult": "Transliteration Studio\nRomanized to Kannada, Tamil, Malayalam, Telugu script\nLanguage Intelligence"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "command palette: no-match message and Escape closes",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "sidebar collapse toggles width and persists",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "w0": 244,
+    "w1": 56
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "status popover shows engines",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "text": "Language Intelligence\nTransliteration Studio\nSearch tools…\nCtrl\nK\nv2.0.0\nSYSTEM STATUS\nAPI\nv2.0.0 · 4 ms\nLID v2.0\nloaded\nLID v1.1\nloaded\nSentiment models\n6\nTransliteration\nkn, ta, ml, te\nStarted\n2026-"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "detector: type, run, result, token inspector, tabs",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "dominant": "DOMINANT LANGUAGE Kannada 98.8%",
+    "tokens": 7,
+    "inspector": "Token inspector meeting #5 · [28, 35) English Latin Confidence 0.859 Type heuristic (v1.1 context decoder; not calibrated) Source v1.1 word-model + sentence-con",
+    "tabs": {
+     "Explanation": 538,
+     "Token table": 403,
+     "Probabilities": 310
+    }
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "detector: samples dropdown, Clear disables run, Ctrl+Enter runs",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "sample": "meeru ela unnaru",
+    "afterCtrlEnter": "DOMINANT LANGUAGE Telugu 99.9%"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "detector: compare v1.1 toggle adds v1.1 tab",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "detector: insufficient evidence + native script",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "detector: deep link runs on load",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "romanized: analyse + compare spellings",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "words": 3,
+    "same": "2 OF 3 POSITIONS SHARE A VARIANT KEY"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "code-mixing: run, timeline, tagger switch, tabs",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "cmi": "CMI 42.86 0 = monolingual",
+    "rows": 7
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "transliteration: languages, run, choose candidate, copy",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "langs": [
+     "Kannada",
+     "Tamil",
+     "Malayalam",
+     "Telugu"
+    ],
+    "out1": "TAMIL SCRIPT\nCopy\n\nவணக்கம் எப்படி இருக்கீங்க\n\n0 ambiguous words\nclick an underli",
+    "out2": "TAMIL SCRIPT\nCopy\n\nவணக்காம் எப்படி இருக்கீங்க\n\n0 ambiguous words\nclick an underl",
+    "copied": "ERR Failed to execute 'readText' on 'Clipboard': Document is",
+    "copy": "ok"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "sentiment: classify, explanation, model features tab",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "sentiment: unsupported language message",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "text": "stic Regression\nLinear SVM\nAuto\nkn\nta\nml\nRoute v1.1\nRoute v2.0\n29 / 2000 chars · Ctrl ↵ to run\nClassify\nPrediction\nDetected Romanized Telugu. Sentiment models were trained only on Kannada, Tamil and Malayalam (DravidianCodeMix). Choose a model language manually to run an out-of-distribution predicti"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "/lab/keywords: run with default input",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "/lab/topics: run with default input",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "/lab/similarity: run with default input",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "/lab/summarization: run with default input",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "keywords: method switch + too-short input error state",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "err": "Keyword extraction needs at least 3 words.\nRetry"
+   },
+   "newConsole": [
+    {
+     "type": "log",
+     "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+     "url": "http://127.0.0.1:8010/api/nlp/keywords",
+     "at": "http://127.0.0.1:8010/lab/keywords"
+    }
+   ],
+   "newExceptions": [],
+   "newHttpErrors": [
+    {
+     "status": 422,
+     "url": "http://127.0.0.1:8010/api/nlp/keywords",
+     "at": "http://127.0.0.1:8010/lab/keywords"
+    }
+   ]
+  },
+  {
+   "name": "topics: fewer than 4 documents disables run",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "registry: search + family filter + open detail",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "all": 14,
+    "filtered": 4,
+    "sent": 6
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "benchmarks: every tab renders content",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "out": {
+     "Tokens & words": {
+      "len": 1631,
+      "svg": 0,
+      "alerts": 0
+     },
+     "Model selection": {
+      "len": 2994,
+      "svg": 3,
+      "alerts": 0
+     },
+     "Sentiment": {
+      "len": 3142,
+      "svg": 7,
+      "alerts": 0
+     },
+     "Transliteration": {
+      "len": 846,
+      "svg": 4,
+      "alerts": 0
+     },
+     "v1 historical": {
+      "len": 3932,
+      "svg": 16,
+      "alerts": 0
+     },
+     "Language ID": {
+      "len": 4234,
+      "svg": 8,
+      "alerts": 0
+     }
+    }
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "benchmarks: charts draw bars; system toggle + slice + confusion switch",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "bars0": 36,
+    "bars1": 48,
+    "cmCells": 42
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "datasets: select dataset, kind filter, comment browser paging",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "goldOnly": 1
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "experiments: filter + expand row",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "n0": 31,
+    "n1": 4
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "workbench: full pipeline run",
+   "pass": true,
+   "detail": {
+    "pass": true
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "error state + retry when an API call fails",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "alert": "Cannot reach the ECHO backend. Is it running on port 8000?\nRetry"
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": [
+     "DIV.marquee-track",
+     "DIV.flex shrink-0 items-center",
+     "SPAN.flex items-center whitespace-nowrap pl-10 text-[15px] text-f"
+    ]
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/language?text=Naan%20college%20ku%20poren%20but%20today%20holiday",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/code-mixing?text=Naanu%20office%20ge%20hogbeku%20but%20meeting%20ide",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/transliteration?lang=te&text=meeru%20ela%20unnaru",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/benchmarks",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/registry",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/datasets",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/experiments",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/sentiment",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone /lab/romanized",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "phone: menu opens drawer and navigates",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "x": 0,
+    "x2": -244
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": [
+     "DIV.marquee-track",
+     "DIV.flex shrink-0 items-center",
+     "SPAN.flex items-center whitespace-nowrap pl-10 text-[15px] text-f"
+    ]
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/language?text=Naan%20college%20ku%20poren%20but%20today%20holiday",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/code-mixing?text=Naanu%20office%20ge%20hogbeku%20but%20meeting%20ide",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/transliteration?lang=te&text=meeru%20ela%20unnaru",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/benchmarks",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/registry",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/datasets",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/experiments",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/sentiment",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "tablet /lab/romanized",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "overflowX": 0,
+    "offenders": []
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  },
+  {
+   "name": "a11y: buttons have names; images/svgs; one h1 per page",
+   "pass": true,
+   "detail": {
+    "pass": true,
+    "out": {
+     "/": {
+      "unnamedButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": 1,
+      "lang": "en"
+     },
+     "/lab": {
+      "unnamedButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": 1,
+      "lang": "en"
+     },
+     "/lab/language": {
+      "unnamedButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": 1,
+      "lang": "en"
+     },
+     "/lab/benchmarks": {
+      "unnamedButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": 1,
+      "lang": "en"
+     },
+     "/lab/datasets": {
+      "unnamedButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": 1,
+      "lang": "en"
+     }
+    }
+   },
+   "newConsole": [],
+   "newExceptions": [],
+   "newHttpErrors": []
+  }
+ ],
+ "events": {
+  "console": [
+   {
+    "type": "log",
+    "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "url": "http://127.0.0.1:8010/api/nlp/keywords",
+    "at": "http://127.0.0.1:8010/lab/keywords"
+   }
+  ],
+  "exceptions": [],
+  "failed": [
+   {
+    "error": "",
+    "at": "http://127.0.0.1:8010/"
+   },
+   {
+    "error": "",
+    "at": "http://127.0.0.1:8010/"
+   },
+   {
+    "error": "",
+    "at": "http://127.0.0.1:8010/"
+   },
+   {
+    "error": "",
+    "at": "http://127.0.0.1:8010/lab/registry"
+   }
+  ],
+  "http": [
+   {
+    "status": 422,
+    "url": "http://127.0.0.1:8010/api/nlp/keywords",
+    "at": "http://127.0.0.1:8010/lab/keywords"
+   }
+  ]
+ }
+}

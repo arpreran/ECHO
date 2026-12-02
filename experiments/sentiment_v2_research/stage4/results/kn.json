@@ -1,0 +1,6914 @@
+{
+ "lang": "kn",
+ "data": {
+  "train": {
+   "mixed": 530,
+   "positive": 2623,
+   "neutral": 654,
+   "negative": 1179
+  },
+  "dev": {
+   "neutral": 77,
+   "mixed": 68,
+   "negative": 156,
+   "positive": 309
+  },
+  "test": {
+   "positive": 332,
+   "neutral": 81,
+   "negative": 142,
+   "mixed": 71
+  }
+ },
+ "grid": [
+  {
+   "config": "char",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5537,
+   "dev_macro_f1_3_nonmixed": 0.692,
+   "seconds": 1.0
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5495,
+   "dev_macro_f1_3_nonmixed": 0.6875,
+   "seconds": 1.6
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5588,
+   "dev_macro_f1_3_nonmixed": 0.7025,
+   "seconds": 2.1
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5409,
+   "dev_macro_f1_3_nonmixed": 0.6803,
+   "seconds": 0.1
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.565,
+   "dev_macro_f1_3_nonmixed": 0.7143,
+   "seconds": 0.1
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5632,
+   "dev_macro_f1_3_nonmixed": 0.7153,
+   "seconds": 0.1
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5512,
+   "dev_macro_f1_3_nonmixed": 0.6787,
+   "seconds": 1.8
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5512,
+   "dev_macro_f1_3_nonmixed": 0.6845,
+   "seconds": 2.6
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5573,
+   "dev_macro_f1_3_nonmixed": 0.6917,
+   "seconds": 2.4
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5528,
+   "dev_macro_f1_3_nonmixed": 0.7001,
+   "seconds": 0.1
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5815,
+   "dev_macro_f1_3_nonmixed": 0.7192,
+   "seconds": 0.1
+  },
+  {
+   "config": "char",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5779,
+   "dev_macro_f1_3_nonmixed": 0.713,
+   "seconds": 0.2
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5561,
+   "dev_macro_f1_3_nonmixed": 0.6878,
+   "seconds": 1.3
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5441,
+   "dev_macro_f1_3_nonmixed": 0.6848,
+   "seconds": 1.9
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5533,
+   "dev_macro_f1_3_nonmixed": 0.6956,
+   "seconds": 2.5
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5408,
+   "dev_macro_f1_3_nonmixed": 0.6753,
+   "seconds": 0.1
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5659,
+   "dev_macro_f1_3_nonmixed": 0.7045,
+   "seconds": 0.3
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5734,
+   "dev_macro_f1_3_nonmixed": 0.7221,
+   "seconds": 0.5
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5522,
+   "dev_macro_f1_3_nonmixed": 0.6787,
+   "seconds": 2.0
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5544,
+   "dev_macro_f1_3_nonmixed": 0.6884,
+   "seconds": 2.7
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5568,
+   "dev_macro_f1_3_nonmixed": 0.6882,
+   "seconds": 3.3
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.542,
+   "dev_macro_f1_3_nonmixed": 0.6836,
+   "seconds": 0.2
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5779,
+   "dev_macro_f1_3_nonmixed": 0.7144,
+   "seconds": 0.6
+  },
+  {
+   "config": "char",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5812,
+   "dev_macro_f1_3_nonmixed": 0.7178,
+   "seconds": 1.0
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5512,
+   "dev_macro_f1_3_nonmixed": 0.6891,
+   "seconds": 2.8
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5593,
+   "dev_macro_f1_3_nonmixed": 0.6926,
+   "seconds": 3.7
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5513,
+   "dev_macro_f1_3_nonmixed": 0.6789,
+   "seconds": 4.5
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5507,
+   "dev_macro_f1_3_nonmixed": 0.6931,
+   "seconds": 0.1
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5678,
+   "dev_macro_f1_3_nonmixed": 0.7065,
+   "seconds": 0.2
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.573,
+   "dev_macro_f1_3_nonmixed": 0.7035,
+   "seconds": 0.3
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5646,
+   "dev_macro_f1_3_nonmixed": 0.7058,
+   "seconds": 4.6
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5676,
+   "dev_macro_f1_3_nonmixed": 0.6992,
+   "seconds": 5.7
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5533,
+   "dev_macro_f1_3_nonmixed": 0.6867,
+   "seconds": 6.4
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5639,
+   "dev_macro_f1_3_nonmixed": 0.6994,
+   "seconds": 0.2
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5938,
+   "dev_macro_f1_3_nonmixed": 0.7229,
+   "seconds": 0.4
+  },
+  {
+   "config": "word+char+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5685,
+   "dev_macro_f1_3_nonmixed": 0.7044,
+   "seconds": 0.6
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5515,
+   "dev_macro_f1_3_nonmixed": 0.691,
+   "seconds": 2.5
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5605,
+   "dev_macro_f1_3_nonmixed": 0.6895,
+   "seconds": 3.4
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5599,
+   "dev_macro_f1_3_nonmixed": 0.687,
+   "seconds": 4.1
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5639,
+   "dev_macro_f1_3_nonmixed": 0.6878,
+   "seconds": 0.2
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5779,
+   "dev_macro_f1_3_nonmixed": 0.7121,
+   "seconds": 0.3
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5818,
+   "dev_macro_f1_3_nonmixed": 0.7092,
+   "seconds": 0.5
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5587,
+   "dev_macro_f1_3_nonmixed": 0.6987,
+   "seconds": 4.8
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5687,
+   "dev_macro_f1_3_nonmixed": 0.6975,
+   "seconds": 6.4
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5654,
+   "dev_macro_f1_3_nonmixed": 0.6965,
+   "seconds": 7.1
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5618,
+   "dev_macro_f1_3_nonmixed": 0.6954,
+   "seconds": 0.4
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5926,
+   "dev_macro_f1_3_nonmixed": 0.7243,
+   "seconds": 0.8
+  },
+  {
+   "config": "word+char+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5707,
+   "dev_macro_f1_3_nonmixed": 0.7074,
+   "seconds": 1.3
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5521,
+   "dev_macro_f1_3_nonmixed": 0.6884,
+   "seconds": 2.8
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5503,
+   "dev_macro_f1_3_nonmixed": 0.6832,
+   "seconds": 3.6
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5572,
+   "dev_macro_f1_3_nonmixed": 0.6867,
+   "seconds": 3.9
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5455,
+   "dev_macro_f1_3_nonmixed": 0.6964,
+   "seconds": 0.1
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5652,
+   "dev_macro_f1_3_nonmixed": 0.7051,
+   "seconds": 0.2
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5744,
+   "dev_macro_f1_3_nonmixed": 0.7007,
+   "seconds": 0.4
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5607,
+   "dev_macro_f1_3_nonmixed": 0.6963,
+   "seconds": 4.6
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5569,
+   "dev_macro_f1_3_nonmixed": 0.6948,
+   "seconds": 6.2
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5563,
+   "dev_macro_f1_3_nonmixed": 0.6985,
+   "seconds": 6.8
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5691,
+   "dev_macro_f1_3_nonmixed": 0.7093,
+   "seconds": 0.3
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5844,
+   "dev_macro_f1_3_nonmixed": 0.721,
+   "seconds": 0.5
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": false,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5773,
+   "dev_macro_f1_3_nonmixed": 0.7177,
+   "seconds": 0.9
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.564,
+   "dev_macro_f1_3_nonmixed": 0.6983,
+   "seconds": 2.5
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5665,
+   "dev_macro_f1_3_nonmixed": 0.6983,
+   "seconds": 3.5
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5638,
+   "dev_macro_f1_3_nonmixed": 0.69,
+   "seconds": 3.9
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5596,
+   "dev_macro_f1_3_nonmixed": 0.6935,
+   "seconds": 0.2
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5638,
+   "dev_macro_f1_3_nonmixed": 0.7028,
+   "seconds": 0.3
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": false,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5876,
+   "dev_macro_f1_3_nonmixed": 0.7124,
+   "seconds": 0.5
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 1.0,
+   "dev_macro_f1_4": 0.5645,
+   "dev_macro_f1_3_nonmixed": 0.7038,
+   "seconds": 4.7
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 3.0,
+   "dev_macro_f1_4": 0.5738,
+   "dev_macro_f1_3_nonmixed": 0.7085,
+   "seconds": 6.3
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "logreg",
+   "C": 10.0,
+   "dev_macro_f1_4": 0.5682,
+   "dev_macro_f1_3_nonmixed": 0.7033,
+   "seconds": 6.4
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.03,
+   "dev_macro_f1_4": 0.5504,
+   "dev_macro_f1_3_nonmixed": 0.6963,
+   "seconds": 0.3
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.1,
+   "dev_macro_f1_4": 0.5865,
+   "dev_macro_f1_3_nonmixed": 0.7193,
+   "seconds": 0.7
+  },
+  {
+   "config": "word+char+norm+lang",
+   "cues": true,
+   "aug": true,
+   "kind": "linear_svm",
+   "C": 0.3,
+   "dev_macro_f1_4": 0.5781,
+   "dev_macro_f1_3_nonmixed": 0.7176,
+   "seconds": 1.0
+  }
+ ],
+ "augmentation": {
+  "romanized_train_rows": 3444,
+  "augmented_rows": 2991,
+  "transliterator": "ECHO transliteration (Dakshina-trained)"
+ },
+ "selection_rule": "per classifier, highest DEV 4-class macro-F1 (ties: fewer additions)",
+ "models": {
+  "logreg": {
+   "selected": {
+    "config": "word+char+norm+lang",
+    "cues": true,
+    "aug": true,
+    "kind": "logreg",
+    "C": 3.0,
+    "dev_macro_f1_4": 0.5738,
+    "dev_macro_f1_3_nonmixed": 0.7085,
+    "seconds": 6.3
+   },
+   "temperature": 1.1968,
+   "abstention": {
+    "tau": 0.4908,
+    "dev_coverage": 0.7738,
+    "dev_selective_risk": 0.25,
+    "target_risk": 0.25,
+    "min_coverage": 0.5,
+    "rule": "target_risk"
+   },
+   "dev": {
+    "metrics_4class": {
+     "n": 610,
+     "accuracy": 0.6738,
+     "macro_f1": 0.5738,
+     "weighted_f1": 0.6789,
+     "balanced_accuracy": 0.5829,
+     "per_class": {
+      "negative": {
+       "precision": 0.7095,
+       "recall": 0.6731,
+       "f1": 0.6908,
+       "support": 156
+      },
+      "neutral": {
+       "precision": 0.4639,
+       "recall": 0.5844,
+       "f1": 0.5172,
+       "support": 77
+      },
+      "positive": {
+       "precision": 0.8197,
+       "recall": 0.7799,
+       "f1": 0.7993,
+       "support": 309
+      },
+      "mixed": {
+       "precision": 0.2817,
+       "recall": 0.2941,
+       "f1": 0.2878,
+       "support": 68
+      }
+     },
+     "confusion_matrix": {
+      "labels": [
+       "negative",
+       "neutral",
+       "positive",
+       "mixed"
+      ],
+      "rows_true_cols_pred": [
+       [
+        105,
+        8,
+        29,
+        14
+       ],
+       [
+        5,
+        45,
+        10,
+        17
+       ],
+       [
+        23,
+        25,
+        241,
+        20
+       ],
+       [
+        15,
+        19,
+        14,
+        20
+       ]
+      ]
+     }
+    },
+    "calibration": {
+     "ece_15bin": 0.0434,
+     "brier": 0.4573,
+     "nll": 0.8672,
+     "mean_confidence": 0.6533,
+     "accuracy": 0.6738
+    },
+    "calibration_uncalibrated": {
+     "ece_15bin": 0.0487,
+     "brier": 0.4583,
+     "nll": 0.8769,
+     "mean_confidence": 0.6986,
+     "accuracy": 0.6738
+    }
+   },
+   "test_4class": {
+    "n": 626,
+    "accuracy": 0.6725,
+    "macro_f1": 0.5837,
+    "weighted_f1": 0.6736,
+    "balanced_accuracy": 0.5912,
+    "per_class": {
+     "negative": {
+      "precision": 0.6456,
+      "recall": 0.7183,
+      "f1": 0.68,
+      "support": 142
+     },
+     "neutral": {
+      "precision": 0.5056,
+      "recall": 0.5556,
+      "f1": 0.5294,
+      "support": 81
+     },
+     "positive": {
+      "precision": 0.7987,
+      "recall": 0.753,
+      "f1": 0.7752,
+      "support": 332
+     },
+     "mixed": {
+      "precision": 0.3636,
+      "recall": 0.338,
+      "f1": 0.3504,
+      "support": 71
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "negative",
+      "neutral",
+      "positive",
+      "mixed"
+     ],
+     "rows_true_cols_pred": [
+      [
+       102,
+       6,
+       24,
+       10
+      ],
+      [
+       7,
+       45,
+       17,
+       12
+      ],
+      [
+       33,
+       29,
+       250,
+       20
+      ],
+      [
+       16,
+       9,
+       22,
+       24
+      ]
+     ]
+    },
+    "macro_f1_ci95": [
+     0.539,
+     0.6254
+    ],
+    "calibration": {
+     "ece_15bin": 0.0472,
+     "brier": 0.4491,
+     "nll": 0.8575,
+     "mean_confidence": 0.6493,
+     "accuracy": 0.6725
+    },
+    "selective": {
+     "tau": 0.4908,
+     "coverage": 0.754,
+     "selective_accuracy": 0.7542,
+     "full_accuracy": 0.6725
+    }
+   },
+   "test_3class_nonmixed_rows": {
+    "n": 555,
+    "accuracy": 0.7153,
+    "macro_f1": 0.6933,
+    "weighted_f1": 0.7455,
+    "balanced_accuracy": 0.6756,
+    "per_class": {
+     "negative": {
+      "precision": 0.7183,
+      "recall": 0.7183,
+      "f1": 0.7183,
+      "support": 142
+     },
+     "neutral": {
+      "precision": 0.5625,
+      "recall": 0.5556,
+      "f1": 0.559,
+      "support": 81
+     },
+     "positive": {
+      "precision": 0.8591,
+      "recall": 0.753,
+      "f1": 0.8026,
+      "support": 332
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "negative",
+      "neutral",
+      "positive"
+     ],
+     "rows_true_cols_pred": [
+      [
+       102,
+       6,
+       24
+      ],
+      [
+       7,
+       45,
+       17
+      ],
+      [
+       33,
+       29,
+       250
+      ]
+     ]
+    }
+   },
+   "v1_test_rows": {
+    "n": 561,
+    "v1": {
+     "macro_f1": 0.6801
+    },
+    "v2": {
+     "macro_f1": 0.6942,
+     "share_predicted_mixed": 0.0784
+    },
+    "v2_minus_v1": {
+     "delta_macro_f1": 0.014,
+     "ci95": [
+      -0.019,
+      0.0501
+     ],
+     "p_delta_le_0": 0.213
+    },
+    "native_script": {
+     "n": 116,
+     "v1": 0.4491,
+     "v2": 0.4301
+    },
+    "note": "kn DCM test is development-contaminated (decision D2)"
+   },
+   "indicsentiment": {
+    "validation": {
+     "n": 156,
+     "v1_polar_macro_f1": 0.5145,
+     "v2_polar_macro_f1": 0.5893,
+     "v2_minus_v1": {
+      "delta_macro_f1": 0.0749,
+      "ci95": [
+       -0.0055,
+       0.1615
+      ],
+      "p_delta_le_0": 0.0435
+     },
+     "v2_prediction_share": {
+      "mixed": 0.0128,
+      "negative": 0.1731,
+      "neutral": 0.0128,
+      "positive": 0.8013
+     }
+    },
+    "test": {
+     "n": 998,
+     "v1_polar_macro_f1": 0.5169,
+     "v2_polar_macro_f1": 0.572,
+     "v2_minus_v1": {
+      "delta_macro_f1": 0.0551,
+      "ci95": [
+       0.0257,
+       0.0866
+      ],
+      "p_delta_le_0": 0.0
+     },
+     "v2_prediction_share": {
+      "mixed": 0.017,
+      "negative": 0.1623,
+      "neutral": 0.002,
+      "positive": 0.8186
+     }
+    }
+   },
+   "kn_candidate": {
+    "status": "PROVISIONAL: candidate unfrozen (second annotation pending, D1)",
+    "strict_3class": {
+     "n": 315,
+     "accuracy": 0.3714,
+     "macro_f1": 0.3558,
+     "weighted_f1": 0.3418,
+     "balanced_accuracy": 0.4053,
+     "per_class": {
+      "negative": {
+       "precision": 0.3714,
+       "recall": 0.2796,
+       "f1": 0.319,
+       "support": 93
+      },
+      "neutral": {
+       "precision": 0.8261,
+       "recall": 0.145,
+       "f1": 0.2468,
+       "support": 131
+      },
+      "positive": {
+       "precision": 0.3673,
+       "recall": 0.7912,
+       "f1": 0.5017,
+       "support": 91
+      }
+     },
+     "confusion_matrix": {
+      "labels": [
+       "negative",
+       "neutral",
+       "positive"
+      ],
+      "rows_true_cols_pred": [
+       [
+        26,
+        3,
+        52
+       ],
+       [
+        30,
+        19,
+        72
+       ],
+       [
+        14,
+        1,
+        72
+       ]
+      ]
+     },
+     "macro_f1_ci95": [
+      0.2971,
+      0.4058
+     ]
+    },
+    "lenient_3class_macro_f1": 0.374,
+    "v1_strict_3class_macro_f1": 0.3548,
+    "v2_minus_v1_strict_3class": {
+     "delta_macro_f1": 0.001,
+     "ci95": [
+      -0.0475,
+      0.0489
+     ],
+     "p_delta_le_0": 0.496
+    },
+    "four_class": {
+     "n": 357,
+     "accuracy": 0.3473,
+     "macro_f1": 0.299,
+     "weighted_f1": 0.3085,
+     "balanced_accuracy": 0.3456,
+     "per_class": {
+      "negative": {
+       "precision": 0.3291,
+       "recall": 0.2796,
+       "f1": 0.3023,
+       "support": 93
+      },
+      "neutral": {
+       "precision": 0.8261,
+       "recall": 0.145,
+       "f1": 0.2468,
+       "support": 131
+      },
+      "positive": {
+       "precision": 0.3243,
+       "recall": 0.7912,
+       "f1": 0.4601,
+       "support": 91
+      },
+      "mixed": {
+       "precision": 0.2121,
+       "recall": 0.1667,
+       "f1": 0.1867,
+       "support": 42
+      }
+     },
+     "confusion_matrix": {
+      "labels": [
+       "negative",
+       "neutral",
+       "positive",
+       "mixed"
+      ],
+      "rows_true_cols_pred": [
+       [
+        26,
+        3,
+        52,
+        12
+       ],
+       [
+        30,
+        19,
+        72,
+        10
+       ],
+       [
+        14,
+        1,
+        72,
+        4
+       ],
+       [
+        9,
+        0,
+        26,
+        7
+       ]
+      ]
+     },
+     "macro_f1_ci95": [
+      0.2503,
+      0.3489
+     ]
+    },
+    "mixed_rows": {
+     "n": 42,
+     "recall": 0.1667,
+     "predicted_as": {
+      "positive": 26,
+      "mixed": 7,
+      "negative": 9
+     }
+    },
+    "factual_neutral_false_polarity": {
+     "n": 73,
+     "v2": 0.9452,
+     "v1": 0.9726
+    },
+    "per_category_strict_acc": {
+     "code_mixed": {
+      "n": 12,
+      "v2": 0.75,
+      "v1": 0.5
+     },
+     "contrastive": {
+      "n": 24,
+      "v2": 0.3333,
+      "v1": 0.5
+     },
+     "factual_event_polarity": {
+      "n": 16,
+      "v2": 0.1875,
+      "v1": 0.125
+     },
+     "formal_opinion": {
+      "n": 24,
+      "v2": 0.5,
+      "v1": 0.5
+     },
+     "long": {
+      "n": 12,
+      "v2": 0.1667,
+      "v1": 0.25
+     },
+     "mixed": {
+      "n": 30,
+      "v2": 0.1,
+      "v1": 0.0
+     },
+     "negation": {
+      "n": 30,
+      "v2": 0.2333,
+      "v1": 0.3333
+     },
+     "neutral_factual_everyday": {
+      "n": 33,
+      "v2": 0.0303,
+      "v1": 0.0
+     },
+     "neutral_formal": {
+      "n": 24,
+      "v2": 0.0,
+      "v1": 0.0
+     },
+     "question": {
+      "n": 18,
+      "v2": 0.4444,
+      "v1": 0.4444
+     },
+     "romanized": {
+      "n": 36,
+      "v2": 0.4444,
+      "v1": 0.4722
+     },
+     "short": {
+      "n": 18,
+      "v2": 0.5556,
+      "v1": 0.4444
+     },
+     "spelling_variation": {
+      "n": 18,
+      "v2": 0.5,
+      "v1": 0.5556
+     },
+     "strong_negative": {
+      "n": 31,
+      "v2": 0.2258,
+      "v1": 0.1935
+     },
+     "strong_positive": {
+      "n": 31,
+      "v2": 0.9355,
+      "v1": 0.9677
+     }
+    },
+    "per_script_3class_macro_f1": {
+     "native": {
+      "n": 274,
+      "v2": 0.3303,
+      "v1": 0.3262
+     },
+     "romanized": {
+      "n": 31,
+      "v2": 0.4823,
+      "v1": 0.5238
+     },
+     "mixed_script": {
+      "n": 10,
+      "v2": 0.7389,
+      "v1": 0.5889
+     }
+    },
+    "calibration_4class": {
+     "ece_15bin": 0.2016,
+     "brier": 0.7878,
+     "nll": 1.5177,
+     "mean_confidence": 0.5484,
+     "accuracy": 0.3473
+    },
+    "selective_4class": {
+     "tau": 0.4908,
+     "coverage": 0.5882,
+     "selective_accuracy": 0.4238,
+     "full_accuracy": 0.3473
+    },
+    "predictions": [
+     {
+      "id": "kn-eval-0001",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9599
+     },
+     {
+      "id": "kn-eval-0002",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8189
+     },
+     {
+      "id": "kn-eval-0003",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4964
+     },
+     {
+      "id": "kn-eval-0004",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7184
+     },
+     {
+      "id": "kn-eval-0005",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.653
+     },
+     {
+      "id": "kn-eval-0006",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.669
+     },
+     {
+      "id": "kn-eval-0007",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7522
+     },
+     {
+      "id": "kn-eval-0008",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7836
+     },
+     {
+      "id": "kn-eval-0009",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4447
+     },
+     {
+      "id": "kn-eval-0010",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5043
+     },
+     {
+      "id": "kn-eval-0011",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3343
+     },
+     {
+      "id": "kn-eval-0012",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6378
+     },
+     {
+      "id": "kn-eval-0013",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3438
+     },
+     {
+      "id": "kn-eval-0014",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5906
+     },
+     {
+      "id": "kn-eval-0015",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.56
+     },
+     {
+      "id": "kn-eval-0016",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5815
+     },
+     {
+      "id": "kn-eval-0017",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6892
+     },
+     {
+      "id": "kn-eval-0018",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8922
+     },
+     {
+      "id": "kn-eval-0019",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4985
+     },
+     {
+      "id": "kn-eval-0020",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5966
+     },
+     {
+      "id": "kn-eval-0021",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8246
+     },
+     {
+      "id": "kn-eval-0022",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8285
+     },
+     {
+      "id": "kn-eval-0023",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5199
+     },
+     {
+      "id": "kn-eval-0024",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7681
+     },
+     {
+      "id": "kn-eval-0025",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6255
+     },
+     {
+      "id": "kn-eval-0026",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4508
+     },
+     {
+      "id": "kn-eval-0027",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6522
+     },
+     {
+      "id": "kn-eval-0028",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7961
+     },
+     {
+      "id": "kn-eval-0029",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6656
+     },
+     {
+      "id": "kn-eval-0030",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "neutral",
+      "confidence": 0.552
+     },
+     {
+      "id": "kn-eval-0031",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4448
+     },
+     {
+      "id": "kn-eval-0032",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7866
+     },
+     {
+      "id": "kn-eval-0033",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4417
+     },
+     {
+      "id": "kn-eval-0034",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4217
+     },
+     {
+      "id": "kn-eval-0035",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8985
+     },
+     {
+      "id": "kn-eval-0036",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3493
+     },
+     {
+      "id": "kn-eval-0037",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3865
+     },
+     {
+      "id": "kn-eval-0038",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7844
+     },
+     {
+      "id": "kn-eval-0039",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8352
+     },
+     {
+      "id": "kn-eval-0040",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7098
+     },
+     {
+      "id": "kn-eval-0041",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.49
+     },
+     {
+      "id": "kn-eval-0042",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.755
+     },
+     {
+      "id": "kn-eval-0043",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4629
+     },
+     {
+      "id": "kn-eval-0044",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4834
+     },
+     {
+      "id": "kn-eval-0045",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4266
+     },
+     {
+      "id": "kn-eval-0046",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5508
+     },
+     {
+      "id": "kn-eval-0047",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4617
+     },
+     {
+      "id": "kn-eval-0048",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3643
+     },
+     {
+      "id": "kn-eval-0049",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5466
+     },
+     {
+      "id": "kn-eval-0050",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5698
+     },
+     {
+      "id": "kn-eval-0051",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.511
+     },
+     {
+      "id": "kn-eval-0052",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.58
+     },
+     {
+      "id": "kn-eval-0053",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.5173
+     },
+     {
+      "id": "kn-eval-0054",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5418
+     },
+     {
+      "id": "kn-eval-0055",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5684
+     },
+     {
+      "id": "kn-eval-0056",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.4411
+     },
+     {
+      "id": "kn-eval-0057",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5839
+     },
+     {
+      "id": "kn-eval-0058",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5907
+     },
+     {
+      "id": "kn-eval-0059",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5795
+     },
+     {
+      "id": "kn-eval-0060",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4859
+     },
+     {
+      "id": "kn-eval-0061",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6494
+     },
+     {
+      "id": "kn-eval-0062",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3863
+     },
+     {
+      "id": "kn-eval-0063",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4834
+     },
+     {
+      "id": "kn-eval-0064",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.5086
+     },
+     {
+      "id": "kn-eval-0065",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5117
+     },
+     {
+      "id": "kn-eval-0066",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4756
+     },
+     {
+      "id": "kn-eval-0067",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.5615
+     },
+     {
+      "id": "kn-eval-0068",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4367
+     },
+     {
+      "id": "kn-eval-0069",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.507
+     },
+     {
+      "id": "kn-eval-0070",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8197
+     },
+     {
+      "id": "kn-eval-0071",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.5484
+     },
+     {
+      "id": "kn-eval-0072",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3901
+     },
+     {
+      "id": "kn-eval-0073",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4166
+     },
+     {
+      "id": "kn-eval-0074",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6634
+     },
+     {
+      "id": "kn-eval-0075",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6358
+     },
+     {
+      "id": "kn-eval-0076",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6603
+     },
+     {
+      "id": "kn-eval-0077",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6562
+     },
+     {
+      "id": "kn-eval-0078",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3284
+     },
+     {
+      "id": "kn-eval-0079",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4264
+     },
+     {
+      "id": "kn-eval-0080",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5045
+     },
+     {
+      "id": "kn-eval-0081",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5667
+     },
+     {
+      "id": "kn-eval-0082",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5322
+     },
+     {
+      "id": "kn-eval-0083",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5333
+     },
+     {
+      "id": "kn-eval-0084",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6322
+     },
+     {
+      "id": "kn-eval-0085",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5104
+     },
+     {
+      "id": "kn-eval-0086",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4511
+     },
+     {
+      "id": "kn-eval-0087",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4828
+     },
+     {
+      "id": "kn-eval-0088",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4455
+     },
+     {
+      "id": "kn-eval-0089",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4352
+     },
+     {
+      "id": "kn-eval-0090",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5177
+     },
+     {
+      "id": "kn-eval-0091",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4587
+     },
+     {
+      "id": "kn-eval-0092",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6686
+     },
+     {
+      "id": "kn-eval-0093",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4466
+     },
+     {
+      "id": "kn-eval-0094",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5188
+     },
+     {
+      "id": "kn-eval-0095",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5423
+     },
+     {
+      "id": "kn-eval-0096",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5044
+     },
+     {
+      "id": "kn-eval-0097",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4599
+     },
+     {
+      "id": "kn-eval-0098",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5633
+     },
+     {
+      "id": "kn-eval-0099",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.618
+     },
+     {
+      "id": "kn-eval-0100",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5957
+     },
+     {
+      "id": "kn-eval-0101",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4569
+     },
+     {
+      "id": "kn-eval-0102",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3885
+     },
+     {
+      "id": "kn-eval-0103",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5187
+     },
+     {
+      "id": "kn-eval-0104",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7656
+     },
+     {
+      "id": "kn-eval-0105",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3804
+     },
+     {
+      "id": "kn-eval-0106",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6557
+     },
+     {
+      "id": "kn-eval-0107",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5483
+     },
+     {
+      "id": "kn-eval-0108",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5632
+     },
+     {
+      "id": "kn-eval-0109",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3819
+     },
+     {
+      "id": "kn-eval-0110",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6007
+     },
+     {
+      "id": "kn-eval-0111",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4394
+     },
+     {
+      "id": "kn-eval-0112",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.684
+     },
+     {
+      "id": "kn-eval-0113",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4396
+     },
+     {
+      "id": "kn-eval-0114",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5729
+     },
+     {
+      "id": "kn-eval-0115",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6547
+     },
+     {
+      "id": "kn-eval-0116",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.697
+     },
+     {
+      "id": "kn-eval-0117",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4426
+     },
+     {
+      "id": "kn-eval-0118",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3819
+     },
+     {
+      "id": "kn-eval-0119",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4433
+     },
+     {
+      "id": "kn-eval-0120",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7344
+     },
+     {
+      "id": "kn-eval-0121",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5644
+     },
+     {
+      "id": "kn-eval-0122",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5991
+     },
+     {
+      "id": "kn-eval-0123",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6641
+     },
+     {
+      "id": "kn-eval-0124",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8934
+     },
+     {
+      "id": "kn-eval-0125",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6716
+     },
+     {
+      "id": "kn-eval-0126",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5735
+     },
+     {
+      "id": "kn-eval-0127",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8486
+     },
+     {
+      "id": "kn-eval-0128",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7264
+     },
+     {
+      "id": "kn-eval-0129",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7793
+     },
+     {
+      "id": "kn-eval-0130",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4281
+     },
+     {
+      "id": "kn-eval-0131",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6174
+     },
+     {
+      "id": "kn-eval-0132",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.785
+     },
+     {
+      "id": "kn-eval-0133",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4936
+     },
+     {
+      "id": "kn-eval-0134",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5506
+     },
+     {
+      "id": "kn-eval-0135",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6038
+     },
+     {
+      "id": "kn-eval-0136",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4681
+     },
+     {
+      "id": "kn-eval-0137",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7573
+     },
+     {
+      "id": "kn-eval-0138",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8153
+     },
+     {
+      "id": "kn-eval-0139",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4618
+     },
+     {
+      "id": "kn-eval-0140",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8313
+     },
+     {
+      "id": "kn-eval-0141",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7128
+     },
+     {
+      "id": "kn-eval-0142",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7652
+     },
+     {
+      "id": "kn-eval-0143",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4989
+     },
+     {
+      "id": "kn-eval-0144",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4784
+     },
+     {
+      "id": "kn-eval-0145",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6538
+     },
+     {
+      "id": "kn-eval-0146",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6397
+     },
+     {
+      "id": "kn-eval-0147",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7414
+     },
+     {
+      "id": "kn-eval-0148",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5452
+     },
+     {
+      "id": "kn-eval-0149",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6289
+     },
+     {
+      "id": "kn-eval-0150",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5203
+     },
+     {
+      "id": "kn-eval-0151",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.4981
+     },
+     {
+      "id": "kn-eval-0152",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4679
+     },
+     {
+      "id": "kn-eval-0153",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.3539
+     },
+     {
+      "id": "kn-eval-0154",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3323
+     },
+     {
+      "id": "kn-eval-0155",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3799
+     },
+     {
+      "id": "kn-eval-0156",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7184
+     },
+     {
+      "id": "kn-eval-0157",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3472
+     },
+     {
+      "id": "kn-eval-0158",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7004
+     },
+     {
+      "id": "kn-eval-0159",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4441
+     },
+     {
+      "id": "kn-eval-0160",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7692
+     },
+     {
+      "id": "kn-eval-0161",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4921
+     },
+     {
+      "id": "kn-eval-0162",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4053
+     },
+     {
+      "id": "kn-eval-0163",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6514
+     },
+     {
+      "id": "kn-eval-0164",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3602
+     },
+     {
+      "id": "kn-eval-0165",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.576
+     },
+     {
+      "id": "kn-eval-0166",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4615
+     },
+     {
+      "id": "kn-eval-0167",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3779
+     },
+     {
+      "id": "kn-eval-0168",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5249
+     },
+     {
+      "id": "kn-eval-0169",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4623
+     },
+     {
+      "id": "kn-eval-0170",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6453
+     },
+     {
+      "id": "kn-eval-0171",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4421
+     },
+     {
+      "id": "kn-eval-0172",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4978
+     },
+     {
+      "id": "kn-eval-0173",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5381
+     },
+     {
+      "id": "kn-eval-0174",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5497
+     },
+     {
+      "id": "kn-eval-0175",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5407
+     },
+     {
+      "id": "kn-eval-0176",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4371
+     },
+     {
+      "id": "kn-eval-0177",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6625
+     },
+     {
+      "id": "kn-eval-0178",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6201
+     },
+     {
+      "id": "kn-eval-0179",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3757
+     },
+     {
+      "id": "kn-eval-0180",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5724
+     },
+     {
+      "id": "kn-eval-0181",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3281
+     },
+     {
+      "id": "kn-eval-0182",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6106
+     },
+     {
+      "id": "kn-eval-0183",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5639
+     },
+     {
+      "id": "kn-eval-0184",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6381
+     },
+     {
+      "id": "kn-eval-0185",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3919
+     },
+     {
+      "id": "kn-eval-0186",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5847
+     },
+     {
+      "id": "kn-eval-0187",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4639
+     },
+     {
+      "id": "kn-eval-0188",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4178
+     },
+     {
+      "id": "kn-eval-0189",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6784
+     },
+     {
+      "id": "kn-eval-0190",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4372
+     },
+     {
+      "id": "kn-eval-0191",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3172
+     },
+     {
+      "id": "kn-eval-0192",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4477
+     },
+     {
+      "id": "kn-eval-0193",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.4912
+     },
+     {
+      "id": "kn-eval-0194",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3718
+     },
+     {
+      "id": "kn-eval-0195",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.4732
+     },
+     {
+      "id": "kn-eval-0196",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.6988
+     },
+     {
+      "id": "kn-eval-0197",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3973
+     },
+     {
+      "id": "kn-eval-0198",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4025
+     },
+     {
+      "id": "kn-eval-0199",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6286
+     },
+     {
+      "id": "kn-eval-0200",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4269
+     },
+     {
+      "id": "kn-eval-0201",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4024
+     },
+     {
+      "id": "kn-eval-0202",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.41
+     },
+     {
+      "id": "kn-eval-0203",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3983
+     },
+     {
+      "id": "kn-eval-0204",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.5658
+     },
+     {
+      "id": "kn-eval-0205",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5987
+     },
+     {
+      "id": "kn-eval-0206",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4677
+     },
+     {
+      "id": "kn-eval-0207",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4346
+     },
+     {
+      "id": "kn-eval-0208",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4834
+     },
+     {
+      "id": "kn-eval-0209",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4933
+     },
+     {
+      "id": "kn-eval-0210",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3693
+     },
+     {
+      "id": "kn-eval-0211",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.8121
+     },
+     {
+      "id": "kn-eval-0212",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4363
+     },
+     {
+      "id": "kn-eval-0213",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3896
+     },
+     {
+      "id": "kn-eval-0214",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6052
+     },
+     {
+      "id": "kn-eval-0215",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.739
+     },
+     {
+      "id": "kn-eval-0216",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4976
+     },
+     {
+      "id": "kn-eval-0217",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.5904
+     },
+     {
+      "id": "kn-eval-0218",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.5049
+     },
+     {
+      "id": "kn-eval-0219",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "neutral",
+      "confidence": 0.364
+     },
+     {
+      "id": "kn-eval-0220",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.7931
+     },
+     {
+      "id": "kn-eval-0221",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5773
+     },
+     {
+      "id": "kn-eval-0222",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4742
+     },
+     {
+      "id": "kn-eval-0223",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5068
+     },
+     {
+      "id": "kn-eval-0224",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4963
+     },
+     {
+      "id": "kn-eval-0225",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3463
+     },
+     {
+      "id": "kn-eval-0226",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4725
+     },
+     {
+      "id": "kn-eval-0227",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.7715
+     },
+     {
+      "id": "kn-eval-0228",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3557
+     },
+     {
+      "id": "kn-eval-0229",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.6192
+     },
+     {
+      "id": "kn-eval-0230",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4763
+     },
+     {
+      "id": "kn-eval-0231",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5392
+     },
+     {
+      "id": "kn-eval-0232",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4222
+     },
+     {
+      "id": "kn-eval-0233",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3936
+     },
+     {
+      "id": "kn-eval-0234",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6753
+     },
+     {
+      "id": "kn-eval-0235",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.523
+     },
+     {
+      "id": "kn-eval-0236",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5265
+     },
+     {
+      "id": "kn-eval-0237",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.4341
+     },
+     {
+      "id": "kn-eval-0238",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4203
+     },
+     {
+      "id": "kn-eval-0239",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.8122
+     },
+     {
+      "id": "kn-eval-0240",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7401
+     },
+     {
+      "id": "kn-eval-0241",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8378
+     },
+     {
+      "id": "kn-eval-0242",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4143
+     },
+     {
+      "id": "kn-eval-0243",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4069
+     },
+     {
+      "id": "kn-eval-0244",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3221
+     },
+     {
+      "id": "kn-eval-0245",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3544
+     },
+     {
+      "id": "kn-eval-0246",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.6034
+     },
+     {
+      "id": "kn-eval-0247",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "neutral",
+      "confidence": 0.4961
+     },
+     {
+      "id": "kn-eval-0248",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3047
+     },
+     {
+      "id": "kn-eval-0249",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3589
+     },
+     {
+      "id": "kn-eval-0250",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6019
+     },
+     {
+      "id": "kn-eval-0251",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.4012
+     },
+     {
+      "id": "kn-eval-0252",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4065
+     },
+     {
+      "id": "kn-eval-0253",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.5939
+     },
+     {
+      "id": "kn-eval-0254",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.376
+     },
+     {
+      "id": "kn-eval-0255",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4919
+     },
+     {
+      "id": "kn-eval-0256",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3724
+     },
+     {
+      "id": "kn-eval-0257",
+      "gold": "positive",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.2984
+     },
+     {
+      "id": "kn-eval-0258",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.4295
+     },
+     {
+      "id": "kn-eval-0259",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.2944
+     },
+     {
+      "id": "kn-eval-0260",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5385
+     },
+     {
+      "id": "kn-eval-0261",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4504
+     },
+     {
+      "id": "kn-eval-0262",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8176
+     },
+     {
+      "id": "kn-eval-0263",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9833
+     },
+     {
+      "id": "kn-eval-0264",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9198
+     },
+     {
+      "id": "kn-eval-0265",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5593
+     },
+     {
+      "id": "kn-eval-0266",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.823
+     },
+     {
+      "id": "kn-eval-0267",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3482
+     },
+     {
+      "id": "kn-eval-0268",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8137
+     },
+     {
+      "id": "kn-eval-0269",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "neutral",
+      "confidence": 0.3219
+     },
+     {
+      "id": "kn-eval-0270",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "neutral",
+      "confidence": 0.3886
+     },
+     {
+      "id": "kn-eval-0271",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "neutral",
+      "confidence": 0.703
+     },
+     {
+      "id": "kn-eval-0272",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6706
+     },
+     {
+      "id": "kn-eval-0273",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "neutral",
+      "confidence": 0.3669
+     },
+     {
+      "id": "kn-eval-0274",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.4783
+     },
+     {
+      "id": "kn-eval-0275",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3689
+     },
+     {
+      "id": "kn-eval-0276",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.4928
+     },
+     {
+      "id": "kn-eval-0277",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3753
+     },
+     {
+      "id": "kn-eval-0278",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4038
+     },
+     {
+      "id": "kn-eval-0279",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3946
+     },
+     {
+      "id": "kn-eval-0280",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7682
+     },
+     {
+      "id": "kn-eval-0281",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3906
+     },
+     {
+      "id": "kn-eval-0282",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6741
+     },
+     {
+      "id": "kn-eval-0283",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4407
+     },
+     {
+      "id": "kn-eval-0284",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7903
+     },
+     {
+      "id": "kn-eval-0285",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4202
+     },
+     {
+      "id": "kn-eval-0286",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4436
+     },
+     {
+      "id": "kn-eval-0287",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.542
+     },
+     {
+      "id": "kn-eval-0288",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.5637
+     },
+     {
+      "id": "kn-eval-0289",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.6605
+     },
+     {
+      "id": "kn-eval-0290",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6161
+     },
+     {
+      "id": "kn-eval-0291",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7871
+     },
+     {
+      "id": "kn-eval-0292",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6597
+     },
+     {
+      "id": "kn-eval-0293",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6425
+     },
+     {
+      "id": "kn-eval-0294",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7792
+     },
+     {
+      "id": "kn-eval-0295",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8597
+     },
+     {
+      "id": "kn-eval-0296",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.5741
+     },
+     {
+      "id": "kn-eval-0297",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3955
+     },
+     {
+      "id": "kn-eval-0298",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3857
+     },
+     {
+      "id": "kn-eval-0299",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.3209
+     },
+     {
+      "id": "kn-eval-0300",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3597
+     },
+     {
+      "id": "kn-eval-0301",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6708
+     },
+     {
+      "id": "kn-eval-0302",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6772
+     },
+     {
+      "id": "kn-eval-0303",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5869
+     },
+     {
+      "id": "kn-eval-0304",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7335
+     },
+     {
+      "id": "kn-eval-0305",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8642
+     },
+     {
+      "id": "kn-eval-0306",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8824
+     },
+     {
+      "id": "kn-eval-0307",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4522
+     },
+     {
+      "id": "kn-eval-0308",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7692
+     },
+     {
+      "id": "kn-eval-0309",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3794
+     },
+     {
+      "id": "kn-eval-0310",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7994
+     },
+     {
+      "id": "kn-eval-0311",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9271
+     },
+     {
+      "id": "kn-eval-0312",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3911
+     },
+     {
+      "id": "kn-eval-0313",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6784
+     },
+     {
+      "id": "kn-eval-0314",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7169
+     },
+     {
+      "id": "kn-eval-0315",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3997
+     },
+     {
+      "id": "kn-eval-0316",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5346
+     },
+     {
+      "id": "kn-eval-0317",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6545
+     },
+     {
+      "id": "kn-eval-0318",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9547
+     },
+     {
+      "id": "kn-eval-0319",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4154
+     },
+     {
+      "id": "kn-eval-0320",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.3374
+     },
+     {
+      "id": "kn-eval-0321",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3903
+     },
+     {
+      "id": "kn-eval-0322",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3199
+     },
+     {
+      "id": "kn-eval-0323",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4276
+     },
+     {
+      "id": "kn-eval-0324",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.453
+     },
+     {
+      "id": "kn-eval-0325",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3044
+     },
+     {
+      "id": "kn-eval-0326",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4933
+     },
+     {
+      "id": "kn-eval-0327",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.3402
+     },
+     {
+      "id": "kn-eval-0328",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4468
+     },
+     {
+      "id": "kn-eval-0329",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.2908
+     },
+     {
+      "id": "kn-eval-0330",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.5076
+     },
+     {
+      "id": "kn-eval-0331",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.5135
+     },
+     {
+      "id": "kn-eval-0332",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4152
+     },
+     {
+      "id": "kn-eval-0333",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6924
+     },
+     {
+      "id": "kn-eval-0334",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6756
+     },
+     {
+      "id": "kn-eval-0335",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3373
+     },
+     {
+      "id": "kn-eval-0336",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.3743
+     },
+     {
+      "id": "kn-eval-0337",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.5259
+     },
+     {
+      "id": "kn-eval-0338",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4237
+     },
+     {
+      "id": "kn-eval-0339",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7195
+     },
+     {
+      "id": "kn-eval-0340",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.763
+     },
+     {
+      "id": "kn-eval-0341",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.7035
+     },
+     {
+      "id": "kn-eval-0342",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.5698
+     },
+     {
+      "id": "kn-eval-0343",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3285
+     },
+     {
+      "id": "kn-eval-0344",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "neutral",
+      "confidence": 0.348
+     },
+     {
+      "id": "kn-eval-0345",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.4312
+     },
+     {
+      "id": "kn-eval-0346",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9201
+     },
+     {
+      "id": "kn-eval-0347",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4153
+     },
+     {
+      "id": "kn-eval-0348",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3205
+     },
+     {
+      "id": "kn-eval-0349",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.5737
+     },
+     {
+      "id": "kn-eval-0350",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5543
+     },
+     {
+      "id": "kn-eval-0351",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.8181
+     },
+     {
+      "id": "kn-eval-0352",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.498
+     },
+     {
+      "id": "kn-eval-0353",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.273
+     },
+     {
+      "id": "kn-eval-0354",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8087
+     },
+     {
+      "id": "kn-eval-0355",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.4782
+     },
+     {
+      "id": "kn-eval-0356",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "neutral",
+      "confidence": 0.6524
+     },
+     {
+      "id": "kn-eval-0357",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3782
+     }
+    ]
+   },
+   "artifact": {
+    "path": "models/sentiment_v2/kn_logreg.joblib",
+    "sha256": "1c2e611cb92da906228834d0dd7221cd818f810a0478877918c636caf60c462b"
+   },
+   "meta": {
+    "model_version": "sentiment-kn-logreg-2.0.0-research",
+    "sentiment_version": "v2",
+    "trained": "2026-12-02",
+    "training_data": "DravidianCodeMix-2020 train (4-class, v2 cleaning) + transliterated romanized rows",
+    "n_train": 7977,
+    "C": 3.0,
+    "licence_note": "research-only (decision D8): augmentation used a Dakshina-trained (CC BY-SA 4.0) transliterator",
+    "dev_macro_f1_4": 0.5738,
+    "test_4class_macro_f1": 0.5837,
+    "test_3class_v1_rows_macro_f1": 0.6942,
+    "temperature": 1.1968,
+    "tau": 0.4908,
+    "candidate_strict_3class_macro_f1": 0.3558
+   }
+  },
+  "linear_svm": {
+   "selected": {
+    "config": "word+char+lang",
+    "cues": false,
+    "aug": true,
+    "kind": "linear_svm",
+    "C": 0.1,
+    "dev_macro_f1_4": 0.5938,
+    "dev_macro_f1_3_nonmixed": 0.7229,
+    "seconds": 0.4
+   },
+   "temperature": 0.4101,
+   "abstention": {
+    "tau": 0.4462,
+    "dev_coverage": 0.8393,
+    "dev_selective_risk": 0.25,
+    "target_risk": 0.25,
+    "min_coverage": 0.5,
+    "rule": "target_risk"
+   },
+   "dev": {
+    "metrics_4class": {
+     "n": 610,
+     "accuracy": 0.7,
+     "macro_f1": 0.5938,
+     "weighted_f1": 0.6935,
+     "balanced_accuracy": 0.5957,
+     "per_class": {
+      "negative": {
+       "precision": 0.7124,
+       "recall": 0.6987,
+       "f1": 0.7055,
+       "support": 156
+      },
+      "neutral": {
+       "precision": 0.4842,
+       "recall": 0.5974,
+       "f1": 0.5349,
+       "support": 77
+      },
+      "positive": {
+       "precision": 0.7937,
+       "recall": 0.822,
+       "f1": 0.8076,
+       "support": 309
+      },
+      "mixed": {
+       "precision": 0.4286,
+       "recall": 0.2647,
+       "f1": 0.3273,
+       "support": 68
+      }
+     },
+     "confusion_matrix": {
+      "labels": [
+       "negative",
+       "neutral",
+       "positive",
+       "mixed"
+      ],
+      "rows_true_cols_pred": [
+       [
+        109,
+        8,
+        30,
+        9
+       ],
+       [
+        2,
+        46,
+        20,
+        9
+       ],
+       [
+        25,
+        24,
+        254,
+        6
+       ],
+       [
+        17,
+        17,
+        16,
+        18
+       ]
+      ]
+     }
+    },
+    "calibration": {
+     "ece_15bin": 0.0304,
+     "brier": 0.4322,
+     "nll": 0.8276,
+     "mean_confidence": 0.6786,
+     "accuracy": 0.7
+    },
+    "calibration_uncalibrated": null
+   },
+   "test_4class": {
+    "n": 626,
+    "accuracy": 0.6773,
+    "macro_f1": 0.5651,
+    "weighted_f1": 0.666,
+    "balanced_accuracy": 0.5626,
+    "per_class": {
+     "negative": {
+      "precision": 0.6242,
+      "recall": 0.6901,
+      "f1": 0.6555,
+      "support": 142
+     },
+     "neutral": {
+      "precision": 0.5181,
+      "recall": 0.5309,
+      "f1": 0.5244,
+      "support": 81
+     },
+     "positive": {
+      "precision": 0.765,
+      "recall": 0.8042,
+      "f1": 0.7841,
+      "support": 332
+     },
+     "mixed": {
+      "precision": 0.4324,
+      "recall": 0.2254,
+      "f1": 0.2963,
+      "support": 71
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "negative",
+      "neutral",
+      "positive",
+      "mixed"
+     ],
+     "rows_true_cols_pred": [
+      [
+       98,
+       8,
+       28,
+       8
+      ],
+      [
+       8,
+       43,
+       25,
+       5
+      ],
+      [
+       35,
+       22,
+       267,
+       8
+      ],
+      [
+       16,
+       10,
+       29,
+       16
+      ]
+     ]
+    },
+    "macro_f1_ci95": [
+     0.5201,
+     0.6147
+    ],
+    "calibration": {
+     "ece_15bin": 0.0401,
+     "brier": 0.4364,
+     "nll": 0.8443,
+     "mean_confidence": 0.6769,
+     "accuracy": 0.6773
+    },
+    "selective": {
+     "tau": 0.4462,
+     "coverage": 0.8435,
+     "selective_accuracy": 0.7462,
+     "full_accuracy": 0.6773
+    }
+   },
+   "test_3class_nonmixed_rows": {
+    "n": 555,
+    "accuracy": 0.7351,
+    "macro_f1": 0.69,
+    "weighted_f1": 0.7486,
+    "balanced_accuracy": 0.6751,
+    "per_class": {
+     "negative": {
+      "precision": 0.695,
+      "recall": 0.6901,
+      "f1": 0.6926,
+      "support": 142
+     },
+     "neutral": {
+      "precision": 0.589,
+      "recall": 0.5309,
+      "f1": 0.5584,
+      "support": 81
+     },
+     "positive": {
+      "precision": 0.8344,
+      "recall": 0.8042,
+      "f1": 0.819,
+      "support": 332
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "negative",
+      "neutral",
+      "positive"
+     ],
+     "rows_true_cols_pred": [
+      [
+       98,
+       8,
+       28
+      ],
+      [
+       8,
+       43,
+       25
+      ],
+      [
+       35,
+       22,
+       267
+      ]
+     ]
+    }
+   },
+   "v1_test_rows": {
+    "n": 561,
+    "v1": {
+     "macro_f1": 0.6925
+    },
+    "v2": {
+     "macro_f1": 0.6939,
+     "share_predicted_mixed": 0.0392
+    },
+    "v2_minus_v1": {
+     "delta_macro_f1": 0.0014,
+     "ci95": [
+      -0.021,
+      0.0237
+     ],
+     "p_delta_le_0": 0.452
+    },
+    "native_script": {
+     "n": 116,
+     "v1": 0.3956,
+     "v2": 0.4474
+    },
+    "note": "kn DCM test is development-contaminated (decision D2)"
+   },
+   "indicsentiment": {
+    "validation": {
+     "n": 156,
+     "v1_polar_macro_f1": 0.3383,
+     "v2_polar_macro_f1": 0.4262,
+     "v2_minus_v1": {
+      "delta_macro_f1": 0.0879,
+      "ci95": [
+       0.0236,
+       0.156
+      ],
+      "p_delta_le_0": 0.008
+     },
+     "v2_prediction_share": {
+      "mixed": 0.0064,
+      "negative": 0.0513,
+      "neutral": 0.0,
+      "positive": 0.9423
+     }
+    },
+    "test": {
+     "n": 998,
+     "v1_polar_macro_f1": 0.3564,
+     "v2_polar_macro_f1": 0.4151,
+     "v2_minus_v1": {
+      "delta_macro_f1": 0.0587,
+      "ci95": [
+       0.0363,
+       0.0799
+      ],
+      "p_delta_le_0": 0.0
+     },
+     "v2_prediction_share": {
+      "mixed": 0.001,
+      "negative": 0.0521,
+      "neutral": 0.002,
+      "positive": 0.9449
+     }
+    }
+   },
+   "kn_candidate": {
+    "status": "PROVISIONAL: candidate unfrozen (second annotation pending, D1)",
+    "strict_3class": {
+     "n": 315,
+     "accuracy": 0.346,
+     "macro_f1": 0.2951,
+     "weighted_f1": 0.2806,
+     "balanced_accuracy": 0.3825,
+     "per_class": {
+      "negative": {
+       "precision": 0.3333,
+       "recall": 0.1505,
+       "f1": 0.2074,
+       "support": 93
+      },
+      "neutral": {
+       "precision": 0.7,
+       "recall": 0.1069,
+       "f1": 0.1854,
+       "support": 131
+      },
+      "positive": {
+       "precision": 0.3403,
+       "recall": 0.8901,
+       "f1": 0.4924,
+       "support": 91
+      }
+     },
+     "confusion_matrix": {
+      "labels": [
+       "negative",
+       "neutral",
+       "positive"
+      ],
+      "rows_true_cols_pred": [
+       [
+        14,
+        5,
+        69
+       ],
+       [
+        23,
+        14,
+        88
+       ],
+       [
+        5,
+        1,
+        81
+       ]
+      ]
+     },
+     "macro_f1_ci95": [
+      0.2413,
+      0.3447
+     ]
+    },
+    "lenient_3class_macro_f1": 0.3153,
+    "v1_strict_3class_macro_f1": 0.2305,
+    "v2_minus_v1_strict_3class": {
+     "delta_macro_f1": 0.0646,
+     "ci95": [
+      0.0228,
+      0.1075
+     ],
+     "p_delta_le_0": 0.0015
+    },
+    "four_class": {
+     "n": 357,
+     "accuracy": 0.3137,
+     "macro_f1": 0.2328,
+     "weighted_f1": 0.2456,
+     "balanced_accuracy": 0.3047,
+     "per_class": {
+      "negative": {
+       "precision": 0.2857,
+       "recall": 0.1505,
+       "f1": 0.1972,
+       "support": 93
+      },
+      "neutral": {
+       "precision": 0.7,
+       "recall": 0.1069,
+       "f1": 0.1854,
+       "support": 131
+      },
+      "positive": {
+       "precision": 0.3,
+       "recall": 0.8901,
+       "f1": 0.4488,
+       "support": 91
+      },
+      "mixed": {
+       "precision": 0.1667,
+       "recall": 0.0714,
+       "f1": 0.1,
+       "support": 42
+      }
+     },
+     "confusion_matrix": {
+      "labels": [
+       "negative",
+       "neutral",
+       "positive",
+       "mixed"
+      ],
+      "rows_true_cols_pred": [
+       [
+        14,
+        5,
+        69,
+        5
+       ],
+       [
+        23,
+        14,
+        88,
+        6
+       ],
+       [
+        5,
+        1,
+        81,
+        4
+       ],
+       [
+        7,
+        0,
+        32,
+        3
+       ]
+      ]
+     },
+     "macro_f1_ci95": [
+      0.1876,
+      0.2765
+     ]
+    },
+    "mixed_rows": {
+     "n": 42,
+     "recall": 0.0714,
+     "predicted_as": {
+      "positive": 32,
+      "negative": 7,
+      "mixed": 3
+     }
+    },
+    "factual_neutral_false_polarity": {
+     "n": 73,
+     "v2": 0.9863,
+     "v1": 1.0
+    },
+    "per_category_strict_acc": {
+     "code_mixed": {
+      "n": 12,
+      "v2": 0.5833,
+      "v1": 0.3333
+     },
+     "contrastive": {
+      "n": 24,
+      "v2": 0.3333,
+      "v1": 0.3333
+     },
+     "factual_event_polarity": {
+      "n": 16,
+      "v2": 0.0,
+      "v1": 0.0
+     },
+     "formal_opinion": {
+      "n": 24,
+      "v2": 0.5,
+      "v1": 0.5
+     },
+     "long": {
+      "n": 12,
+      "v2": 0.1667,
+      "v1": 0.1667
+     },
+     "mixed": {
+      "n": 30,
+      "v2": 0.0,
+      "v1": 0.0
+     },
+     "negation": {
+      "n": 30,
+      "v2": 0.2333,
+      "v1": 0.2667
+     },
+     "neutral_factual_everyday": {
+      "n": 33,
+      "v2": 0.0303,
+      "v1": 0.0
+     },
+     "neutral_formal": {
+      "n": 24,
+      "v2": 0.0,
+      "v1": 0.0
+     },
+     "question": {
+      "n": 18,
+      "v2": 0.3889,
+      "v1": 0.2778
+     },
+     "romanized": {
+      "n": 36,
+      "v2": 0.4167,
+      "v1": 0.4722
+     },
+     "short": {
+      "n": 18,
+      "v2": 0.4444,
+      "v1": 0.2778
+     },
+     "spelling_variation": {
+      "n": 18,
+      "v2": 0.5,
+      "v1": 0.5
+     },
+     "strong_negative": {
+      "n": 31,
+      "v2": 0.1613,
+      "v1": 0.0
+     },
+     "strong_positive": {
+      "n": 31,
+      "v2": 1.0,
+      "v1": 1.0
+     }
+    },
+    "per_script_3class_macro_f1": {
+     "native": {
+      "n": 274,
+      "v2": 0.2724,
+      "v1": 0.1835
+     },
+     "romanized": {
+      "n": 31,
+      "v2": 0.418,
+      "v1": 0.5291
+     },
+     "mixed_script": {
+      "n": 10,
+      "v2": 0.4444,
+      "v1": 0.3333
+     }
+    },
+    "calibration_4class": {
+     "ece_15bin": 0.2624,
+     "brier": 0.8325,
+     "nll": 1.5643,
+     "mean_confidence": 0.5762,
+     "accuracy": 0.3137
+    },
+    "selective_4class": {
+     "tau": 0.4462,
+     "coverage": 0.7003,
+     "selective_accuracy": 0.356,
+     "full_accuracy": 0.3137
+    },
+    "predictions": [
+     {
+      "id": "kn-eval-0001",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9776
+     },
+     {
+      "id": "kn-eval-0002",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8676
+     },
+     {
+      "id": "kn-eval-0003",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5905
+     },
+     {
+      "id": "kn-eval-0004",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7754
+     },
+     {
+      "id": "kn-eval-0005",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6934
+     },
+     {
+      "id": "kn-eval-0006",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7331
+     },
+     {
+      "id": "kn-eval-0007",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7844
+     },
+     {
+      "id": "kn-eval-0008",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8442
+     },
+     {
+      "id": "kn-eval-0009",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6894
+     },
+     {
+      "id": "kn-eval-0010",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6043
+     },
+     {
+      "id": "kn-eval-0011",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4777
+     },
+     {
+      "id": "kn-eval-0012",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7195
+     },
+     {
+      "id": "kn-eval-0013",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3434
+     },
+     {
+      "id": "kn-eval-0014",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6771
+     },
+     {
+      "id": "kn-eval-0015",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7098
+     },
+     {
+      "id": "kn-eval-0016",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6683
+     },
+     {
+      "id": "kn-eval-0017",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.751
+     },
+     {
+      "id": "kn-eval-0018",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9403
+     },
+     {
+      "id": "kn-eval-0019",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5511
+     },
+     {
+      "id": "kn-eval-0020",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7258
+     },
+     {
+      "id": "kn-eval-0021",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8626
+     },
+     {
+      "id": "kn-eval-0022",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8751
+     },
+     {
+      "id": "kn-eval-0023",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5809
+     },
+     {
+      "id": "kn-eval-0024",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.794
+     },
+     {
+      "id": "kn-eval-0025",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7205
+     },
+     {
+      "id": "kn-eval-0026",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5408
+     },
+     {
+      "id": "kn-eval-0027",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7093
+     },
+     {
+      "id": "kn-eval-0028",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8316
+     },
+     {
+      "id": "kn-eval-0029",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.717
+     },
+     {
+      "id": "kn-eval-0030",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6047
+     },
+     {
+      "id": "kn-eval-0031",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5713
+     },
+     {
+      "id": "kn-eval-0032",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8583
+     },
+     {
+      "id": "kn-eval-0033",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4556
+     },
+     {
+      "id": "kn-eval-0034",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3776
+     },
+     {
+      "id": "kn-eval-0035",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9096
+     },
+     {
+      "id": "kn-eval-0036",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3468
+     },
+     {
+      "id": "kn-eval-0037",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3147
+     },
+     {
+      "id": "kn-eval-0038",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8195
+     },
+     {
+      "id": "kn-eval-0039",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.893
+     },
+     {
+      "id": "kn-eval-0040",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7708
+     },
+     {
+      "id": "kn-eval-0041",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3374
+     },
+     {
+      "id": "kn-eval-0042",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8334
+     },
+     {
+      "id": "kn-eval-0043",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5687
+     },
+     {
+      "id": "kn-eval-0044",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4738
+     },
+     {
+      "id": "kn-eval-0045",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5975
+     },
+     {
+      "id": "kn-eval-0046",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6144
+     },
+     {
+      "id": "kn-eval-0047",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3623
+     },
+     {
+      "id": "kn-eval-0048",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4624
+     },
+     {
+      "id": "kn-eval-0049",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6628
+     },
+     {
+      "id": "kn-eval-0050",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7296
+     },
+     {
+      "id": "kn-eval-0051",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6063
+     },
+     {
+      "id": "kn-eval-0052",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7115
+     },
+     {
+      "id": "kn-eval-0053",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4108
+     },
+     {
+      "id": "kn-eval-0054",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5669
+     },
+     {
+      "id": "kn-eval-0055",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6868
+     },
+     {
+      "id": "kn-eval-0056",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4725
+     },
+     {
+      "id": "kn-eval-0057",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7831
+     },
+     {
+      "id": "kn-eval-0058",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6391
+     },
+     {
+      "id": "kn-eval-0059",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6708
+     },
+     {
+      "id": "kn-eval-0060",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5738
+     },
+     {
+      "id": "kn-eval-0061",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7873
+     },
+     {
+      "id": "kn-eval-0062",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3765
+     },
+     {
+      "id": "kn-eval-0063",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4971
+     },
+     {
+      "id": "kn-eval-0064",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3868
+     },
+     {
+      "id": "kn-eval-0065",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.571
+     },
+     {
+      "id": "kn-eval-0066",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3815
+     },
+     {
+      "id": "kn-eval-0067",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.4738
+     },
+     {
+      "id": "kn-eval-0068",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5354
+     },
+     {
+      "id": "kn-eval-0069",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5213
+     },
+     {
+      "id": "kn-eval-0070",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8065
+     },
+     {
+      "id": "kn-eval-0071",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5258
+     },
+     {
+      "id": "kn-eval-0072",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4723
+     },
+     {
+      "id": "kn-eval-0073",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.399
+     },
+     {
+      "id": "kn-eval-0074",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6903
+     },
+     {
+      "id": "kn-eval-0075",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6753
+     },
+     {
+      "id": "kn-eval-0076",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.6479
+     },
+     {
+      "id": "kn-eval-0077",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7151
+     },
+     {
+      "id": "kn-eval-0078",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3818
+     },
+     {
+      "id": "kn-eval-0079",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3723
+     },
+     {
+      "id": "kn-eval-0080",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5813
+     },
+     {
+      "id": "kn-eval-0081",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.609
+     },
+     {
+      "id": "kn-eval-0082",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5769
+     },
+     {
+      "id": "kn-eval-0083",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6136
+     },
+     {
+      "id": "kn-eval-0084",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6611
+     },
+     {
+      "id": "kn-eval-0085",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4282
+     },
+     {
+      "id": "kn-eval-0086",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3886
+     },
+     {
+      "id": "kn-eval-0087",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5989
+     },
+     {
+      "id": "kn-eval-0088",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4754
+     },
+     {
+      "id": "kn-eval-0089",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3886
+     },
+     {
+      "id": "kn-eval-0090",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3978
+     },
+     {
+      "id": "kn-eval-0091",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5741
+     },
+     {
+      "id": "kn-eval-0092",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6455
+     },
+     {
+      "id": "kn-eval-0093",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3976
+     },
+     {
+      "id": "kn-eval-0094",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5408
+     },
+     {
+      "id": "kn-eval-0095",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.643
+     },
+     {
+      "id": "kn-eval-0096",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.616
+     },
+     {
+      "id": "kn-eval-0097",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.396
+     },
+     {
+      "id": "kn-eval-0098",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6786
+     },
+     {
+      "id": "kn-eval-0099",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6284
+     },
+     {
+      "id": "kn-eval-0100",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6314
+     },
+     {
+      "id": "kn-eval-0101",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5431
+     },
+     {
+      "id": "kn-eval-0102",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4404
+     },
+     {
+      "id": "kn-eval-0103",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5815
+     },
+     {
+      "id": "kn-eval-0104",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7923
+     },
+     {
+      "id": "kn-eval-0105",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4107
+     },
+     {
+      "id": "kn-eval-0106",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7201
+     },
+     {
+      "id": "kn-eval-0107",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.567
+     },
+     {
+      "id": "kn-eval-0108",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6287
+     },
+     {
+      "id": "kn-eval-0109",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4144
+     },
+     {
+      "id": "kn-eval-0110",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5548
+     },
+     {
+      "id": "kn-eval-0111",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.544
+     },
+     {
+      "id": "kn-eval-0112",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7052
+     },
+     {
+      "id": "kn-eval-0113",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.458
+     },
+     {
+      "id": "kn-eval-0114",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6125
+     },
+     {
+      "id": "kn-eval-0115",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7269
+     },
+     {
+      "id": "kn-eval-0116",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7067
+     },
+     {
+      "id": "kn-eval-0117",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5978
+     },
+     {
+      "id": "kn-eval-0118",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4718
+     },
+     {
+      "id": "kn-eval-0119",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5179
+     },
+     {
+      "id": "kn-eval-0120",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8015
+     },
+     {
+      "id": "kn-eval-0121",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6206
+     },
+     {
+      "id": "kn-eval-0122",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6523
+     },
+     {
+      "id": "kn-eval-0123",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6948
+     },
+     {
+      "id": "kn-eval-0124",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9386
+     },
+     {
+      "id": "kn-eval-0125",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7378
+     },
+     {
+      "id": "kn-eval-0126",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6385
+     },
+     {
+      "id": "kn-eval-0127",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.857
+     },
+     {
+      "id": "kn-eval-0128",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7301
+     },
+     {
+      "id": "kn-eval-0129",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7896
+     },
+     {
+      "id": "kn-eval-0130",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5066
+     },
+     {
+      "id": "kn-eval-0131",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.711
+     },
+     {
+      "id": "kn-eval-0132",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8517
+     },
+     {
+      "id": "kn-eval-0133",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5738
+     },
+     {
+      "id": "kn-eval-0134",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.618
+     },
+     {
+      "id": "kn-eval-0135",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7013
+     },
+     {
+      "id": "kn-eval-0136",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4329
+     },
+     {
+      "id": "kn-eval-0137",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7965
+     },
+     {
+      "id": "kn-eval-0138",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8421
+     },
+     {
+      "id": "kn-eval-0139",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5345
+     },
+     {
+      "id": "kn-eval-0140",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.83
+     },
+     {
+      "id": "kn-eval-0141",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7153
+     },
+     {
+      "id": "kn-eval-0142",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8067
+     },
+     {
+      "id": "kn-eval-0143",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.583
+     },
+     {
+      "id": "kn-eval-0144",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5204
+     },
+     {
+      "id": "kn-eval-0145",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6983
+     },
+     {
+      "id": "kn-eval-0146",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6733
+     },
+     {
+      "id": "kn-eval-0147",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7802
+     },
+     {
+      "id": "kn-eval-0148",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5729
+     },
+     {
+      "id": "kn-eval-0149",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.712
+     },
+     {
+      "id": "kn-eval-0150",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4958
+     },
+     {
+      "id": "kn-eval-0151",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.375
+     },
+     {
+      "id": "kn-eval-0152",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5104
+     },
+     {
+      "id": "kn-eval-0153",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.406
+     },
+     {
+      "id": "kn-eval-0154",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4371
+     },
+     {
+      "id": "kn-eval-0155",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3128
+     },
+     {
+      "id": "kn-eval-0156",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7337
+     },
+     {
+      "id": "kn-eval-0157",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3927
+     },
+     {
+      "id": "kn-eval-0158",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7484
+     },
+     {
+      "id": "kn-eval-0159",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4621
+     },
+     {
+      "id": "kn-eval-0160",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9208
+     },
+     {
+      "id": "kn-eval-0161",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5227
+     },
+     {
+      "id": "kn-eval-0162",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5273
+     },
+     {
+      "id": "kn-eval-0163",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7429
+     },
+     {
+      "id": "kn-eval-0164",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3587
+     },
+     {
+      "id": "kn-eval-0165",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3633
+     },
+     {
+      "id": "kn-eval-0166",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3655
+     },
+     {
+      "id": "kn-eval-0167",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4874
+     },
+     {
+      "id": "kn-eval-0168",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6388
+     },
+     {
+      "id": "kn-eval-0169",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6942
+     },
+     {
+      "id": "kn-eval-0170",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7965
+     },
+     {
+      "id": "kn-eval-0171",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7328
+     },
+     {
+      "id": "kn-eval-0172",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3861
+     },
+     {
+      "id": "kn-eval-0173",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7342
+     },
+     {
+      "id": "kn-eval-0174",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6946
+     },
+     {
+      "id": "kn-eval-0175",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6629
+     },
+     {
+      "id": "kn-eval-0176",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4022
+     },
+     {
+      "id": "kn-eval-0177",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8361
+     },
+     {
+      "id": "kn-eval-0178",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4632
+     },
+     {
+      "id": "kn-eval-0179",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4646
+     },
+     {
+      "id": "kn-eval-0180",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6018
+     },
+     {
+      "id": "kn-eval-0181",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3293
+     },
+     {
+      "id": "kn-eval-0182",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4109
+     },
+     {
+      "id": "kn-eval-0183",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6536
+     },
+     {
+      "id": "kn-eval-0184",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7018
+     },
+     {
+      "id": "kn-eval-0185",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3827
+     },
+     {
+      "id": "kn-eval-0186",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7358
+     },
+     {
+      "id": "kn-eval-0187",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5699
+     },
+     {
+      "id": "kn-eval-0188",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4147
+     },
+     {
+      "id": "kn-eval-0189",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5134
+     },
+     {
+      "id": "kn-eval-0190",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3433
+     },
+     {
+      "id": "kn-eval-0191",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4177
+     },
+     {
+      "id": "kn-eval-0192",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5359
+     },
+     {
+      "id": "kn-eval-0193",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5198
+     },
+     {
+      "id": "kn-eval-0194",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3555
+     },
+     {
+      "id": "kn-eval-0195",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5304
+     },
+     {
+      "id": "kn-eval-0196",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.6311
+     },
+     {
+      "id": "kn-eval-0197",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5127
+     },
+     {
+      "id": "kn-eval-0198",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3213
+     },
+     {
+      "id": "kn-eval-0199",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6029
+     },
+     {
+      "id": "kn-eval-0200",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4146
+     },
+     {
+      "id": "kn-eval-0201",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5334
+     },
+     {
+      "id": "kn-eval-0202",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.3388
+     },
+     {
+      "id": "kn-eval-0203",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3427
+     },
+     {
+      "id": "kn-eval-0204",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4432
+     },
+     {
+      "id": "kn-eval-0205",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7036
+     },
+     {
+      "id": "kn-eval-0206",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4784
+     },
+     {
+      "id": "kn-eval-0207",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3614
+     },
+     {
+      "id": "kn-eval-0208",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5639
+     },
+     {
+      "id": "kn-eval-0209",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5819
+     },
+     {
+      "id": "kn-eval-0210",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3505
+     },
+     {
+      "id": "kn-eval-0211",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.7853
+     },
+     {
+      "id": "kn-eval-0212",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3511
+     },
+     {
+      "id": "kn-eval-0213",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3809
+     },
+     {
+      "id": "kn-eval-0214",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6781
+     },
+     {
+      "id": "kn-eval-0215",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7402
+     },
+     {
+      "id": "kn-eval-0216",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.4506
+     },
+     {
+      "id": "kn-eval-0217",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4964
+     },
+     {
+      "id": "kn-eval-0218",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.572
+     },
+     {
+      "id": "kn-eval-0219",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3394
+     },
+     {
+      "id": "kn-eval-0220",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.6665
+     },
+     {
+      "id": "kn-eval-0221",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4672
+     },
+     {
+      "id": "kn-eval-0222",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5305
+     },
+     {
+      "id": "kn-eval-0223",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5036
+     },
+     {
+      "id": "kn-eval-0224",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6643
+     },
+     {
+      "id": "kn-eval-0225",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5156
+     },
+     {
+      "id": "kn-eval-0226",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3683
+     },
+     {
+      "id": "kn-eval-0227",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.5698
+     },
+     {
+      "id": "kn-eval-0228",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4056
+     },
+     {
+      "id": "kn-eval-0229",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.4165
+     },
+     {
+      "id": "kn-eval-0230",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.2874
+     },
+     {
+      "id": "kn-eval-0231",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6118
+     },
+     {
+      "id": "kn-eval-0232",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.366
+     },
+     {
+      "id": "kn-eval-0233",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5028
+     },
+     {
+      "id": "kn-eval-0234",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8076
+     },
+     {
+      "id": "kn-eval-0235",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5035
+     },
+     {
+      "id": "kn-eval-0236",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6404
+     },
+     {
+      "id": "kn-eval-0237",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7452
+     },
+     {
+      "id": "kn-eval-0238",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6781
+     },
+     {
+      "id": "kn-eval-0239",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.7241
+     },
+     {
+      "id": "kn-eval-0240",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8358
+     },
+     {
+      "id": "kn-eval-0241",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9141
+     },
+     {
+      "id": "kn-eval-0242",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7199
+     },
+     {
+      "id": "kn-eval-0243",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5831
+     },
+     {
+      "id": "kn-eval-0244",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.3415
+     },
+     {
+      "id": "kn-eval-0245",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3158
+     },
+     {
+      "id": "kn-eval-0246",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.501
+     },
+     {
+      "id": "kn-eval-0247",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4381
+     },
+     {
+      "id": "kn-eval-0248",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.297
+     },
+     {
+      "id": "kn-eval-0249",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.403
+     },
+     {
+      "id": "kn-eval-0250",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.467
+     },
+     {
+      "id": "kn-eval-0251",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.3586
+     },
+     {
+      "id": "kn-eval-0252",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4176
+     },
+     {
+      "id": "kn-eval-0253",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.4913
+     },
+     {
+      "id": "kn-eval-0254",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3158
+     },
+     {
+      "id": "kn-eval-0255",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5254
+     },
+     {
+      "id": "kn-eval-0256",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3391
+     },
+     {
+      "id": "kn-eval-0257",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3753
+     },
+     {
+      "id": "kn-eval-0258",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3431
+     },
+     {
+      "id": "kn-eval-0259",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.2867
+     },
+     {
+      "id": "kn-eval-0260",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6458
+     },
+     {
+      "id": "kn-eval-0261",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4957
+     },
+     {
+      "id": "kn-eval-0262",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.893
+     },
+     {
+      "id": "kn-eval-0263",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9933
+     },
+     {
+      "id": "kn-eval-0264",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9724
+     },
+     {
+      "id": "kn-eval-0265",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6261
+     },
+     {
+      "id": "kn-eval-0266",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8876
+     },
+     {
+      "id": "kn-eval-0267",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4001
+     },
+     {
+      "id": "kn-eval-0268",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8864
+     },
+     {
+      "id": "kn-eval-0269",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3841
+     },
+     {
+      "id": "kn-eval-0270",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3499
+     },
+     {
+      "id": "kn-eval-0271",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.6031
+     },
+     {
+      "id": "kn-eval-0272",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.5469
+     },
+     {
+      "id": "kn-eval-0273",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4413
+     },
+     {
+      "id": "kn-eval-0274",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.4084
+     },
+     {
+      "id": "kn-eval-0275",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4233
+     },
+     {
+      "id": "kn-eval-0276",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4003
+     },
+     {
+      "id": "kn-eval-0277",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.3203
+     },
+     {
+      "id": "kn-eval-0278",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4511
+     },
+     {
+      "id": "kn-eval-0279",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5007
+     },
+     {
+      "id": "kn-eval-0280",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7919
+     },
+     {
+      "id": "kn-eval-0281",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5721
+     },
+     {
+      "id": "kn-eval-0282",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7126
+     },
+     {
+      "id": "kn-eval-0283",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "positive",
+      "confidence": 0.3855
+     },
+     {
+      "id": "kn-eval-0284",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9406
+     },
+     {
+      "id": "kn-eval-0285",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4344
+     },
+     {
+      "id": "kn-eval-0286",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5722
+     },
+     {
+      "id": "kn-eval-0287",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6668
+     },
+     {
+      "id": "kn-eval-0288",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.4737
+     },
+     {
+      "id": "kn-eval-0289",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5636
+     },
+     {
+      "id": "kn-eval-0290",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7236
+     },
+     {
+      "id": "kn-eval-0291",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7828
+     },
+     {
+      "id": "kn-eval-0292",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8978
+     },
+     {
+      "id": "kn-eval-0293",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7807
+     },
+     {
+      "id": "kn-eval-0294",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8578
+     },
+     {
+      "id": "kn-eval-0295",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8879
+     },
+     {
+      "id": "kn-eval-0296",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.5149
+     },
+     {
+      "id": "kn-eval-0297",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4347
+     },
+     {
+      "id": "kn-eval-0298",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5601
+     },
+     {
+      "id": "kn-eval-0299",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3957
+     },
+     {
+      "id": "kn-eval-0300",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4325
+     },
+     {
+      "id": "kn-eval-0301",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6438
+     },
+     {
+      "id": "kn-eval-0302",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.5899
+     },
+     {
+      "id": "kn-eval-0303",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6662
+     },
+     {
+      "id": "kn-eval-0304",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8179
+     },
+     {
+      "id": "kn-eval-0305",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.926
+     },
+     {
+      "id": "kn-eval-0306",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9339
+     },
+     {
+      "id": "kn-eval-0307",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.621
+     },
+     {
+      "id": "kn-eval-0308",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9602
+     },
+     {
+      "id": "kn-eval-0309",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3511
+     },
+     {
+      "id": "kn-eval-0310",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9051
+     },
+     {
+      "id": "kn-eval-0311",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8411
+     },
+     {
+      "id": "kn-eval-0312",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3954
+     },
+     {
+      "id": "kn-eval-0313",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8595
+     },
+     {
+      "id": "kn-eval-0314",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.6925
+     },
+     {
+      "id": "kn-eval-0315",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3944
+     },
+     {
+      "id": "kn-eval-0316",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4913
+     },
+     {
+      "id": "kn-eval-0317",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5764
+     },
+     {
+      "id": "kn-eval-0318",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9626
+     },
+     {
+      "id": "kn-eval-0319",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.5004
+     },
+     {
+      "id": "kn-eval-0320",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3616
+     },
+     {
+      "id": "kn-eval-0321",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.4077
+     },
+     {
+      "id": "kn-eval-0322",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "negative",
+      "confidence": 0.2638
+     },
+     {
+      "id": "kn-eval-0323",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.4669
+     },
+     {
+      "id": "kn-eval-0324",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.2686
+     },
+     {
+      "id": "kn-eval-0325",
+      "gold": "negative",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3101
+     },
+     {
+      "id": "kn-eval-0326",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4158
+     },
+     {
+      "id": "kn-eval-0327",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.3568
+     },
+     {
+      "id": "kn-eval-0328",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.564
+     },
+     {
+      "id": "kn-eval-0329",
+      "gold": "neutral",
+      "v2": "mixed",
+      "v1": "neutral",
+      "confidence": 0.3108
+     },
+     {
+      "id": "kn-eval-0330",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.8121
+     },
+     {
+      "id": "kn-eval-0331",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.3355
+     },
+     {
+      "id": "kn-eval-0332",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.3622
+     },
+     {
+      "id": "kn-eval-0333",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4528
+     },
+     {
+      "id": "kn-eval-0334",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.6989
+     },
+     {
+      "id": "kn-eval-0335",
+      "gold": "neutral",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3677
+     },
+     {
+      "id": "kn-eval-0336",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.3564
+     },
+     {
+      "id": "kn-eval-0337",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4313
+     },
+     {
+      "id": "kn-eval-0338",
+      "gold": "mixed",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.3213
+     },
+     {
+      "id": "kn-eval-0339",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.705
+     },
+     {
+      "id": "kn-eval-0340",
+      "gold": "mixed",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.797
+     },
+     {
+      "id": "kn-eval-0341",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.6133
+     },
+     {
+      "id": "kn-eval-0342",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "negative",
+      "confidence": 0.3928
+     },
+     {
+      "id": "kn-eval-0343",
+      "gold": "positive",
+      "v2": "negative",
+      "v1": "negative",
+      "confidence": 0.2981
+     },
+     {
+      "id": "kn-eval-0344",
+      "gold": "positive",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.3844
+     },
+     {
+      "id": "kn-eval-0345",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.2852
+     },
+     {
+      "id": "kn-eval-0346",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.9453
+     },
+     {
+      "id": "kn-eval-0347",
+      "gold": "negative",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3628
+     },
+     {
+      "id": "kn-eval-0348",
+      "gold": "neutral",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.3482
+     },
+     {
+      "id": "kn-eval-0349",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.584
+     },
+     {
+      "id": "kn-eval-0350",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.4408
+     },
+     {
+      "id": "kn-eval-0351",
+      "gold": "negative",
+      "v2": "mixed",
+      "v1": "positive",
+      "confidence": 0.7863
+     },
+     {
+      "id": "kn-eval-0352",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.4505
+     },
+     {
+      "id": "kn-eval-0353",
+      "gold": "negative",
+      "v2": "neutral",
+      "v1": "positive",
+      "confidence": 0.2867
+     },
+     {
+      "id": "kn-eval-0354",
+      "gold": "positive",
+      "v2": "positive",
+      "v1": "positive",
+      "confidence": 0.7904
+     },
+     {
+      "id": "kn-eval-0355",
+      "gold": "neutral",
+      "v2": "neutral",
+      "v1": "neutral",
+      "confidence": 0.4234
+     },
+     {
+      "id": "kn-eval-0356",
+      "gold": "mixed",
+      "v2": "mixed",
+      "v1": "neutral",
+      "confidence": 0.55
+     },
+     {
+      "id": "kn-eval-0357",
+      "gold": "positive",
+      "v2": "mixed",
+      "v1": "negative",
+      "confidence": 0.2903
+     }
+    ]
+   },
+   "artifact": {
+    "path": "models/sentiment_v2/kn_linear_svm.joblib",
+    "sha256": "0c6bf74bfd8c7f31485a3010177238527af5810fab4080da92e022e8ac799209"
+   },
+   "meta": {
+    "model_version": "sentiment-kn-linear_svm-2.0.0-research",
+    "sentiment_version": "v2",
+    "trained": "2026-12-02",
+    "training_data": "DravidianCodeMix-2020 train (4-class, v2 cleaning) + transliterated romanized rows",
+    "n_train": 7977,
+    "C": 0.1,
+    "licence_note": "research-only (decision D8): augmentation used a Dakshina-trained (CC BY-SA 4.0) transliterator",
+    "dev_macro_f1_4": 0.5938,
+    "test_4class_macro_f1": 0.5651,
+    "test_3class_v1_rows_macro_f1": 0.6939,
+    "temperature": 0.4101,
+    "tau": 0.4462,
+    "candidate_strict_3class_macro_f1": 0.2951
+   }
+  }
+ },
+ "seconds": 240.9
+}
