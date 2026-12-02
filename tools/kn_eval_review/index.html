@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kannada sentiment · evaluation review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b5bdb'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #14171c; --ink2: #4a5260; --ink3: #7a8392; --line: #e3e6eb; --line2: #cfd4dc;
+    --accent: #3b5bdb; --on-accent: #ffffff; --pos: #1f8a4c; --neg: #c92a2a; --neu: #5c677d; --mix: #b7791f; --drop: #6b7280;
+    --pos-bg: #e8f6ee; --neg-bg: #fdecec; --neu-bg: #eef0f4; --mix-bg: #fdf3e1; --drop-bg: #f1f2f4;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 16px rgba(16,24,40,.06);
+    --kn: "Noto Sans Kannada", "Nirmala UI", "Tunga", "Kedage", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --panel: #171a21; --ink: #eef1f6; --ink2: #b6bdc9; --ink3: #858d9b; --line: #262b35; --line2: #343a46;
+      --accent: #7c95ff; --on-accent: #0f1115; --pos: #4cc282; --neg: #ff7a7a; --neu: #a5afc2; --mix: #f0b555; --drop: #9aa1ad;
+      --pos-bg: #15291f; --neg-bg: #2e1718; --neu-bg: #1e222b; --mix-bg: #2d2414; --drop-bg: #1d2028;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+           backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 12px 0 10px; flex-wrap: wrap; }
+  h1 { font-size: 15px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--ink3); font-size: 12px; }
+  .spacer { flex: 1; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line2); color: var(--ink2); white-space: nowrap; }
+  .badge.ok { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 40%, transparent); }
+  .badge.bad { color: var(--neg); border-color: var(--neg); font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  .btn { border: 1px solid var(--line2); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 12px; }
+  .btn:hover { border-color: var(--ink3); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { padding: 0 0 12px; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+  .stats { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; color: var(--ink2); flex-wrap: wrap; }
+  .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 12px; }
+  select, input[type=text] { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line2); border-radius: 8px; padding: 5px 8px; }
+  label.f { font-size: 12px; color: var(--ink3); display: flex; gap: 6px; align-items: center; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px 24px; }
+  .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--ink3); }
+  .meta .id { font-family: ui-monospace, Consolas, monospace; color: var(--ink2); }
+  .chip { font-size: 11.5px; padding: 1px 8px; border-radius: 6px; background: var(--neu-bg); color: var(--ink2); }
+  .chip.user { background: var(--mix-bg); color: var(--mix); font-weight: 600; }
+  .kn { font-family: var(--kn); font-size: clamp(22px, 3.2vw, 30px); line-height: 1.6; margin: 18px 0 8px; word-break: break-word; }
+  .gloss { color: var(--ink2); font-size: 15px; margin: 0 0 18px; }
+  .gloss::before { content: "EN  "; font-size: 10.5px; letter-spacing: .08em; color: var(--ink3); font-weight: 600; }
+  .prop { display: flex; gap: 18px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .prop .k { font-size: 11px; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; }
+  .lab { display: inline-block; font-weight: 600; font-size: 13px; padding: 2px 10px; border-radius: 6px; margin-top: 2px; }
+  .lab.positive { color: var(--pos); background: var(--pos-bg); } .lab.negative { color: var(--neg); background: var(--neg-bg); }
+  .lab.neutral { color: var(--neu); background: var(--neu-bg); } .lab.mixed { color: var(--mix); background: var(--mix-bg); }
+  .lab.drop { color: var(--drop); background: var(--drop-bg); } .lab.none { color: var(--ink3); background: transparent; padding-left: 0; font-weight: 400; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .decide { margin-top: 18px; }
+  .choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+  .choice { border: 1.5px solid var(--line2); background: var(--panel); border-radius: 10px; padding: 10px 6px; text-align: center; color: var(--ink); transition: background .12s, border-color .12s; }
+  .choice kbd { display: block; font: 11px ui-monospace, Consolas, monospace; color: var(--ink3); margin-top: 2px; }
+  .choice .proposed { display: block; font-size: 10.5px; color: var(--ink3); }
+  .choice[data-l=positive][aria-pressed=true] { background: var(--pos-bg); border-color: var(--pos); color: var(--pos); }
+  .choice[data-l=negative][aria-pressed=true] { background: var(--neg-bg); border-color: var(--neg); color: var(--neg); }
+  .choice[data-l=neutral][aria-pressed=true] { background: var(--neu-bg); border-color: var(--neu); color: var(--neu); }
+  .choice[data-l=mixed][aria-pressed=true] { background: var(--mix-bg); border-color: var(--mix); color: var(--mix); }
+  .choice[data-l=drop][aria-pressed=true] { background: var(--drop-bg); border-color: var(--drop); color: var(--drop); }
+  .choice[aria-pressed=true] { font-weight: 650; }
+  .diff { margin-top: 10px; font-size: 12.5px; color: var(--mix); min-height: 19px; }
+  textarea { width: 100%; min-height: 72px; resize: vertical; font: 14px/1.5 var(--kn); background: var(--bg); color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
+  .nav { display: flex; gap: 8px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  .pos { font-variant-numeric: tabular-nums; color: var(--ink2); font-size: 12.5px; }
+  .save { font-size: 12px; color: var(--ink3); }
+  .save.err { color: var(--neg); font-weight: 600; }
+  .help { color: var(--ink3); font-size: 12px; margin: 16px 0 40px; }
+  .help kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--ink2); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: var(--shadow); max-width: 92vw; display: none; overflow-wrap: anywhere; }
+  .empty { text-align: center; color: var(--ink3); padding: 50px 0; }
+  .warn { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg); padding: 10px 14px; border-radius: 10px; margin-top: 12px; display: none; }
+  @media (max-width: 640px) { header { position: static; } .choices { grid-template-columns: repeat(3, 1fr); } .card { padding: 18px; } .stats { gap: 4px 12px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Kannada sentiment · evaluation review</h1>
+        <div class="sub" id="srcline">Loading…</div>
+      </div>
+      <span class="badge" id="hash">checking source…</span>
+      <div class="spacer"></div>
+      <span class="save" id="save" role="status" aria-live="polite"></span>
+      <button class="btn primary" id="export" title="Write a reviewed CSV into datasets/gold/kn_sentiment_eval/reviews/">Export reviewed CSV</button>
+    </div>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="warn" id="warn"></div>
+  <div class="filters">
+    <label class="f">Category <select id="fcat"><option value="">All</option></select></label>
+    <label class="f">Proposed <select id="flab"><option value="">All</option></select></label>
+    <label class="f">Status
+      <select id="fstat">
+        <option value="">All</option><option value="todo">Not reviewed</option><option value="done">Reviewed</option>
+        <option value="disagree">Disagrees with draft</option><option value="notes">Has notes</option><option value="drop">Dropped</option>
+      </select>
+    </label>
+    <div class="spacer"></div>
+    <input type="text" id="jump" placeholder="Go to id, e.g. 42" size="14" aria-label="Go to sentence id">
+    <button class="btn" id="nextTodo">Next unreviewed</button>
+  </div>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <div class="nav">
+    <button class="btn" id="prev">← Previous</button>
+    <button class="btn" id="next">Next →</button>
+    <span class="pos" id="pos"></span>
+    <div class="spacer"></div>
+    <label class="f"><input type="checkbox" id="auto"> Auto-advance after choosing</label>
+    <button class="btn" id="clear" title="Remove the verification for this sentence">Clear this review</button>
+  </div>
+
+  <p class="help">
+    Keys: <kbd>1</kbd> positive · <kbd>2</kbd> negative · <kbd>3</kbd> neutral · <kbd>4</kbd> mixed · <kbd>5</kbd> drop ·
+    <kbd>←</kbd>/<kbd>→</kbd> previous / next · <kbd>N</kbd> notes · <kbd>Esc</kbd> leave notes.
+    The proposed label is Claude's draft, not ground truth: judge each sentence yourself. Progress is saved to the
+    research worktree on every change (and in this browser as a backup). The source CSV is never modified.
+  </p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const LABELS = ['positive', 'negative', 'neutral', 'mixed', 'drop'];
+  const NAMES = { positive: 'Positive', negative: 'Negative', neutral: 'Neutral', mixed: 'Mixed', drop: 'Drop sentence' };
+  const $ = (id) => document.getElementById(id);
+  let rows = [], byId = {}, reviews = {}, updatedAt = 0, view = [], cur = 0, storeKey = '', saveTimer = null, meta = null;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = (msg, ms = 3200) => { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = 'none'), ms); };
+  const setSave = (msg, err = false) => { const s = $('save'); s.textContent = msg; s.className = 'save' + (err ? ' err' : ''); };
+
+  async function api(path, opts) {
+    const r = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    return j;
+  }
+
+  // ---------------------------------------------------------------- persistence
+  function mergeReviews(a, b) {          // per id, the most recent edit wins
+    const out = { ...a };
+    for (const [id, r] of Object.entries(b || {})) if (!out[id] || (r.at || 0) > (out[id].at || 0)) out[id] = r;
+    return out;
+  }
+  function persistLocal() { try { localStorage.setItem(storeKey, JSON.stringify({ updated_at: updatedAt, reviews })); } catch (e) { /* quota: disk copy still saves */ } }
+  function scheduleSave() {
+    persistLocal();
+    setSave('Saving…');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 350);
+  }
+  async function saveNow() {
+    try {
+      const j = await api('/api/progress', { method: 'PUT', body: JSON.stringify({ updated_at: updatedAt, reviews }) });
+      setSave(`Saved to disk · ${new Date().toLocaleTimeString()}`);
+      return j;
+    } catch (e) {
+      setSave('Not saved to disk — kept in this browser only. Is server.py running?', true);
+    }
+  }
+  function touch(id, patch) {
+    const r = { label: '', notes: '', ...(reviews[id] || {}), ...patch, at: Date.now() };
+    if (!r.label && !r.notes.trim()) delete reviews[id]; else reviews[id] = r;
+    updatedAt = Date.now();
+    scheduleSave();
+  }
+
+  // ---------------------------------------------------------------- filtering
+  function status(row) {
+    const r = reviews[row.id];
+    return { done: !!(r && r.label), disagree: !!(r && r.label && r.label !== row.proposed_label), notes: !!(r && r.notes && r.notes.trim()), drop: !!(r && r.label === 'drop') };
+  }
+  function buildView(keepId) {
+    const c = $('fcat').value, l = $('flab').value, s = $('fstat').value;
+    view = rows.filter((row) => {
+      if (c && row.category !== c) return false;
+      if (l && row.proposed_label !== l) return false;
+      const st = status(row);
+      if (s === 'todo' && st.done) return false;
+      if (s === 'done' && !st.done) return false;
+      if (s === 'disagree' && !st.disagree) return false;
+      if (s === 'notes' && !st.notes) return false;
+      if (s === 'drop' && !st.drop) return false;
+      return true;
+    });
+    const i = keepId ? view.findIndex((r) => r.id === keepId) : -1;
+    cur = i >= 0 ? i : 0;
+    render();
+  }
+
+  // ---------------------------------------------------------------- rendering
+  function renderStats() {
+    const vals = Object.values(reviews).filter((r) => r.label);
+    const done = vals.length, n = rows.length;
+    const dis = rows.filter((r) => status(r).disagree).length;
+    const cnt = Object.fromEntries(LABELS.map((l) => [l, vals.filter((r) => r.label === l).length]));
+    const notes = Object.values(reviews).filter((r) => r.notes && r.notes.trim()).length;
+    $('barfill').style.width = `${n ? (100 * done) / n : 0}%`;
+    $('stats').innerHTML = `<span><b>${done}/${n}</b> verified</span><span>${n - done} remaining</span>` +
+      `<span>agree with draft <b>${done - dis}</b></span><span>disagree <b>${dis}</b></span>` +
+      `<span>dropped <b>${cnt.drop}</b></span><span>with notes <b>${notes}</b></span>`;
+  }
+  function render() {
+    renderStats();
+    const card = $('card');
+    if (!view.length) {
+      card.innerHTML = '<div class="empty">No sentences match these filters.</div>';
+      $('pos').textContent = ''; $('prev').disabled = $('next').disabled = $('clear').disabled = true;
+      return;
+    }
+    const row = view[cur], r = reviews[row.id] || { label: '', notes: '' };
+    const tags = (row.tags || '').split(',').filter(Boolean);
+    card.innerHTML = `
+      <div class="meta">
+        <span class="id">${esc(row.id)}</span><span>·</span><span>${esc(row.category.replace(/_/g, ' '))}</span><span>·</span>
+        <span>${esc(row.script)}</span><span>·</span><span>${esc(row.n_words)} words</span>
+        ${row.source === 'project_owner_manual_test' ? '<span class="chip user">your manual test sentence</span>' : ''}
+      </div>
+      <p class="kn" lang="kn">${esc(row.text)}</p>
+      <p class="gloss">${esc(row.gloss_en)}</p>
+      <div class="prop">
+        <div><div class="k">Proposed label (draft)</div><span class="lab ${esc(row.proposed_label)}">${esc(row.proposed_label)}</span></div>
+        <div><div class="k">Acceptable alternative</div>${row.acceptable_alternative ? `<span class="lab ${esc(row.acceptable_alternative)}">${esc(row.acceptable_alternative)}</span>` : '<span class="lab none">none</span>'}</div>
+        <div style="flex:1;min-width:200px"><div class="k">Tags</div><div class="tags">${tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('') || '<span class="lab none">none</span>'}</div></div>
+      </div>
+      <div class="decide">
+        <div class="k" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em">Your label</div>
+        <div class="choices" role="group" aria-label="Your label">
+          ${LABELS.map((l, i) => `<button class="choice" data-l="${l}" aria-pressed="${r.label === l}">${NAMES[l]}<kbd>${i + 1}</kbd>${l === row.proposed_label ? '<span class="proposed">proposed</span>' : ''}</button>`).join('')}
+        </div>
+        <div class="diff" id="diff"></div>
+        <label for="notes" class="k" style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-top:6px">Notes · corrected Kannada or reason for disagreeing</label>
+        <textarea id="notes" maxlength="2000" lang="kn" placeholder="Optional">${esc(r.notes)}</textarea>
+      </div>`;
+    card.querySelectorAll('.choice').forEach((b) => b.addEventListener('click', () => choose(b.dataset.l)));
+    $('notes').addEventListener('input', (e) => { touch(row.id, { notes: e.target.value }); renderStats(); });
+    showDiff(row);
+    $('pos').textContent = `${cur + 1} of ${view.length}${view.length !== rows.length ? ' (filtered)' : ''}`;
+    $('prev').disabled = cur === 0; $('next').disabled = cur >= view.length - 1; $('clear').disabled = !reviews[row.id];
+  }
+  function showDiff(row) {
+    const r = reviews[row.id], d = $('diff');
+    if (!d) return;
+    if (!r || !r.label) d.textContent = '';
+    else if (r.label === 'drop') d.textContent = 'Marked to drop. Please say why in the notes.';
+    else if (r.label !== row.proposed_label) d.textContent = `Differs from the draft (${row.proposed_label}). A short reason in the notes helps.`;
+    else d.textContent = '';
+  }
+
+  // ---------------------------------------------------------------- actions
+  function choose(label) {
+    if (!view.length) return;
+    const row = view[cur];
+    const same = reviews[row.id] && reviews[row.id].label === label;
+    touch(row.id, { label: same ? '' : label });          // clicking the selected label again un-selects it
+    document.querySelectorAll('.choice').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === (same ? '' : label))));
+    showDiff(row); renderStats(); $('clear').disabled = !reviews[row.id];
+    if (!same && $('auto').checked && label === row.proposed_label && cur < view.length - 1) setTimeout(() => go(1), 180);
+  }
+  function go(d) { if (!view.length) return; cur = Math.max(0, Math.min(view.length - 1, cur + d)); render(); }
+  function nextTodo() {
+    const start = view.length ? view[cur].id : null;
+    const order = rows.map((r) => r.id), from = start ? order.indexOf(start) : -1;
+    for (let k = 1; k <= rows.length; k++) {
+      const row = rows[(from + k) % rows.length];
+      if (!status(row).done) { $('fcat').value = ''; $('flab').value = ''; $('fstat').value = ''; buildView(row.id); return; }
+    }
+    toast('Every sentence has a label.');
+  }
+  async function exportCsv() {
+    clearTimeout(saveTimer); await saveNow();
+    const done = Object.values(reviews).filter((r) => r.label).length;
+    if (done < rows.length && !confirm(`${rows.length - done} sentences are not reviewed yet. Export a partial file anyway?`)) return;
+    try {
+      const j = await api('/api/export', { method: 'POST', body: JSON.stringify({ reviews }) });
+      toast(`Exported ${j.reviewed}/${j.total} → ${j.file}`, 7000);
+    } catch (e) { toast('Export failed: ' + e.message, 7000); }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const t = e.target.tagName;
+    if (t === 'TEXTAREA' || t === 'INPUT' || t === 'SELECT') { if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key >= '1' && e.key <= '5') { choose(LABELS[+e.key - 1]); e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'j') { go(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'k') { go(-1); e.preventDefault(); }
+    else if (e.key === 'n' || e.key === 'N') { const n = $('notes'); if (n) { n.focus(); e.preventDefault(); } }
+  });
+  $('prev').onclick = () => go(-1); $('next').onclick = () => go(1); $('nextTodo').onclick = nextTodo; $('export').onclick = exportCsv;
+  $('clear').onclick = () => { const row = view[cur]; if (row && reviews[row.id] && confirm(`Clear your label and notes for ${row.id}?`)) { delete reviews[row.id]; updatedAt = Date.now(); scheduleSave(); render(); } };
+  ['fcat', 'flab', 'fstat'].forEach((id) => $(id).addEventListener('change', () => buildView(view[cur] && view[cur].id)));
+  $('jump').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const v = e.target.value.trim(), id = /^\d+$/.test(v) ? `kn-eval-${v.padStart(4, '0')}` : v;
+    if (!byId[id]) { toast(`No sentence ${v}`); return; }
+    $('fcat').value = ''; $('flab').value = ''; $('fstat').value = ''; buildView(id); e.target.value = ''; e.target.blur();
+  });
+  $('auto').checked = localStorage.getItem('kn-eval-review:auto') === '1';
+  $('auto').addEventListener('change', (e) => localStorage.setItem('kn-eval-review:auto', e.target.checked ? '1' : '0'));
+  window.addEventListener('pagehide', () => {
+    persistLocal();
+    if (saveTimer) {   // a save was still pending: send it with keepalive so it survives the tab closing
+      clearTimeout(saveTimer);
+      try { fetch('/api/progress', { method: 'PUT', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updated_at: updatedAt, reviews }) }); } catch (e) { /* local copy kept */ }
+    }
+  });
+
+  // ---------------------------------------------------------------- start
+  (async () => {
+    try {
+      const [data, server] = await Promise.all([api('/api/data'), api('/api/progress')]);
+      meta = data; rows = data.rows; byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+      $('srcline').textContent = `${data.source_file} · ${rows.length} sentences · read-only`;
+      const hb = $('hash');
+      if (data.hash_ok) { hb.textContent = 'source checksum OK'; hb.className = 'badge ok'; }
+      else { hb.textContent = 'source checksum MISMATCH'; hb.className = 'badge bad';
+             $('warn').style.display = 'block'; $('warn').textContent = 'The source CSV does not match the checksum recorded by build_eval.py. Stop and tell Claude before reviewing.'; }
+      storeKey = `kn-eval-review:${data.version}:${data.source_sha256}`;
+      let local = {};
+      try { local = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch (e) { local = {}; }
+      if (server.source_sha256 && server.source_sha256 !== data.source_sha256)
+        toast('The saved progress belongs to a different version of the source file; it was not loaded.', 8000);
+      const serverReviews = server.source_sha256 === data.source_sha256 || !server.source_sha256 ? server.reviews : {};
+      reviews = mergeReviews(serverReviews || {}, local.reviews || {});
+      for (const id of Object.keys(reviews)) if (!byId[id]) delete reviews[id];
+      updatedAt = Math.max(server.updated_at || 0, local.updated_at || 0);
+      const cats = [...new Set(rows.map((r) => r.category))];
+      $('fcat').innerHTML += cats.map((c) => `<option value="${esc(c)}">${esc(c.replace(/_/g, ' '))} (${rows.filter((r) => r.category === c).length})</option>`).join('');
+      $('flab').innerHTML += ['positive', 'negative', 'neutral', 'mixed'].map((l) => `<option value="${l}">${l} (${rows.filter((r) => r.proposed_label === l).length})</option>`).join('');
+      const firstTodo = rows.find((r) => !(reviews[r.id] && reviews[r.id].label));
+      buildView(firstTodo ? firstTodo.id : rows[0].id);
+      if (Object.keys(reviews).length) { setSave('Progress restored'); saveNow(); } else setSave('Nothing reviewed yet');
+    } catch (e) {
+      $('card').innerHTML = `<div class="empty">Could not load the data: ${esc(e.message)}.<br>Start it with <code>python tools/kn_eval_review/server.py</code> and open http://127.0.0.1:8765</div>`;
+    }
+  })();
+})();
+</script>
+</body>
+</html>
