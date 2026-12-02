@@ -1,0 +1,484 @@
+{
+ "generated": "2026-12-02T21:02:04",
+ "purpose": "Integrity baseline for ECHO Sentiment v2 Stage 2",
+ "groups": {
+  "kn_gold_candidate (UNFROZEN)": [
+   {
+    "path": "datasets/gold/kn_sentiment_gold_candidate_v1.0.csv",
+    "root": "research",
+    "bytes": 150108,
+    "lines": 358,
+    "sha256": "1ac2434d1a074398c4155601e717772bc6af6b67dbe633c885c10e8625b23643",
+    "mtime": "2026-12-02T20:47:13"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_adjudication_v0.1.csv",
+    "root": "research",
+    "bytes": 9137,
+    "lines": 23,
+    "sha256": "5f6862615f51e61d17fb2d970b4a031a0c6c4b424dba08b3e0bf58d8906fa7d0",
+    "mtime": "2026-12-02T20:54:57"
+   }
+  ],
+  "kn_eval_v0.1 source and review record": [
+   {
+    "path": "datasets/gold/kn_sentiment_eval/ANNOTATION_GUIDELINES.md",
+    "root": "research",
+    "bytes": 10924,
+    "lines": null,
+    "sha256": "def84456ce11481979ad7a08c83d58af4745fa2d9e22764849bbf1399257d593",
+    "mtime": "2026-12-02T18:40:51"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/build_report.json",
+    "root": "research",
+    "bytes": 3512,
+    "lines": null,
+    "sha256": "16bd462e2e9d0ee90649b624a8e03fd9f3737675f664b34051bdad900fcc6462",
+    "mtime": "2026-12-02T18:37:56"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/contract_cases_v0.1.json",
+    "root": "research",
+    "bytes": 2479,
+    "lines": null,
+    "sha256": "ea73aeb53f60e0d6463366fe52887d3f9ec32db42e27b19589c7ec83f104ac6e",
+    "mtime": "2026-12-02T18:40:51"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/kn_sentiment_eval_v0.1_UNVERIFIED.csv",
+    "root": "research",
+    "bytes": 94356,
+    "lines": 358,
+    "sha256": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb",
+    "mtime": "2026-12-02T18:37:56"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/kn_sentiment_eval_v0.1_UNVERIFIED.jsonl",
+    "root": "research",
+    "bytes": 168981,
+    "lines": 357,
+    "sha256": "f1817086d1543b36c6ef286ce155a315a268bf85c745f3c0eb42804dae04aced",
+    "mtime": "2026-12-02T18:37:56"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/source/kn_eval_v0.1.src",
+    "root": "research",
+    "bytes": 72405,
+    "lines": 393,
+    "sha256": "9f399f86f4596090e0a6723d2e28289286584b96a2c8b9d9b443369b617b8a38",
+    "mtime": "2026-12-02T18:37:23"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/reviews/kn_sentiment_eval_v0.1_REVIEWED_20261202-185216_0of357.csv",
+    "root": "research",
+    "bytes": 94356,
+    "lines": 358,
+    "sha256": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb",
+    "mtime": "2026-12-02T18:52:16"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/reviews/kn_sentiment_eval_v0.1_REVIEWED_20261202-185838_0of357.csv",
+    "root": "research",
+    "bytes": 94356,
+    "lines": 358,
+    "sha256": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb",
+    "mtime": "2026-12-02T18:58:38"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/reviews/kn_sentiment_eval_v0.1_REVIEWED_20261202-191255_0of357.csv",
+    "root": "research",
+    "bytes": 94356,
+    "lines": 358,
+    "sha256": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb",
+    "mtime": "2026-12-02T19:12:55"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/reviews/kn_sentiment_eval_v0.1_REVIEWED_20261202-203553_357of357.csv",
+    "root": "research",
+    "bytes": 96954,
+    "lines": 358,
+    "sha256": "ae13e35c73e3479d0628639ade5686c1363fd17e0c7cf1140a4aab1e4b637496",
+    "mtime": "2026-12-02T20:35:53"
+   },
+   {
+    "path": "datasets/gold/kn_sentiment_eval/reviews/progress_v0.1.json",
+    "root": "research",
+    "bytes": 31370,
+    "lines": null,
+    "sha256": "3654967c7cb0bd238957d1decedbf7c1f5c50d315008fb4d9f08ceabcc5acb74",
+    "mtime": "2026-12-02T20:35:53"
+   }
+  ],
+  "dravidiancodemix sentiment (CC BY 4.0)": [
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_sentiment.csv",
+    "root": "research",
+    "bytes": 706539,
+    "lines": 7672,
+    "sha256": "837c05a492bc1a0d414198f7191f9a1f9bbaecf42a3811694a34d4054eddb69d",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_sentiment_dev.csv",
+    "root": "research",
+    "bytes": 67970,
+    "lines": 767,
+    "sha256": "da84517de23f6ef6b5e3d2d47f5fd8128aaab92b841b0948fb51e31ec72f14c0",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_sentiment_test.csv",
+    "root": "research",
+    "bytes": 76151,
+    "lines": 768,
+    "sha256": "bb4a32e68e51e32491fc4b32e4e3885185a695e69b6c135184520f9479644096",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_sentiment_train.csv",
+    "root": "research",
+    "bytes": 570087,
+    "lines": 6136,
+    "sha256": "9861f25c9be978a404cf6477871267777953585790827e6004ede4554e903ffd",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_sentiment.tsv",
+    "root": "research",
+    "bytes": 2964073,
+    "lines": 19680,
+    "sha256": "66b5983363561e2eafd537487f005eaac7a259f28e0e4fbeea5ad135e31fb166",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_sentiment_dev.csv",
+    "root": "research",
+    "bytes": 308213,
+    "lines": 1960,
+    "sha256": "a8ae6774bf04b2543ae2a8329d4ed6b34e566a66d56ef9eb6d0a3563b443b13c",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_sentiment_test.csv",
+    "root": "research",
+    "bytes": 293382,
+    "lines": 1962,
+    "sha256": "bbab9806b7971b9e718e7033b20b48fbaff8fc659a53346555f0a93ebe5536e9",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_sentiment_train.csv",
+    "root": "research",
+    "bytes": 2381966,
+    "lines": 15694,
+    "sha256": "e18f0f17f437864ff4e8d0ee87d3f66efc0df8e877585fcee128d35e58d736db",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_sentiment_full.csv",
+    "root": "research",
+    "bytes": 5288096,
+    "lines": 44161,
+    "sha256": "4ed8d7f773c08cb78855a4acc19932b85f441de5ba2790f24523d485d2ad8f68",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_sentiment_full_dev.csv",
+    "root": "research",
+    "bytes": 546785,
+    "lines": 4398,
+    "sha256": "ae936a3a349aec53f80507eb8dbea89cf4cbe0ea757be12d7c9cbfd2f00ff6e5",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_sentiment_full_test.csv",
+    "root": "research",
+    "bytes": 537387,
+    "lines": 4402,
+    "sha256": "9ca15df46ca3a80a7d6c410c918cb32628ef0cecd786dde831a9825af9e84e85",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_sentiment_full_train.csv",
+    "root": "research",
+    "bytes": 4212414,
+    "lines": 35220,
+    "sha256": "4b3736dfb72500aa0b5ce90b76d45772171a84b700a8dd41db85a586e5dd3821",
+    "mtime": "2026-12-02T18:27:35"
+   }
+  ],
+  "dravidiancodemix offensive (same comments; NOT for sentiment training)": [
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_offensive.csv",
+    "root": "research",
+    "bytes": 763209,
+    "lines": 7773,
+    "sha256": "925a6db06bc772cd72cf6c51406af57b5efced549e15de0eaebd4c1edf9f7e56",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_offensive_dev.csv",
+    "root": "research",
+    "bytes": 75750,
+    "lines": 777,
+    "sha256": "c10972c4839ccb1b0c313a520ced5d50e0312223300a18d018ed3c097dbb6ee1",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_offensive_test.csv",
+    "root": "research",
+    "bytes": 77483,
+    "lines": 778,
+    "sha256": "b7496a1c36a1698a0db5e3049e0b86adf97ec56f225309973a56fe79efbe6094",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/kannada_offensive_train.csv",
+    "root": "research",
+    "bytes": 609976,
+    "lines": 6217,
+    "sha256": "274a99f18749ca008b3421731901a4bfc4a88ab42e261e92a2801a0380ae0bf4",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_offensive.csv",
+    "root": "research",
+    "bytes": 2534389,
+    "lines": 20010,
+    "sha256": "3fac33de781a07bbf864d6bda04d11ab03b5195e48118475fbce3499ba5df486",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_offensive_dev.csv",
+    "root": "research",
+    "bytes": 260301,
+    "lines": 1999,
+    "sha256": "35de1894ccd8206cff66c1e8513f46923de421d4a81ee76ba4a03a526eab03f3",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_offensive_test.csv",
+    "root": "research",
+    "bytes": 259654,
+    "lines": 2001,
+    "sha256": "52d9cb42b54393e105ed8aeada7bbca007b1decad4fd52d263740da289ac0131",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/mal_full_offensive_train.csv",
+    "root": "research",
+    "bytes": 2034444,
+    "lines": 16010,
+    "sha256": "8fbdd1c55984843158fcf21abd604141b8c860c72c0441572ae8fe5121e4732a",
+    "mtime": "2026-12-02T18:27:34"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_offensive_full.csv",
+    "root": "research",
+    "bytes": 5587084,
+    "lines": 43919,
+    "sha256": "7ab5b898eb4c40408f4812c63109932ea08090566b487e08d086a4d21ead51ba",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_offensive_full_dev.csv",
+    "root": "research",
+    "bytes": 563745,
+    "lines": 4388,
+    "sha256": "cc3e9f350cf3f7aa5958558d6b588bc0dce3a17485b1de4d4b49a5458f801e64",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_offensive_full_test.csv",
+    "root": "research",
+    "bytes": 551259,
+    "lines": 4392,
+    "sha256": "7eb0f1dbe5dc8cb84fb3fc64e903a9db94f94cff60bee59464a4eafa58e9cf09",
+    "mtime": "2026-12-02T18:27:35"
+   },
+   {
+    "path": "datasets/raw/dravidiancodemix/DravidianCodeMix/tamil_offensive_full_train.csv",
+    "root": "research",
+    "bytes": 4515999,
+    "lines": 35139,
+    "sha256": "a93e91995c95b4810625408b839ad120a68f82fa26897ae4d6444fef3d8ee261",
+    "mtime": "2026-12-02T18:27:35"
+   }
+  ],
+  "dakshina kn sentences (CC BY-SA 4.0)": [
+   {
+    "path": "datasets/raw/dakshina_v1.0_full/dakshina_dataset_v1.0/kn/romanized/kn.romanized.rejoined.dev.native.txt",
+    "root": "research",
+    "bytes": 1305027,
+    "lines": 5000,
+    "sha256": "4973d3178f2e888ff380453453f9aa62f4e944d0dde70517ce5e4cc3fbe41ff8",
+    "mtime": "2020-01-30T05:37:41"
+   },
+   {
+    "path": "datasets/raw/dakshina_v1.0_full/dakshina_dataset_v1.0/kn/romanized/kn.romanized.rejoined.dev.roman.txt",
+    "root": "research",
+    "bytes": 559154,
+    "lines": 5000,
+    "sha256": "939a588899812cb996d486b99da01aac9e76e74c3e35ffcc303d55916cd5363f",
+    "mtime": "2020-01-30T05:37:41"
+   },
+   {
+    "path": "datasets/raw/dakshina_v1.0_full/dakshina_dataset_v1.0/kn/romanized/kn.romanized.rejoined.test.native.txt",
+    "root": "research",
+    "bytes": 1307004,
+    "lines": 5000,
+    "sha256": "5203963fc287382bf4428559c8ad38d7377789c278cbbdae151f8067a29a62fb",
+    "mtime": "2020-01-30T05:37:41"
+   },
+   {
+    "path": "datasets/raw/dakshina_v1.0_full/dakshina_dataset_v1.0/kn/romanized/kn.romanized.rejoined.test.roman.txt",
+    "root": "research",
+    "bytes": 559810,
+    "lines": 5000,
+    "sha256": "49ca580d0a2a453a76ef9c56c30e0e87cff320087fddd7e5de6b3df6350fad98",
+    "mtime": "2020-02-08T00:41:07"
+   }
+  ],
+  "indicsentiment kn (CC0; inspection / supplementary OOD eval only)": [
+   {
+    "path": "datasets/downloads/indicsentiment_kn/kn_test.jsonl",
+    "root": "research",
+    "bytes": 1251168,
+    "lines": 1000,
+    "sha256": "77470377016d138338bb9fc008ed4cbc2f7f3f7447da78f3742d64135f24d3a6",
+    "mtime": "2026-12-02T18:39:39"
+   },
+   {
+    "path": "datasets/downloads/indicsentiment_kn/kn_validation.jsonl",
+    "root": "research",
+    "bytes": 196364,
+    "lines": 156,
+    "sha256": "4e57c4b7a1ac1352b818f323f121085e61f0df2d0aec2e074cea9fd603998f65",
+    "mtime": "2026-12-02T18:39:39"
+   }
+  ],
+  "production sentiment models (E:\\ECHO, read only)": [
+   {
+    "path": "models/sentiment/kn_linear_svm.joblib",
+    "root": "production",
+    "bytes": 1385927,
+    "lines": null,
+    "sha256": "163d145ceec918a0a9381e872d6e453ca9dbb549f801425a0db33cb39eb28f5f",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "models/sentiment/kn_logreg.joblib",
+    "root": "production",
+    "bytes": 1179291,
+    "lines": null,
+    "sha256": "a01577262c8f2ae9b34065f888a1e4c6532e6bb9831df49ae60bebb732f48ac9",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "models/sentiment/ml_linear_svm.joblib",
+    "root": "production",
+    "bytes": 3338140,
+    "lines": null,
+    "sha256": "f06c1a72734252eea32e28115aa29631ab40542051fa7edbef4fa09903fa294f",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "models/sentiment/ml_logreg.joblib",
+    "root": "production",
+    "bytes": 3347679,
+    "lines": null,
+    "sha256": "73da0f4e632dffd9fa229cbe350cb002bbe53061cb8269c4e331dfd96242b9ce",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "models/sentiment/ta_linear_svm.joblib",
+    "root": "production",
+    "bytes": 4375743,
+    "lines": null,
+    "sha256": "1be867531bc1801b0e763fe755336528651039372d0cc326716db892030061fe",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "models/sentiment/ta_logreg.joblib",
+    "root": "production",
+    "bytes": 4379804,
+    "lines": null,
+    "sha256": "ad5c3c892f78062c84e54c62e2cccccd63af30d4c8ed3ea4790dbb3f233c39ce",
+    "mtime": "2026-11-10T08:29:29"
+   }
+  ],
+  "production sentiment results (E:\\ECHO, read only)": [
+   {
+    "path": "experiments/results/sentiment_results.json",
+    "root": "production",
+    "bytes": 331346,
+    "lines": null,
+    "sha256": "adb3839753c33fb8ad15fb698bc4eeb021bc71ce5f0c7d1a25580742c62327c8",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "experiments/results/sentiment_v2/routing_comparison.json",
+    "root": "production",
+    "bytes": 5256,
+    "lines": null,
+    "sha256": "a7bf0778a1641050d8cb03af6810767591220d5436274fdecf61c6f950352bf8",
+    "mtime": "2026-12-01T21:33:02"
+   },
+   {
+    "path": "experiments/results/dataset_audit.json",
+    "root": "production",
+    "bytes": 4405,
+    "lines": null,
+    "sha256": "92f82315757c75d3bbc356c3bf35ec43568b9b1c98d8226c5cd533df582ea2af",
+    "mtime": "2026-11-10T08:29:29"
+   },
+   {
+    "path": "models/registry.json",
+    "root": "production",
+    "bytes": 26229,
+    "lines": null,
+    "sha256": "a3182b73faf7ef7a0bba4248889026215f4ad98e30b0f80d6398e09226d59b06",
+    "mtime": "2026-12-01T22:08:38"
+   }
+  ]
+ },
+ "registry_vs_artifact": [
+  {
+   "model": "sentiment-kn_linear_svm",
+   "registry_sha256_16": "163d145ceec918a0",
+   "actual_prefix": "163d145ceec918a0",
+   "match": true
+  },
+  {
+   "model": "sentiment-kn_logreg",
+   "registry_sha256_16": "a01577262c8f2ae9",
+   "actual_prefix": "a01577262c8f2ae9",
+   "match": true
+  },
+  {
+   "model": "sentiment-ml_linear_svm",
+   "registry_sha256_16": "f06c1a72734252ee",
+   "actual_prefix": "f06c1a72734252ee",
+   "match": true
+  },
+  {
+   "model": "sentiment-ml_logreg",
+   "registry_sha256_16": "73da0f4e632dffd9",
+   "actual_prefix": "73da0f4e632dffd9",
+   "match": true
+  },
+  {
+   "model": "sentiment-ta_linear_svm",
+   "registry_sha256_16": "1be867531bc1801b",
+   "actual_prefix": "1be867531bc1801b",
+   "match": true
+  },
+  {
+   "model": "sentiment-ta_logreg",
+   "registry_sha256_16": "ad5c3c892f78062c",
+   "actual_prefix": "ad5c3c892f78062c",
+   "match": true
+  }
+ ]
+}

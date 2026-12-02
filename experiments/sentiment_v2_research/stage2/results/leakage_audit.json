@@ -1,0 +1,483 @@
+{
+ "thresholds": {
+  "near_duplicate_jaccard": 0.8,
+  "similar_jaccard": 0.5,
+  "normalisation": "Strong normalisation: NFC, no joiners, lower case, letters/marks/digits only, runs of >2 equal chars -> 2.",
+  "method": "Approximate near-duplicate search: each query is compared with corpus rows sharing one of its rarest grams."
+ },
+ "A_candidate_vs_corpora": {
+  "dcm_sentiment_kn_dev": {
+   "corpus_rows": 767,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.4583,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_kn_test": {
+   "corpus_rows": 768,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 1,
+   "max_jaccard": 0.7,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_kn_train": {
+   "corpus_rows": 6136,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 3,
+   "max_jaccard": 0.7368,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_ml_dev": {
+   "corpus_rows": 1960,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.1818,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_ml_test": {
+   "corpus_rows": 1962,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.127,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_ml_train": {
+   "corpus_rows": 15694,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.2115,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_ta_dev": {
+   "corpus_rows": 4398,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.1875,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_ta_test": {
+   "corpus_rows": 4402,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.2333,
+   "near_duplicate_examples": []
+  },
+  "dcm_sentiment_ta_train": {
+   "corpus_rows": 35220,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.2821,
+   "near_duplicate_examples": []
+  },
+  "dcm_offensive_kn_train": {
+   "corpus_rows": 6217,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 2,
+   "max_jaccard": 0.7368,
+   "near_duplicate_examples": []
+  },
+  "dcm_offensive_kn_dev": {
+   "corpus_rows": 777,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 2,
+   "max_jaccard": 0.7,
+   "near_duplicate_examples": []
+  },
+  "dcm_offensive_kn_test": {
+   "corpus_rows": 778,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.2903,
+   "near_duplicate_examples": []
+  },
+  "dakshina_kn_dev_native": {
+   "corpus_rows": 5000,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.3,
+   "near_duplicate_examples": []
+  },
+  "dakshina_kn_dev_roman": {
+   "corpus_rows": 5000,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.1346,
+   "near_duplicate_examples": []
+  },
+  "dakshina_kn_test_native": {
+   "corpus_rows": 5000,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.2632,
+   "near_duplicate_examples": []
+  },
+  "dakshina_kn_test_roman": {
+   "corpus_rows": 5000,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.1613,
+   "near_duplicate_examples": []
+  },
+  "indicsentiment_kn_validation": {
+   "corpus_rows": 156,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.1724,
+   "near_duplicate_examples": []
+  },
+  "indicsentiment_kn_test": {
+   "corpus_rows": 1000,
+   "exact_after_normalisation": [],
+   "near_duplicates": 0,
+   "similar_0.5_to_0.8": 0,
+   "max_jaccard": 0.3,
+   "near_duplicate_examples": []
+  }
+ },
+ "A_within_candidate_pairs_jaccard_ge_0.6": [],
+ "B_dcm_split_integrity": {
+  "production_cleaning_report": {
+   "kn": {
+    "input": 7671,
+    "after_label_filter": 5844,
+    "conflicting_duplicates_removed": 48,
+    "within_split_duplicates_removed": 184,
+    "cross_split_leakage_removed": 36,
+    "final": 5576,
+    "final_by_split": {
+     "train": 4462,
+     "test": 561,
+     "dev": 553
+    }
+   },
+   "ml": {
+    "input": 19616,
+    "after_label_filter": 17009,
+    "conflicting_duplicates_removed": 133,
+    "within_split_duplicates_removed": 441,
+    "cross_split_leakage_removed": 249,
+    "final": 16186,
+    "final_by_split": {
+     "train": 13054,
+     "dev": 1577,
+     "test": 1555
+    }
+   },
+   "ta": {
+    "input": 44020,
+    "after_label_filter": 37005,
+    "conflicting_duplicates_removed": 48,
+    "within_split_duplicates_removed": 226,
+    "cross_split_leakage_removed": 106,
+    "final": 36625,
+    "final_by_split": {
+     "train": 29364,
+     "dev": 3642,
+     "test": 3619
+    }
+   }
+  },
+  "kn": {
+   "test_in_train_strong_key": {
+    "rows": 5,
+    "label_conflicts": 0
+   },
+   "dev_in_train_strong_key": {
+    "rows": 11,
+    "label_conflicts": 2
+   },
+   "test_in_dev_strong_key": {
+    "rows": 0,
+    "label_conflicts": 0
+   },
+   "within_split_duplicates_strong_key": {
+    "train": 28,
+    "dev": 1,
+    "test": 0
+   },
+   "test_near_duplicates_of_train_not_exact": {
+    "rows": 5,
+    "label_conflicts": 1,
+    "test_rows": 561
+   }
+  },
+  "ml": {
+   "test_in_train_strong_key": {
+    "rows": 4,
+    "label_conflicts": 0
+   },
+   "dev_in_train_strong_key": {
+    "rows": 5,
+    "label_conflicts": 0
+   },
+   "test_in_dev_strong_key": {
+    "rows": 0,
+    "label_conflicts": 0
+   },
+   "within_split_duplicates_strong_key": {
+    "train": 30,
+    "dev": 0,
+    "test": 0
+   },
+   "test_near_duplicates_of_train_not_exact": {
+    "rows": 6,
+    "label_conflicts": 0,
+    "test_rows": 1555
+   }
+  },
+  "ta": {
+   "test_in_train_strong_key": {
+    "rows": 7,
+    "label_conflicts": 2
+   },
+   "dev_in_train_strong_key": {
+    "rows": 13,
+    "label_conflicts": 3
+   },
+   "test_in_dev_strong_key": {
+    "rows": 1,
+    "label_conflicts": 0
+   },
+   "within_split_duplicates_strong_key": {
+    "train": 35,
+    "dev": 1,
+    "test": 0
+   },
+   "test_near_duplicates_of_train_not_exact": {
+    "rows": 32,
+    "label_conflicts": 5,
+    "test_rows": 3619
+   }
+  }
+ },
+ "C_offensive_vs_sentiment": {
+  "kn": {
+   "offensive_train": {
+    "in_sentiment_train": 4590,
+    "in_sentiment_dev": 583,
+    "in_sentiment_test": 619,
+    "rows": 5765
+   },
+   "offensive_dev": {
+    "in_sentiment_train": 614,
+    "in_sentiment_dev": 80,
+    "in_sentiment_test": 75,
+    "rows": 752
+   },
+   "offensive_test": {
+    "in_sentiment_train": 581,
+    "in_sentiment_dev": 109,
+    "in_sentiment_test": 88,
+    "rows": 756
+   }
+  },
+  "ta": {
+   "offensive_train": {
+    "in_sentiment_train": 27862,
+    "in_sentiment_dev": 3550,
+    "in_sentiment_test": 3511,
+    "rows": 34787
+   },
+   "offensive_dev": {
+    "in_sentiment_train": 3542,
+    "in_sentiment_dev": 429,
+    "in_sentiment_test": 441,
+    "rows": 4375
+   },
+   "offensive_test": {
+    "in_sentiment_train": 3512,
+    "in_sentiment_dev": 440,
+    "in_sentiment_test": 469,
+    "rows": 4379
+   }
+  },
+  "ml": {
+   "offensive_train": {
+    "in_sentiment_train": 9021,
+    "in_sentiment_dev": 1142,
+    "in_sentiment_test": 1206,
+    "rows": 11654
+   },
+   "offensive_dev": {
+    "in_sentiment_train": 1515,
+    "in_sentiment_dev": 182,
+    "in_sentiment_test": 178,
+    "rows": 1918
+   },
+   "offensive_test": {
+    "in_sentiment_train": 1503,
+    "in_sentiment_dev": 194,
+    "in_sentiment_test": 217,
+    "rows": 1938
+   }
+  }
+ },
+ "D_label_inventory": {
+  "kn": {
+   "dev": {
+    "positive": 347,
+    "negative": 158,
+    "not-kannada": 111,
+    "unknown_state": 80,
+    "mixed_feelings": 71
+   },
+   "test": {
+    "positive": 358,
+    "negative": 144,
+    "not-kannada": 107,
+    "unknown_state": 86,
+    "mixed_feelings": 73
+   },
+   "train": {
+    "positive": 2813,
+    "negative": 1182,
+    "not-kannada": 918,
+    "unknown_state": 676,
+    "mixed_feelings": 547
+   }
+  },
+  "ml": {
+   "dev": {
+    "positive": 779,
+    "unknown_state": 678,
+    "negative": 266,
+    "not-malayalam": 119,
+    "mixed_feelings": 118
+   },
+   "test": {
+    "positive": 755,
+    "unknown_state": 645,
+    "negative": 285,
+    "not-malayalam": 146,
+    "mixed_feelings": 131
+   },
+   "train": {
+    "positive": 6373,
+    "unknown_state": 5179,
+    "negative": 2049,
+    "not-malayalam": 1180,
+    "mixed_feelings": 913
+   }
+  },
+  "ta": {
+   "dev": {
+    "positive": 2448,
+    "unknown_state": 729,
+    "negative": 521,
+    "mixed_feelings": 511,
+    "not-tamil": 189
+   },
+   "test": {
+    "positive": 2503,
+    "unknown_state": 631,
+    "negative": 547,
+    "mixed_feelings": 510,
+    "not-tamil": 211
+   },
+   "train": {
+    "positive": 19922,
+    "unknown_state": 5544,
+    "negative": 4160,
+    "mixed_feelings": 3907,
+    "not-tamil": 1686,
+    "": 1
+   }
+  },
+  "text_type_of_mixed_feelings": {
+   "kn": {
+    "romanized": 496,
+    "mixed_script": 107,
+    "native": 88
+   },
+   "ta": {
+    "romanized": 3852,
+    "native": 813,
+    "mixed_script": 263
+   },
+   "ml": {
+    "romanized": 761,
+    "native": 207,
+    "mixed_script": 194
+   }
+  },
+  "clean_text_type_by_label": {
+   "kn": {
+    "positive": {
+     "romanized": 2045,
+     "mixed_script": 477,
+     "native": 761
+    },
+    "negative": {
+     "romanized": 1050,
+     "native": 160,
+     "mixed_script": 268
+    },
+    "neutral": {
+     "native": 55,
+     "romanized": 704,
+     "mixed_script": 56
+    }
+   },
+   "ml": {
+    "positive": {
+     "mixed_script": 1444,
+     "native": 1832,
+     "romanized": 4348
+    },
+    "negative": {
+     "mixed_script": 435,
+     "romanized": 1291,
+     "native": 741
+    },
+    "neutral": {
+     "romanized": 3168,
+     "mixed_script": 1151,
+     "native": 1774,
+     "other": 2
+    }
+   },
+   "ta": {
+    "positive": {
+     "romanized": 19627,
+     "mixed_script": 1028,
+     "native": 3933,
+     "other": 1
+    },
+    "negative": {
+     "romanized": 4456,
+     "native": 528,
+     "mixed_script": 220
+    },
+    "neutral": {
+     "romanized": 5299,
+     "native": 1042,
+     "mixed_script": 489,
+     "other": 2
+    }
+   }
+  }
+ },
+ "E_indicsentiment_kn": {
+  "test_in_validation_exact": 0,
+  "test_empty_text": 0,
+  "test_duplicates": 2
+ },
+ "seconds": 20.3
+}

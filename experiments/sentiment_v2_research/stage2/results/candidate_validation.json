@@ -1,0 +1,674 @@
+{
+ "files": {
+  "unverified_source": "datasets\\gold\\kn_sentiment_eval\\kn_sentiment_eval_v0.1_UNVERIFIED.csv",
+  "reviewed_export": "datasets\\gold\\kn_sentiment_eval\\reviews\\kn_sentiment_eval_v0.1_REVIEWED_20261202-203553_357of357.csv",
+  "progress": "datasets\\gold\\kn_sentiment_eval\\reviews\\progress_v0.1.json",
+  "adjudication": "datasets\\gold\\kn_sentiment_adjudication_v0.1.csv",
+  "candidate": "datasets\\gold\\kn_sentiment_gold_candidate_v1.0.csv"
+ },
+ "sha256": {
+  "unverified_source": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb",
+  "reviewed_export": "ae13e35c73e3479d0628639ade5686c1363fd17e0c7cf1140a4aab1e4b637496",
+  "progress": "3654967c7cb0bd238957d1decedbf7c1f5c50d315008fb4d9f08ceabcc5acb74",
+  "adjudication": "5f6862615f51e61d17fb2d970b4a031a0c6c4b424dba08b3e0bf58d8906fa7d0",
+  "candidate": "1ac2434d1a074398c4155601e717772bc6af6b67dbe633c885c10e8625b23643"
+ },
+ "checks": [
+  {
+   "check": "file exists: unverified_source",
+   "pass": true,
+   "hard": true,
+   "detail": "datasets\\gold\\kn_sentiment_eval\\kn_sentiment_eval_v0.1_UNVERIFIED.csv"
+  },
+  {
+   "check": "file exists: reviewed_export",
+   "pass": true,
+   "hard": true,
+   "detail": "datasets\\gold\\kn_sentiment_eval\\reviews\\kn_sentiment_eval_v0.1_REVIEWED_20261202-203553_357of357.csv"
+  },
+  {
+   "check": "file exists: progress",
+   "pass": true,
+   "hard": true,
+   "detail": "datasets\\gold\\kn_sentiment_eval\\reviews\\progress_v0.1.json"
+  },
+  {
+   "check": "file exists: adjudication",
+   "pass": true,
+   "hard": true,
+   "detail": "datasets\\gold\\kn_sentiment_adjudication_v0.1.csv"
+  },
+  {
+   "check": "file exists: candidate",
+   "pass": true,
+   "hard": true,
+   "detail": "datasets\\gold\\kn_sentiment_gold_candidate_v1.0.csv"
+  },
+  {
+   "check": "sha256 adjudication",
+   "pass": true,
+   "hard": true,
+   "detail": "5f6862615f51e61d17fb2d970b4a031a0c6c4b424dba08b3e0bf58d8906fa7d0"
+  },
+  {
+   "check": "sha256 candidate",
+   "pass": true,
+   "hard": true,
+   "detail": "1ac2434d1a074398c4155601e717772bc6af6b67dbe633c885c10e8625b23643"
+  },
+  {
+   "check": "sha256 reviewed_export",
+   "pass": true,
+   "hard": true,
+   "detail": "ae13e35c73e3479d0628639ade5686c1363fd17e0c7cf1140a4aab1e4b637496"
+  },
+  {
+   "check": "sha256 unverified_source",
+   "pass": true,
+   "hard": true,
+   "detail": "16290828476c7d2a160879d00efcdc67321e568403d32c287f797416e46040eb"
+  },
+  {
+   "check": "candidate has 357 rows",
+   "pass": true,
+   "hard": true,
+   "detail": 357
+  },
+  {
+   "check": "adjudication has 22 rows",
+   "pass": true,
+   "hard": true,
+   "detail": 22
+  },
+  {
+   "check": "candidate columns = export columns + adjudicated_label, adjudication_rationale, adjudication_status",
+   "pass": true,
+   "hard": true,
+   "detail": [
+    "id",
+    "source",
+    "category",
+    "proposed_label",
+    "acceptable_alternative",
+    "tags",
+    "script",
+    "n_words",
+    "length_bucket",
+    "text",
+    "gloss_en",
+    "verified_label",
+    "verifier_notes",
+    "adjudicated_label",
+    "adjudication_rationale",
+    "adjudication_status"
+   ]
+  },
+  {
+   "check": "candidate ids unique",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "candidate ids = source ids, same order",
+   "pass": true,
+   "hard": true,
+   "detail": null
+  },
+  {
+   "check": "candidate ids = export ids, same order",
+   "pass": true,
+   "hard": true,
+   "detail": null
+  },
+  {
+   "check": "adjudication ids unique",
+   "pass": true,
+   "hard": true,
+   "detail": null
+  },
+  {
+   "check": "all 11 source columns identical to the unverified source (incl. text, gloss, proposed_label)",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "all 13 export columns identical to the reviewed export (incl. verified_label, verifier_notes)",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "reviewed export verified_label = review-tool progress file",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "progress file is tied to the unverified source hash",
+   "pass": true,
+   "hard": true,
+   "detail": null
+  },
+  {
+   "check": "proposed_label: present and one of ['positive', 'negative', 'neutral', 'mixed'] for all rows",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "verified_label: present and one of ['positive', 'negative', 'neutral', 'mixed'] for all rows",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "adjudicated_label: present and one of ['positive', 'negative', 'neutral', 'mixed'] for all rows",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "acceptable_alternative empty or a valid class",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "no 'drop' rows in the reviewed export",
+   "pass": true,
+   "hard": true,
+   "detail": null
+  },
+  {
+   "check": "adjudication_status values",
+   "pass": true,
+   "hard": true,
+   "detail": {
+    "no_disagreement_retained": 335,
+    "adjudicated_candidate": 22
+   }
+  },
+  {
+   "check": "all 22 adjudication ids exist in the candidate",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "adjudicated_label: record = candidate for all 22",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "adjudication record text/gloss/category/proposed/user label/rationale = candidate",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "rows marked adjudicated_candidate in the candidate = the 22 record ids",
+   "pass": true,
+   "hard": true,
+   "detail": {
+    "only_in_candidate": [],
+    "only_in_record": []
+   }
+  },
+  {
+   "check": "the 22 adjudicated rows = exactly the rows where user label != draft label",
+   "pass": true,
+   "hard": true,
+   "detail": {
+    "disagreements_not_adjudicated": [],
+    "adjudicated_without_disagreement": []
+   }
+  },
+  {
+   "check": "non-adjudicated rows: adjudicated = verified = proposed",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "each adjudicated label equals either the draft or the user label",
+   "pass": true,
+   "hard": true,
+   "detail": {
+    "draft": 21,
+    "user": 1
+   }
+  },
+  {
+   "check": "Kannada text integrity (NFC, no U+FFFD/control/mojibake, Kannada block only, script and n_words recompute)",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "no duplicate sentence text",
+   "pass": true,
+   "hard": true,
+   "detail": []
+  },
+  {
+   "check": "ZWNJ/ZWJ count unchanged from source",
+   "pass": true,
+   "hard": true,
+   "detail": {
+    "candidate": 32,
+    "source": 32
+   }
+  },
+  {
+   "check": "source sentence count by origin",
+   "pass": true,
+   "hard": false,
+   "detail": {
+    "project_owner_manual_test": 7,
+    "drafted_by_claude": 350
+   }
+  },
+  {
+   "check": "verifier notes present for disagreements",
+   "pass": false,
+   "hard": false,
+   "detail": "0 of 357 rows have notes; 0 of 22 disagreements explained by the reviewer"
+  }
+ ],
+ "hard_failures": [],
+ "statistics": {
+  "label_distribution": {
+   "proposed": {
+    "positive": 92,
+    "negative": 93,
+    "neutral": 130,
+    "mixed": 42
+   },
+   "verified": {
+    "positive": 91,
+    "negative": 102,
+    "neutral": 117,
+    "mixed": 47
+   },
+   "adjudicated": {
+    "positive": 91,
+    "negative": 93,
+    "neutral": 131,
+    "mixed": 42
+   }
+  },
+  "user_vs_draft": {
+   "agree": 335,
+   "n": 357,
+   "percent": 93.84,
+   "cohen_kappa": 0.915,
+   "confusion_rows_draft_cols_user": {
+    "positive": {
+     "positive": 89,
+     "negative": 0,
+     "neutral": 1,
+     "mixed": 2
+    },
+    "negative": {
+     "positive": 0,
+     "negative": 90,
+     "neutral": 0,
+     "mixed": 3
+    },
+    "neutral": {
+     "positive": 2,
+     "negative": 10,
+     "neutral": 116,
+     "mixed": 2
+    },
+    "mixed": {
+     "positive": 0,
+     "negative": 2,
+     "neutral": 0,
+     "mixed": 40
+    }
+   },
+   "note": "Agreement between the user and Claude's draft labels; NOT inter-annotator agreement between two independent humans."
+  },
+  "adjudicated_vs_draft": {
+   "agree": 356,
+   "cohen_kappa": 0.9961
+  },
+  "adjudicated_vs_user": {
+   "agree": 336,
+   "cohen_kappa": 0.9188
+  },
+  "adjudication_outcome": {
+   "draft": 21,
+   "user": 1
+  },
+  "by_script": {
+   "native": {
+    "positive": 76,
+    "negative": 80,
+    "neutral": 118,
+    "mixed": 35
+   },
+   "romanized": {
+    "positive": 11,
+    "negative": 10,
+    "neutral": 10,
+    "mixed": 5
+   },
+   "mixed_script": {
+    "positive": 4,
+    "negative": 3,
+    "neutral": 3,
+    "mixed": 2
+   }
+  },
+  "by_length": {
+   "medium": 276,
+   "short(<=3)": 70,
+   "long(>=20)": 11
+  },
+  "per_category": {
+   "code_mixed": {
+    "n": 12,
+    "user_vs_draft_agree": 12,
+    "adjudicated": 0,
+    "labels": {
+     "positive": 4,
+     "negative": 3,
+     "neutral": 3,
+     "mixed": 2
+    }
+   },
+   "contrastive": {
+    "n": 24,
+    "user_vs_draft_agree": 19,
+    "adjudicated": 5,
+    "labels": {
+     "positive": 8,
+     "negative": 7,
+     "neutral": 7,
+     "mixed": 2
+    }
+   },
+   "factual_event_polarity": {
+    "n": 16,
+    "user_vs_draft_agree": 8,
+    "adjudicated": 8,
+    "labels": {
+     "neutral": 16
+    }
+   },
+   "formal_opinion": {
+    "n": 24,
+    "user_vs_draft_agree": 24,
+    "adjudicated": 0,
+    "labels": {
+     "positive": 12,
+     "negative": 12
+    }
+   },
+   "long": {
+    "n": 12,
+    "user_vs_draft_agree": 12,
+    "adjudicated": 0,
+    "labels": {
+     "positive": 3,
+     "negative": 3,
+     "neutral": 4,
+     "mixed": 2
+    }
+   },
+   "mixed": {
+    "n": 30,
+    "user_vs_draft_agree": 29,
+    "adjudicated": 1,
+    "labels": {
+     "mixed": 30
+    }
+   },
+   "negation": {
+    "n": 30,
+    "user_vs_draft_agree": 25,
+    "adjudicated": 5,
+    "labels": {
+     "negative": 12,
+     "positive": 7,
+     "neutral": 11
+    }
+   },
+   "neutral_factual_everyday": {
+    "n": 33,
+    "user_vs_draft_agree": 33,
+    "adjudicated": 0,
+    "labels": {
+     "neutral": 33
+    }
+   },
+   "neutral_formal": {
+    "n": 24,
+    "user_vs_draft_agree": 24,
+    "adjudicated": 0,
+    "labels": {
+     "neutral": 24
+    }
+   },
+   "question": {
+    "n": 18,
+    "user_vs_draft_agree": 18,
+    "adjudicated": 0,
+    "labels": {
+     "neutral": 11,
+     "negative": 4,
+     "positive": 3
+    }
+   },
+   "romanized": {
+    "n": 36,
+    "user_vs_draft_agree": 34,
+    "adjudicated": 2,
+    "labels": {
+     "positive": 11,
+     "negative": 10,
+     "neutral": 10,
+     "mixed": 5
+    }
+   },
+   "short": {
+    "n": 18,
+    "user_vs_draft_agree": 17,
+    "adjudicated": 1,
+    "labels": {
+     "positive": 5,
+     "negative": 6,
+     "neutral": 7
+    }
+   },
+   "spelling_variation": {
+    "n": 18,
+    "user_vs_draft_agree": 18,
+    "adjudicated": 0,
+    "labels": {
+     "positive": 7,
+     "negative": 5,
+     "neutral": 5,
+     "mixed": 1
+    }
+   },
+   "strong_negative": {
+    "n": 31,
+    "user_vs_draft_agree": 31,
+    "adjudicated": 0,
+    "labels": {
+     "negative": 31
+    }
+   },
+   "strong_positive": {
+    "n": 31,
+    "user_vs_draft_agree": 31,
+    "adjudicated": 0,
+    "labels": {
+     "positive": 31
+    }
+   }
+  },
+  "adjudicated_rows": [
+   {
+    "id": "kn-eval-0145",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "positive",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0146",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "positive",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0153",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0154",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0156",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0157",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0158",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0159",
+    "category": "factual_event_polarity",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0166",
+    "category": "mixed",
+    "proposed_label": "mixed",
+    "user_verified_label": "negative",
+    "adjudicated_label": "mixed"
+   },
+   {
+    "id": "kn-eval-0208",
+    "category": "negation",
+    "proposed_label": "positive",
+    "user_verified_label": "neutral",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0210",
+    "category": "negation",
+    "proposed_label": "neutral",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0212",
+    "category": "negation",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0215",
+    "category": "negation",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0218",
+    "category": "negation",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0220",
+    "category": "contrastive",
+    "proposed_label": "positive",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "positive"
+   },
+   {
+    "id": "kn-eval-0222",
+    "category": "contrastive",
+    "proposed_label": "negative",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "negative"
+   },
+   {
+    "id": "kn-eval-0223",
+    "category": "contrastive",
+    "proposed_label": "negative",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "negative"
+   },
+   {
+    "id": "kn-eval-0224",
+    "category": "contrastive",
+    "proposed_label": "positive",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "positive"
+   },
+   {
+    "id": "kn-eval-0227",
+    "category": "contrastive",
+    "proposed_label": "negative",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "negative"
+   },
+   {
+    "id": "kn-eval-0279",
+    "category": "short",
+    "proposed_label": "neutral",
+    "user_verified_label": "negative",
+    "adjudicated_label": "neutral"
+   },
+   {
+    "id": "kn-eval-0341",
+    "category": "romanized",
+    "proposed_label": "mixed",
+    "user_verified_label": "negative",
+    "adjudicated_label": "mixed"
+   },
+   {
+    "id": "kn-eval-0342",
+    "category": "romanized",
+    "proposed_label": "neutral",
+    "user_verified_label": "mixed",
+    "adjudicated_label": "neutral"
+   }
+  ]
+ }
+}
