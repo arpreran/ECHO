@@ -45,6 +45,70 @@ for (const [r, expect] of [['/companion', '/lab'], ['/lab/analytics', '/lab/benc
   })
 }
 
+// ------------------------------------------------------------------ landing page (/)
+await check('landing: hero CTA "ENTER ECHO NLP LAB" opens the dashboard at /lab', async () => {
+  await b.goto(B + '/')
+  const h1 = await ev('__a.h1()')
+  await ev(`document.querySelector('#top a[href="/lab"]').click()`); await b.settle()
+  return { pass: /UNDERSTANDING HUMAN LANGUAGE THROUGH INTELLIGENCE/.test(h1) && (await ev('location.pathname')) === '/lab' && (await ev('__a.h1()')) === 'Research Dashboard', h1 }
+})
+await check('landing: "Explore research" scrolls to the capabilities section', async () => {
+  await b.goto(B + '/')
+  await click('Explore research', 'a'); await sleep(1500)
+  const top = await ev(`document.getElementById('capabilities').getBoundingClientRect().top`)
+  return { pass: Math.abs(top) < 120 && (await ev('location.hash')) === '#capabilities', top }
+})
+await check('landing: capability statuses equal /api/nlp/modules (not hardcoded)', async () => {
+  await b.goto(B + '/')
+  const r = await ev(`(async () => {
+    const mods = Object.fromEntries((await (await fetch('/api/nlp/modules')).json()).map(m => [m.page, m.status]))
+    const cards = [...document.querySelectorAll('#capabilities a[href^="/lab/"]')]
+    return { n: cards.length, mismatches: cards.filter(a => !a.textContent.includes(mods[a.getAttribute('href')])).map(a => a.getAttribute('href')) }
+  })()`)
+  return { pass: r.n === 9 && r.mismatches.length === 0, ...r }
+})
+await check('landing: live sample shows the tokens the backend returns', async () => {
+  const r = await ev(`(async () => {
+    const text = document.querySelector('[data-testid=live-sample-text]').textContent.replace(/[“”]/g, '')
+    const api = await (await fetch('/api/nlp/code-mixing', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, version: 'v2' }) })).json()
+    const shown = [...document.querySelectorAll('#about .token-in')].map(e => e.innerText.replace(/\\s+/g, ' ').trim())
+    const expected = api.tokens.map(t => (t.token + ' ' + (t.label === 'univ' ? '·' : t.label) + (t.uncertain ? '?' : '')).toUpperCase())
+    return { text, shown, expected, same: JSON.stringify(shown.map(s => s.toUpperCase())) === JSON.stringify(expected) }
+  })()`)
+  return { pass: r.same, ...r }
+})
+await check('landing: capability card navigates to its tool', async () => {
+  await b.goto(B + '/')
+  await ev(`document.querySelector('#capabilities a[href="/lab/transliteration"]').click()`); await b.settle()
+  return { pass: (await ev('location.pathname')) === '/lab/transliteration' }
+})
+await check('landing: 3D field animates in view and pauses off-screen', async () => {
+  await b.goto(B + '/'); await sleep(500)
+  const atTop = await ev(`[...document.querySelectorAll('[data-testid=neural-field]')].map(c => c.dataset.animating)`)
+  await ev(`window.scrollTo(0, document.body.scrollHeight)`); await sleep(800)
+  const atBottom = await ev(`[...document.querySelectorAll('[data-testid=neural-field]')].map(c => c.dataset.animating)`)
+  return { pass: atTop[0] === 'true' && atTop[1] === 'false' && atBottom[0] === 'false' && atBottom[1] === 'true', atTop, atBottom }
+})
+await check('landing: prefers-reduced-motion gives a still frame and visible content', async () => {
+  await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+  await b.goto(B + '/'); await sleep(600)
+  const r = await ev(`({
+    animating: [...document.querySelectorAll('[data-testid=neural-field]')].map(c => c.dataset.animating),
+    drawn: (() => { const c = document.querySelector('[data-testid=neural-field]'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n })(),
+    hidden: [...document.querySelectorAll('.reveal')].filter(e => getComputedStyle(e).opacity !== '1').length,
+    marquee: getComputedStyle(document.querySelector('.marquee-track')).animationName })`)
+  await b.send('Emulation.setEmulatedMedia', { features: [] })
+  return { pass: r.animating.every((a) => a === 'false') && r.drawn > 1000 && r.hidden === 0 && r.marquee === 'none', ...r }
+})
+await check('landing: backend unreachable → no stuck loaders, explicit message', async () => {
+  await b.send('Network.setBlockedURLs', { urls: ['*/api/*'] })
+  await b.goto(B + '/')
+  const r = await ev(`({ skeletons: document.querySelectorAll('.skeleton').length, cards: document.querySelectorAll('#capabilities a[href^="/lab/"]').length,
+    message: document.querySelector('#about').innerText.includes('not reachable'), junk: /undefined|NaN|null/.test(document.querySelector('main').innerText) })`)
+  await b.send('Network.setBlockedURLs', { urls: [] })
+  return { pass: r.skeletons === 0 && r.cards === 9 && r.message && !r.junk, ...r }
+})
+
 // ------------------------------------------------------------------ shell
 await check('command palette: Ctrl+K, search, Enter navigates', async () => {
   await b.goto(B + '/lab')
@@ -299,7 +363,7 @@ for (const [w, h, label] of [[390, 844, 'phone'], [820, 1180, 'tablet']]) {
 await b.viewport(1440, 900)
 await check('a11y: buttons have names; images/svgs; one h1 per page', async () => {
   const out = {}
-  for (const r of ['/lab', '/lab/language', '/lab/benchmarks', '/lab/datasets']) {
+  for (const r of ['/', '/lab', '/lab/language', '/lab/benchmarks', '/lab/datasets']) {
     await b.goto(B + r)
     out[r] = await ev(`({ unnamedButtons: [...document.querySelectorAll('button')].filter(b => !b.textContent.trim() && !b.getAttribute('aria-label')).length,
       unlabeledInputs: [...document.querySelectorAll('input,textarea,select')].filter(i => !i.getAttribute('aria-label') && !i.closest('label') && !i.id).length,

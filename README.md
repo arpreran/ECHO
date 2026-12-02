@@ -27,6 +27,7 @@ Documentation: [`docs/ECHO_NLP_LAB_2.0.md`](docs/ECHO_NLP_LAB_2.0.md) (architect
 
 ```
 Browser ── React + TypeScript (Vite, Tailwind) ──/api──► FastAPI (backend/app/main.py)
+           /  landing page (src/landing: canvas 3D language network, live sample)
            app shell: sidebar · command palette (Ctrl/⌘ K)        └─ nlp_lab/  (models loaded once at start-up)
            lazy-loaded pages per tool                                 script.py      Unicode script identification
                                                                       lid.py         LID v1.1 (token decoder, sentiment features)
@@ -96,7 +97,7 @@ Performance (laptop CPU, measured by `experiments/audit/api_audit.py`): language
 .venv\Scripts\python -m pytest -c backend\pytest.ini --rootdir backend backend\tests
 npm --prefix frontend test
 npm --prefix frontend run build
-node scripts\e2e\ui_audit.mjs          # end-to-end: 74 interactive browser checks (needs Chrome and the server on :8000 serving the build)
+node scripts\e2e\ui_audit.mjs          # end-to-end: 82 interactive browser checks, including the landing page (needs Chrome and the server on :8000 serving the build)
 ```
 
 Audit tools (December 2026; results in `experiments/results/audit/`, report in [`docs/AUDIT_2.0.md`](docs/AUDIT_2.0.md)):
