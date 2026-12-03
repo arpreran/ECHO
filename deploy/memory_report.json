@@ -1,0 +1,94 @@
+{
+ "container": "echofree",
+ "requests": 476,
+ "start_current_mb": 1007,
+ "start_peak_mb": 1070,
+ "end_current_mb": 1258,
+ "end_peak_mb": 1263,
+ "peak_raising_requests": [
+  {
+   "method": "POST",
+   "path": "/api/nlp/transliterate",
+   "body": "{\"text\": \"nanu office ge hogbeku\", \"language\": \"kn\", \"k\": 5}",
+   "peak_mb": 1103,
+   "rise_mb": 33
+  },
+  {
+   "method": "POST",
+   "path": "/api/nlp/transliterate",
+   "body": "{\"text\": \"naan veetuku poren\", \"language\": \"ta\", \"k\": 5}",
+   "peak_mb": 1142,
+   "rise_mb": 39
+  },
+  {
+   "method": "POST",
+   "path": "/api/nlp/transliterate",
+   "body": "{\"text\": \"njan veettil poyi\", \"language\": \"ml\", \"k\": 5}",
+   "peak_mb": 1184,
+   "rise_mb": 42
+  },
+  {
+   "method": "POST",
+   "path": "/api/nlp/transliterate",
+   "body": "{\"text\": \"nenu intiki veltunna\", \"language\": \"te\", \"k\": 5}",
+   "peak_mb": 1229,
+   "rise_mb": 45
+  },
+  {
+   "method": "POST",
+   "path": "/api/nlp/keywords",
+   "body": "{\"text\": \"ECHO identifies languages in Kannada and Tamil text. Code-mixing metri",
+   "peak_mb": 1237,
+   "rise_mb": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/nlp/datasets/samples?lang=kn&label=negative&limit=5",
+   "body": null,
+   "peak_mb": 1263,
+   "rise_mb": 24
+  }
+ ],
+ "slowest_ms": [
+  [
+   2671.5,
+   "GET",
+   "/api/nlp/datasets/samples?lang=kn&label=negative&limit=5"
+  ],
+  [
+   528.8,
+   "POST",
+   "/api/nlp/language-identification"
+  ],
+  [
+   519.5,
+   "POST",
+   "/api/nlp/transliterate"
+  ],
+  [
+   494.9,
+   "POST",
+   "/api/nlp/transliterate"
+  ],
+  [
+   483.7,
+   "POST",
+   "/api/nlp/transliterate"
+  ],
+  [
+   473.8,
+   "POST",
+   "/api/nlp/transliterate"
+  ],
+  [
+   284.8,
+   "POST",
+   "/api/nlp/sentiment/batch"
+  ],
+  [
+   49.8,
+   "POST",
+   "/api/nlp/keywords"
+  ]
+ ]
+}

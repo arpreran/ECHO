@@ -15,3 +15,12 @@ datasets/raw/aksharantar/
 datasets/raw/dakshina_v1.0_full/
 experiments/results/lid_v2/train/train_data_cache.joblib
 models/lid_v2/v2.0/superseded/
+
+# deployment image: keep private/unverified data and dev files out of the build context
+datasets/gold/
+tools/
+docs/
+deliverables/
+backend/tests/
+experiments/results/audit*/
+scripts/

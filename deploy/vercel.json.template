@@ -1,0 +1,7 @@
+{
+  "$comment": "OPTIONAL. Vercel Hobby (free) static frontend that proxies /api to an external ECHO backend. Copy to frontend/vercel.json, replace BACKEND_ORIGIN with a STABLE https origin (a quick-tunnel URL changes on every start, so it would need a redeploy each time), set the Vercel project root to frontend/, build command 'npm run build', output 'dist'. Vercel proxies external rewrites for at most 120 s per request. The frontend code is unchanged: it already calls relative /api paths, so no CORS setting is needed.",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://BACKEND_ORIGIN/api/:path*" },
+    { "source": "/((?!assets/|echo\\.svg).*)", "destination": "/index.html" }
+  ]
+}

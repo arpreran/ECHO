@@ -7,6 +7,7 @@ Run from the project root:  .venv\\Scripts\\python -m uvicorn app.main:app --app
 """
 from __future__ import annotations
 
+import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -35,9 +36,13 @@ def create_app(settings: Settings | None = None, nlp: NLPService | None = None) 
         app.state.nlp = nlp or NLPService()
         yield
 
+    # Public deployments set ECHO_DISABLE_DOCS=1: no interactive /docs, /redoc or /openapi.json (local default unchanged).
+    no_docs = os.getenv("ECHO_DISABLE_DOCS", "").strip() == "1"
     app = FastAPI(title="ECHO — Multilingual Intelligence Research Lab", version=VERSION, lifespan=lifespan,
                   description="Classical NLP engines for Kannada, Tamil, Malayalam, Telugu and English: language "
-                              "identification, code-mixing, transliteration, sentiment and text analytics.")
+                              "identification, code-mixing, transliteration, sentiment and text analytics.",
+                  docs_url=None if no_docs else "/docs", redoc_url=None if no_docs else "/redoc",
+                  openapi_url=None if no_docs else "/openapi.json")
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins), allow_credentials=False,
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
