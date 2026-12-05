@@ -1,0 +1,1301 @@
+{
+ "server": "http://127.0.0.1:8010",
+ "endpoint": "/api/nlp/code-mixing",
+ "health": "2.0.0",
+ "metrics_sample": {
+  "text": "nan office ge hogbeku today, traffic thumba jaasti ide",
+  "v1.1": {
+   "model_version": "lid-v2.0",
+   "token_tagger": {
+    "id": "v1.1",
+    "note": "Token tagger: v1.1 word model + sentence-context decoder, labels mapped to the v2 label space. It is the default because it scored higher than the v2.0 tagger on the synthetic code-mixed and word-level test benchmarks (RESULTS_2.0.md). That choice was made after seeing test results: no uncontaminated validation comparison exists, because v1.1 was trained on the sentences that form v2's validation split."
+   },
+   "tokens": [
+    {
+     "token": "nan",
+     "start": 0,
+     "end": 3,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9971,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.9666,
+      "en": 0.0029,
+      "kn": 0.0003,
+      "ml": 0.0025,
+      "ta": 0.0271,
+      "te": 0.0006
+     }
+    },
+    {
+     "token": "office",
+     "start": 4,
+     "end": 10,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.8693,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.2786,
+      "en": 0.3484,
+      "kn": 0.0524,
+      "ml": 0.3029,
+      "ta": 0.0113,
+      "te": 0.0064
+     }
+    },
+    {
+     "token": "ge",
+     "start": 11,
+     "end": 13,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9936,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.9022,
+      "en": 0.0064,
+      "kn": 0.0911,
+      "ml": 0.0001,
+      "ta": 0.0,
+      "te": 0.0002
+     }
+    },
+    {
+     "token": "hogbeku",
+     "start": 14,
+     "end": 21,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.884,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.0804,
+      "en": 0.0072,
+      "kn": 0.884,
+      "ml": 0.0034,
+      "ta": 0.0017,
+      "te": 0.0233
+     }
+    },
+    {
+     "token": "today",
+     "start": 22,
+     "end": 27,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.8522,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.7589,
+      "en": 0.1315,
+      "kn": 0.0228,
+      "ml": 0.0165,
+      "ta": 0.0545,
+      "te": 0.0158
+     }
+    },
+    {
+     "token": ",",
+     "start": 27,
+     "end": 28,
+     "script": "Punct",
+     "label": "univ",
+     "probability": null,
+     "probability_type": null,
+     "uncertain": false,
+     "alternatives": [],
+     "source": "token-type",
+     "word_model_probabilities": null
+    },
+    {
+     "token": "traffic",
+     "start": 29,
+     "end": 36,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.7781,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.3364,
+      "en": 0.3995,
+      "kn": 0.1139,
+      "ml": 0.1004,
+      "ta": 0.0267,
+      "te": 0.0229
+     }
+    },
+    {
+     "token": "thumba",
+     "start": 37,
+     "end": 43,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.5975,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": true,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.6336,
+      "en": 0.0931,
+      "kn": 0.0627,
+      "ml": 0.1403,
+      "ta": 0.0665,
+      "te": 0.0039
+     }
+    },
+    {
+     "token": "jaasti",
+     "start": 44,
+     "end": 50,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9993,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.6174,
+      "en": 0.0007,
+      "kn": 0.2529,
+      "ml": 0.0242,
+      "ta": 0.0077,
+      "te": 0.097
+     }
+    },
+    {
+     "token": "ide",
+     "start": 51,
+     "end": 54,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.8695,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.0838,
+      "en": 0.1305,
+      "kn": 0.7296,
+      "ml": 0.0094,
+      "ta": 0.0053,
+      "te": 0.0414
+     }
+    }
+   ],
+   "metrics": {
+    "tokens": 10,
+    "language_tokens": 9,
+    "language_independent_tokens": 1,
+    "uncertain_language_tokens": 1,
+    "language_counts": {
+     "kn": 5,
+     "en": 4
+    },
+    "language_distribution": {
+     "kn": 0.5556,
+     "en": 0.4444
+    },
+    "spans": [
+     {
+      "lang": "kn",
+      "length": 1
+     },
+     {
+      "lang": "en",
+      "length": 1
+     },
+     {
+      "lang": "kn",
+      "length": 2
+     },
+     {
+      "lang": "en",
+      "length": 3
+     },
+     {
+      "lang": "kn",
+      "length": 2
+     }
+    ],
+    "status": "ok",
+    "languages": [
+     "kn",
+     "en"
+    ],
+    "k": 2,
+    "is_code_mixed": true,
+    "dominant_language": "kn",
+    "cmi": 44.44,
+    "m_index": 0.9756,
+    "i_index": 0.5,
+    "switch_points": 4,
+    "transitions": [
+     {
+      "from": "kn",
+      "to": "en",
+      "after_language_token": 0
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 1
+     },
+     {
+      "from": "kn",
+      "to": "en",
+      "after_language_token": 3
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 6
+     }
+    ]
+   },
+   "sentence": {
+    "label": "kn",
+    "forced_label": "kn",
+    "status": "predicted",
+    "probability": 0.9982,
+    "probability_type": "calibrated probability (temperature scaling fitted on validation data)",
+    "decision_source": "sentence-model",
+    "text_type": "romanized"
+   },
+   "uncertain_tokens": [
+    7
+   ],
+   "definitions": {
+    "token_sets": "n = all tokens; u = language-independent tokens (numbers, punctuation, emoji, URLs, mentions) plus mixed-script/unsupported tokens; N = n - u language tokens. Script is not part of the language: Kannada in Kannada script and in Latin letters are both 'kn'. 'other_indic' counts as one language. Uncertain tokens are counted with their best label and reported separately.",
+    "cmi": "Code-Mixing Index (Das & Gambäck, 2014): CMI = 100 x (1 - max_i(w_i) / N), w_i = tokens of language i. 0 = monolingual; for k languages the maximum is 100 x (1 - 1/k).",
+    "m_index": "M-index (Barnett et al., 2000): M = (1 - sum_j p_j^2) / ((k - 1) x sum_j p_j^2), p_j = share of language j among the N language tokens, k = number of languages OBSERVED in the text (k >= 2). 0 = monolingual, 1 = perfectly even mix. Defined as 0 when k = 1.",
+    "i_index": "I-index (Guzmán et al., 2017): switch points / (N - 1), counting a switch between consecutive LANGUAGE tokens (language-independent tokens are skipped, not treated as boundaries).",
+    "insufficient": "If N < 2, no index is computed (status 'insufficient_tokens'): one word cannot show mixing."
+   },
+   "language_names": {
+    "en": "English",
+    "kn": "Kannada",
+    "ta": "Tamil",
+    "ml": "Malayalam",
+    "te": "Telugu",
+    "other_indic": "Other Indic language",
+    "uncertain": "Uncertain",
+    "unknown": "Unknown",
+    "univ": "Language-independent (number, emoji, punctuation, URL, mention)",
+    "other": "Mixed-script or unsupported token"
+   },
+   "limitations": [
+    "Token confidence is a heuristic score, not a calibrated probability.",
+    "Token-level accuracy has been measured only on SYNTHETIC code-mixed sentences; the human-annotated gold set is not complete."
+   ]
+  },
+  "v2.0": {
+   "model_version": "lid-v2.0",
+   "token_tagger": {
+    "id": "v2.0",
+    "note": "Token tagger: v2.0 calibrated word model x sentence-context prior x English-lexicon factor (weights chosen on synthetic validation data)."
+   },
+   "tokens": [
+    {
+     "token": "nan",
+     "start": 0,
+     "end": 3,
+     "script": "Latin",
+     "label": "other_indic",
+     "probability": 0.691,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "ta",
+       "probability": 0.21
+      },
+      {
+       "label": "kn",
+       "probability": 0.0849
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0015,
+      "kn": 0.0062,
+      "ta": 0.2281,
+      "ml": 0.0081,
+      "te": 0.0058,
+      "other_indic": 0.7505
+     }
+    },
+    {
+     "token": "office",
+     "start": 4,
+     "end": 10,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.9783,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "kn",
+       "probability": 0.0132
+      },
+      {
+       "label": "other_indic",
+       "probability": 0.0029
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.5037,
+      "kn": 0.0465,
+      "ta": 0.0453,
+      "ml": 0.1381,
+      "te": 0.1156,
+      "other_indic": 0.1508
+     }
+    },
+    {
+     "token": "ge",
+     "start": 11,
+     "end": 13,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9988,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.0009
+      },
+      {
+       "label": "en",
+       "probability": 0.0002
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0033,
+      "kn": 0.982,
+      "ta": 0.0,
+      "ml": 0.0001,
+      "te": 0.0006,
+      "other_indic": 0.0138
+     }
+    },
+    {
+     "token": "hogbeku",
+     "start": 14,
+     "end": 21,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9994,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.0002
+      },
+      {
+       "label": "te",
+       "probability": 0.0002
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0015,
+      "kn": 0.9908,
+      "ta": 0.0007,
+      "ml": 0.0013,
+      "te": 0.0029,
+      "other_indic": 0.0029
+     }
+    },
+    {
+     "token": "today",
+     "start": 22,
+     "end": 27,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.6533,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.2402
+      },
+      {
+       "label": "kn",
+       "probability": 0.0995
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0245,
+      "kn": 0.0256,
+      "ta": 0.0046,
+      "ml": 0.0041,
+      "te": 0.0178,
+      "other_indic": 0.9234
+     }
+    },
+    {
+     "token": ",",
+     "start": 27,
+     "end": 28,
+     "script": "Punct",
+     "label": "univ",
+     "probability": null,
+     "probability_type": null,
+     "uncertain": false,
+     "alternatives": [],
+     "source": "token-type"
+    },
+    {
+     "token": "traffic",
+     "start": 29,
+     "end": 36,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.9913,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "kn",
+       "probability": 0.0061
+      },
+      {
+       "label": "other_indic",
+       "probability": 0.0011
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.7628,
+      "kn": 0.0319,
+      "ta": 0.0412,
+      "ml": 0.0446,
+      "te": 0.033,
+      "other_indic": 0.0866
+     }
+    },
+    {
+     "token": "thumba",
+     "start": 37,
+     "end": 43,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.6748,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "ml",
+       "probability": 0.2057
+      },
+      {
+       "label": "te",
+       "probability": 0.0598
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0556,
+      "kn": 0.1219,
+      "ta": 0.0431,
+      "ml": 0.5564,
+      "te": 0.1618,
+      "other_indic": 0.0613
+     }
+    },
+    {
+     "token": "jaasti",
+     "start": 44,
+     "end": 50,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.8751,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.0997
+      },
+      {
+       "label": "te",
+       "probability": 0.0154
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0023,
+      "kn": 0.3189,
+      "ta": 0.0167,
+      "ml": 0.0346,
+      "te": 0.0838,
+      "other_indic": 0.5438
+     }
+    },
+    {
+     "token": "ide",
+     "start": 51,
+     "end": 54,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9709,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "en",
+       "probability": 0.0223
+      },
+      {
+       "label": "te",
+       "probability": 0.0042
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.2331,
+      "kn": 0.6937,
+      "ta": 0.0088,
+      "ml": 0.012,
+      "te": 0.045,
+      "other_indic": 0.0074
+     }
+    }
+   ],
+   "metrics": {
+    "tokens": 10,
+    "language_tokens": 9,
+    "language_independent_tokens": 1,
+    "uncertain_language_tokens": 0,
+    "language_counts": {
+     "kn": 5,
+     "en": 3,
+     "other_indic": 1
+    },
+    "language_distribution": {
+     "kn": 0.5556,
+     "en": 0.3333,
+     "other_indic": 0.1111
+    },
+    "spans": [
+     {
+      "lang": "other_indic",
+      "length": 1
+     },
+     {
+      "lang": "en",
+      "length": 1
+     },
+     {
+      "lang": "kn",
+      "length": 2
+     },
+     {
+      "lang": "en",
+      "length": 2
+     },
+     {
+      "lang": "kn",
+      "length": 3
+     }
+    ],
+    "status": "ok",
+    "languages": [
+     "other_indic",
+     "en",
+     "kn"
+    ],
+    "k": 3,
+    "is_code_mixed": true,
+    "dominant_language": "kn",
+    "cmi": 44.44,
+    "m_index": 0.6571,
+    "i_index": 0.5,
+    "switch_points": 4,
+    "transitions": [
+     {
+      "from": "other_indic",
+      "to": "en",
+      "after_language_token": 0
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 1
+     },
+     {
+      "from": "kn",
+      "to": "en",
+      "after_language_token": 3
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 5
+     }
+    ]
+   },
+   "sentence": {
+    "label": "kn",
+    "forced_label": "kn",
+    "status": "predicted",
+    "probability": 0.9982,
+    "probability_type": "calibrated probability (temperature scaling fitted on validation data)",
+    "decision_source": "sentence-model",
+    "text_type": "romanized"
+   },
+   "uncertain_tokens": [],
+   "definitions": {
+    "token_sets": "n = all tokens; u = language-independent tokens (numbers, punctuation, emoji, URLs, mentions) plus mixed-script/unsupported tokens; N = n - u language tokens. Script is not part of the language: Kannada in Kannada script and in Latin letters are both 'kn'. 'other_indic' counts as one language. Uncertain tokens are counted with their best label and reported separately.",
+    "cmi": "Code-Mixing Index (Das & Gambäck, 2014): CMI = 100 x (1 - max_i(w_i) / N), w_i = tokens of language i. 0 = monolingual; for k languages the maximum is 100 x (1 - 1/k).",
+    "m_index": "M-index (Barnett et al., 2000): M = (1 - sum_j p_j^2) / ((k - 1) x sum_j p_j^2), p_j = share of language j among the N language tokens, k = number of languages OBSERVED in the text (k >= 2). 0 = monolingual, 1 = perfectly even mix. Defined as 0 when k = 1.",
+    "i_index": "I-index (Guzmán et al., 2017): switch points / (N - 1), counting a switch between consecutive LANGUAGE tokens (language-independent tokens are skipped, not treated as boundaries).",
+    "insufficient": "If N < 2, no index is computed (status 'insufficient_tokens'): one word cannot show mixing."
+   },
+   "language_names": {
+    "en": "English",
+    "kn": "Kannada",
+    "ta": "Tamil",
+    "ml": "Malayalam",
+    "te": "Telugu",
+    "other_indic": "Other Indic language",
+    "uncertain": "Uncertain",
+    "unknown": "Unknown",
+    "univ": "Language-independent (number, emoji, punctuation, URL, mention)",
+    "other": "Mixed-script or unsupported token"
+   },
+   "limitations": [
+    "Token confidence is a heuristic score, not a calibrated probability.",
+    "Token-level accuracy has been measured only on SYNTHETIC code-mixed sentences; the human-annotated gold set is not complete."
+   ]
+  }
+ },
+ "worked_example": {
+  "text": "Naanu office ge hogbeku but meeting ide.",
+  "v1.1": {
+   "model_version": "lid-v2.0",
+   "token_tagger": {
+    "id": "v1.1",
+    "note": "Token tagger: v1.1 word model + sentence-context decoder, labels mapped to the v2 label space. It is the default because it scored higher than the v2.0 tagger on the synthetic code-mixed and word-level test benchmarks (RESULTS_2.0.md). That choice was made after seeing test results: no uncontaminated validation comparison exists, because v1.1 was trained on the sentences that form v2's validation split."
+   },
+   "tokens": [
+    {
+     "token": "Naanu",
+     "start": 0,
+     "end": 5,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 1.0,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.1537,
+      "en": 0.0,
+      "kn": 0.0473,
+      "ml": 0.7204,
+      "ta": 0.0053,
+      "te": 0.0733
+     }
+    },
+    {
+     "token": "office",
+     "start": 6,
+     "end": 12,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.8693,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.2786,
+      "en": 0.3484,
+      "kn": 0.0524,
+      "ml": 0.3029,
+      "ta": 0.0113,
+      "te": 0.0064
+     }
+    },
+    {
+     "token": "ge",
+     "start": 13,
+     "end": 15,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9936,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.9022,
+      "en": 0.0064,
+      "kn": 0.0911,
+      "ml": 0.0001,
+      "ta": 0.0,
+      "te": 0.0002
+     }
+    },
+    {
+     "token": "hogbeku",
+     "start": 16,
+     "end": 23,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.884,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.0804,
+      "en": 0.0072,
+      "kn": 0.884,
+      "ml": 0.0034,
+      "ta": 0.0017,
+      "te": 0.0233
+     }
+    },
+    {
+     "token": "but",
+     "start": 24,
+     "end": 27,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.9183,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.7401,
+      "en": 0.207,
+      "kn": 0.0184,
+      "ml": 0.0089,
+      "ta": 0.0172,
+      "te": 0.0083
+     }
+    },
+    {
+     "token": "meeting",
+     "start": 28,
+     "end": 35,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.8593,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.4085,
+      "en": 0.3381,
+      "kn": 0.0553,
+      "ml": 0.1134,
+      "ta": 0.043,
+      "te": 0.0418
+     }
+    },
+    {
+     "token": "ide",
+     "start": 36,
+     "end": 39,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.8695,
+     "probability_type": "heuristic (v1.1 context decoder; not calibrated)",
+     "uncertain": false,
+     "alternatives": [],
+     "source": "v1.1 word-model + sentence-context decoder",
+     "word_model_probabilities": {
+      "other_indic": 0.0838,
+      "en": 0.1305,
+      "kn": 0.7296,
+      "ml": 0.0094,
+      "ta": 0.0053,
+      "te": 0.0414
+     }
+    },
+    {
+     "token": ".",
+     "start": 39,
+     "end": 40,
+     "script": "Punct",
+     "label": "univ",
+     "probability": null,
+     "probability_type": null,
+     "uncertain": false,
+     "alternatives": [],
+     "source": "token-type",
+     "word_model_probabilities": null
+    }
+   ],
+   "metrics": {
+    "tokens": 8,
+    "language_tokens": 7,
+    "language_independent_tokens": 1,
+    "uncertain_language_tokens": 0,
+    "language_counts": {
+     "kn": 4,
+     "en": 3
+    },
+    "language_distribution": {
+     "kn": 0.5714,
+     "en": 0.4286
+    },
+    "spans": [
+     {
+      "lang": "kn",
+      "length": 1
+     },
+     {
+      "lang": "en",
+      "length": 1
+     },
+     {
+      "lang": "kn",
+      "length": 2
+     },
+     {
+      "lang": "en",
+      "length": 2
+     },
+     {
+      "lang": "kn",
+      "length": 1
+     }
+    ],
+    "status": "ok",
+    "languages": [
+     "kn",
+     "en"
+    ],
+    "k": 2,
+    "is_code_mixed": true,
+    "dominant_language": "kn",
+    "cmi": 42.86,
+    "m_index": 0.96,
+    "i_index": 0.6667,
+    "switch_points": 4,
+    "transitions": [
+     {
+      "from": "kn",
+      "to": "en",
+      "after_language_token": 0
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 1
+     },
+     {
+      "from": "kn",
+      "to": "en",
+      "after_language_token": 3
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 5
+     }
+    ]
+   },
+   "sentence": {
+    "label": "kn",
+    "forced_label": "kn",
+    "status": "predicted",
+    "probability": 0.9879,
+    "probability_type": "calibrated probability (temperature scaling fitted on validation data)",
+    "decision_source": "sentence-model",
+    "text_type": "romanized"
+   },
+   "uncertain_tokens": [],
+   "definitions": {
+    "token_sets": "n = all tokens; u = language-independent tokens (numbers, punctuation, emoji, URLs, mentions) plus mixed-script/unsupported tokens; N = n - u language tokens. Script is not part of the language: Kannada in Kannada script and in Latin letters are both 'kn'. 'other_indic' counts as one language. Uncertain tokens are counted with their best label and reported separately.",
+    "cmi": "Code-Mixing Index (Das & Gambäck, 2014): CMI = 100 x (1 - max_i(w_i) / N), w_i = tokens of language i. 0 = monolingual; for k languages the maximum is 100 x (1 - 1/k).",
+    "m_index": "M-index (Barnett et al., 2000): M = (1 - sum_j p_j^2) / ((k - 1) x sum_j p_j^2), p_j = share of language j among the N language tokens, k = number of languages OBSERVED in the text (k >= 2). 0 = monolingual, 1 = perfectly even mix. Defined as 0 when k = 1.",
+    "i_index": "I-index (Guzmán et al., 2017): switch points / (N - 1), counting a switch between consecutive LANGUAGE tokens (language-independent tokens are skipped, not treated as boundaries).",
+    "insufficient": "If N < 2, no index is computed (status 'insufficient_tokens'): one word cannot show mixing."
+   },
+   "language_names": {
+    "en": "English",
+    "kn": "Kannada",
+    "ta": "Tamil",
+    "ml": "Malayalam",
+    "te": "Telugu",
+    "other_indic": "Other Indic language",
+    "uncertain": "Uncertain",
+    "unknown": "Unknown",
+    "univ": "Language-independent (number, emoji, punctuation, URL, mention)",
+    "other": "Mixed-script or unsupported token"
+   },
+   "limitations": [
+    "Token confidence is a heuristic score, not a calibrated probability.",
+    "Token-level accuracy has been measured only on SYNTHETIC code-mixed sentences; the human-annotated gold set is not complete."
+   ]
+  },
+  "v2.0": {
+   "model_version": "lid-v2.0",
+   "token_tagger": {
+    "id": "v2.0",
+    "note": "Token tagger: v2.0 calibrated word model x sentence-context prior x English-lexicon factor (weights chosen on synthetic validation data)."
+   },
+   "tokens": [
+    {
+     "token": "Naanu",
+     "start": 0,
+     "end": 5,
+     "script": "Latin",
+     "label": "ml",
+     "probability": 0.9422,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "kn",
+       "probability": 0.0447
+      },
+      {
+       "label": "te",
+       "probability": 0.0091
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0001,
+      "kn": 0.0032,
+      "ta": 0.0008,
+      "ml": 0.9832,
+      "te": 0.0095,
+      "other_indic": 0.0032
+     }
+    },
+    {
+     "token": "office",
+     "start": 6,
+     "end": 12,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.9808,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "kn",
+       "probability": 0.0116
+      },
+      {
+       "label": "other_indic",
+       "probability": 0.0025
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.5037,
+      "kn": 0.0465,
+      "ta": 0.0453,
+      "ml": 0.1381,
+      "te": 0.1156,
+      "other_indic": 0.1508
+     }
+    },
+    {
+     "token": "ge",
+     "start": 13,
+     "end": 15,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9987,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.001
+      },
+      {
+       "label": "en",
+       "probability": 0.0003
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0033,
+      "kn": 0.982,
+      "ta": 0.0,
+      "ml": 0.0001,
+      "te": 0.0006,
+      "other_indic": 0.0138
+     }
+    },
+    {
+     "token": "hogbeku",
+     "start": 16,
+     "end": 23,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9994,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.0002
+      },
+      {
+       "label": "te",
+       "probability": 0.0002
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.0015,
+      "kn": 0.9908,
+      "ta": 0.0007,
+      "ml": 0.0013,
+      "te": 0.0029,
+      "other_indic": 0.0029
+     }
+    },
+    {
+     "token": "but",
+     "start": 24,
+     "end": 27,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.979,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "other_indic",
+       "probability": 0.0162
+      },
+      {
+       "label": "kn",
+       "probability": 0.0034
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.3222,
+      "kn": 0.0087,
+      "ta": 0.0103,
+      "ml": 0.0084,
+      "te": 0.0364,
+      "other_indic": 0.614
+     }
+    },
+    {
+     "token": "meeting",
+     "start": 28,
+     "end": 35,
+     "script": "Latin",
+     "label": "en",
+     "probability": 0.9755,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "kn",
+       "probability": 0.013
+      },
+      {
+       "label": "other_indic",
+       "probability": 0.0077
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.4062,
+      "kn": 0.0424,
+      "ta": 0.0799,
+      "ml": 0.0386,
+      "te": 0.0609,
+      "other_indic": 0.3719
+     }
+    },
+    {
+     "token": "ide",
+     "start": 36,
+     "end": 39,
+     "script": "Latin",
+     "label": "kn",
+     "probability": 0.9677,
+     "probability_type": "heuristic (word model x sentence context; not calibrated per token)",
+     "uncertain": false,
+     "alternatives": [
+      {
+       "label": "en",
+       "probability": 0.0254
+      },
+      {
+       "label": "te",
+       "probability": 0.0043
+      }
+     ],
+     "source": "word-model + sentence-context",
+     "word_model_probabilities": {
+      "en": 0.2331,
+      "kn": 0.6937,
+      "ta": 0.0088,
+      "ml": 0.012,
+      "te": 0.045,
+      "other_indic": 0.0074
+     }
+    },
+    {
+     "token": ".",
+     "start": 39,
+     "end": 40,
+     "script": "Punct",
+     "label": "univ",
+     "probability": null,
+     "probability_type": null,
+     "uncertain": false,
+     "alternatives": [],
+     "source": "token-type"
+    }
+   ],
+   "metrics": {
+    "tokens": 8,
+    "language_tokens": 7,
+    "language_independent_tokens": 1,
+    "uncertain_language_tokens": 0,
+    "language_counts": {
+     "en": 3,
+     "kn": 3,
+     "ml": 1
+    },
+    "language_distribution": {
+     "en": 0.4286,
+     "kn": 0.4286,
+     "ml": 0.1429
+    },
+    "spans": [
+     {
+      "lang": "ml",
+      "length": 1
+     },
+     {
+      "lang": "en",
+      "length": 1
+     },
+     {
+      "lang": "kn",
+      "length": 2
+     },
+     {
+      "lang": "en",
+      "length": 2
+     },
+     {
+      "lang": "kn",
+      "length": 1
+     }
+    ],
+    "status": "ok",
+    "languages": [
+     "ml",
+     "en",
+     "kn"
+    ],
+    "k": 3,
+    "is_code_mixed": true,
+    "dominant_language": "en",
+    "cmi": 57.14,
+    "m_index": 0.7895,
+    "i_index": 0.6667,
+    "switch_points": 4,
+    "transitions": [
+     {
+      "from": "ml",
+      "to": "en",
+      "after_language_token": 0
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 1
+     },
+     {
+      "from": "kn",
+      "to": "en",
+      "after_language_token": 3
+     },
+     {
+      "from": "en",
+      "to": "kn",
+      "after_language_token": 5
+     }
+    ]
+   },
+   "sentence": {
+    "label": "kn",
+    "forced_label": "kn",
+    "status": "predicted",
+    "probability": 0.9879,
+    "probability_type": "calibrated probability (temperature scaling fitted on validation data)",
+    "decision_source": "sentence-model",
+    "text_type": "romanized"
+   },
+   "uncertain_tokens": [],
+   "definitions": {
+    "token_sets": "n = all tokens; u = language-independent tokens (numbers, punctuation, emoji, URLs, mentions) plus mixed-script/unsupported tokens; N = n - u language tokens. Script is not part of the language: Kannada in Kannada script and in Latin letters are both 'kn'. 'other_indic' counts as one language. Uncertain tokens are counted with their best label and reported separately.",
+    "cmi": "Code-Mixing Index (Das & Gambäck, 2014): CMI = 100 x (1 - max_i(w_i) / N), w_i = tokens of language i. 0 = monolingual; for k languages the maximum is 100 x (1 - 1/k).",
+    "m_index": "M-index (Barnett et al., 2000): M = (1 - sum_j p_j^2) / ((k - 1) x sum_j p_j^2), p_j = share of language j among the N language tokens, k = number of languages OBSERVED in the text (k >= 2). 0 = monolingual, 1 = perfectly even mix. Defined as 0 when k = 1.",
+    "i_index": "I-index (Guzmán et al., 2017): switch points / (N - 1), counting a switch between consecutive LANGUAGE tokens (language-independent tokens are skipped, not treated as boundaries).",
+    "insufficient": "If N < 2, no index is computed (status 'insufficient_tokens'): one word cannot show mixing."
+   },
+   "language_names": {
+    "en": "English",
+    "kn": "Kannada",
+    "ta": "Tamil",
+    "ml": "Malayalam",
+    "te": "Telugu",
+    "other_indic": "Other Indic language",
+    "uncertain": "Uncertain",
+    "unknown": "Unknown",
+    "univ": "Language-independent (number, emoji, punctuation, URL, mention)",
+    "other": "Mixed-script or unsupported token"
+   },
+   "limitations": [
+    "Token confidence is a heuristic score, not a calibrated probability.",
+    "Token-level accuracy has been measured only on SYNTHETIC code-mixed sentences; the human-annotated gold set is not complete."
+   ]
+  }
+ }
+}
