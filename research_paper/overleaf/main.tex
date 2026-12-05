@@ -1,0 +1,397 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+\begin{document}
+
+\title{ECHO: Script-Independent Language Identification and Code-Mixing-Aware Sentiment Analysis for Romanized Dravidian Text}
+
+\author{\IEEEauthorblockN{Preran A R}
+\IEEEauthorblockA{\textit{SoCSE} \\
+\textit{RV University}\\
+Bengaluru, India \\
+arpreran@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+Throughout South Asia, writers often use Latin letters to type their local languages and blend them with English in a single sentence, yet typical language identification (LID) systems label this Romanized text as English and most sentiment tools assume one language. We present \textbf{ECHO}, a fully classical and reproducible research platform for Romanized and code-mixed text. Its first LID system (v1.1) separates English from \textbf{twelve Romanized South Asian languages} with character n-gram TF-IDF and logistic regression, and tags each word using \textbf{the languages found in the rest of its sentence}, so a shared token such as ``nan'' is read as Kannada in Kannada--English text. On 67,021 held-out sentences it reaches \textbf{93.76\% accuracy}, while langid.py classifies none of the 64,021 Romanized Indic sentences correctly. \textbf{ECHO 2.0} adds a calibrated sentence model that abstains when unsure, over English, Kannada, Tamil, Malayalam, Telugu and other Indic languages. On a cleaned benchmark of 129,548 test sentences it matches v1.1 in accuracy (98.2\% vs 98.3\%), \textbf{halves the calibration error} (0.0116 to 0.0054), is \textbf{right on 98.7\% of the inputs it accepts}, and raises accuracy on 1--3-word windows from 87.7\% to 91.6\%. An opt-in native-script refiner separates Hindi from Marathi (96.7\%) and Urdu from Sindhi (99.5\%), which script rules cannot. Word tags drive three standard code-mixing measures, and three-class sentiment for Kannada, Tamil and Malayalam is predicted with logistic regression and linear SVMs whose decisions are explained exactly. The best sentiment macro-F1 scores on DravidianCodeMix are \textbf{0.702, 0.624 and 0.774}; character n-grams significantly help Malayalam, while language-aware normalisation, code-mixing features and LID-based routing give no significant gain.
+\end{abstract}
+
+\begin{IEEEkeywords}
+code-mixing, Romanized text, language identification, calibration, abstention, South Asian languages, sentiment analysis, explainability
+\end{IEEEkeywords}
+
+\section{Introduction}
+Across South Asia, many people on social platforms commonly use Latin letters to write their own languages, and they often alternate between those languages and English inside a single line, for example \textit{``nan office ge hogbeku today''} (Kannada--English), \textit{``padam kollam, pakshe climax mosham aayi''} (Malayalam), or \textit{``meeru ela unnaru''} (Telugu). Because phones and keypads make the Roman alphabet the simplest option, and because spellings are not standardized, the same term shows up in multiple variants and even the same writer may change how they spell it from one chat to the next.
+
+This kind of writing violates \textbf{two expectations} built into many NLP workflows: \textbf{that the writing system reveals the language}, and \textbf{that a sentence stays within a single language}. When identification depends on script, or on character patterns learned only from conventional spellings, it tags Romanized material as English or some other European tongue, after which all later stages operate on incorrect data. In our trials, the popular langid.py package \cite{langid} \textbf{failed to correctly classify even one Romanized Indic sentence}.
+
+Using Latin letters adds another difficulty that native scripts largely avoid: \textbf{distinct languages may end up with an identical Roman spelling}. \textit{Nan} can represent ``I'' in both Kannada and Tamil, and tiny items like \textit{ge}, \textit{da}, or \textit{ki} appear across multiple languages. Looking at a token by itself is not always enough to choose a language; \textbf{you need the surrounding sentence to decide}. For that reason, a practical approach must interpret words with context and must handle many languages, not just a small pair.
+
+Work on sentiment for code-mixed Dravidian writing has gained visibility via the DravidianCodeMix datasets \cite{dcm}, and much of the literature focuses on comparing different classifiers. We instead pose a more focused query: if a traditional sentiment approach is made sensitive to script and language---using script-agnostic language identification (LID), spelling normalisation that depends on language, and features for code-mixing---does performance improve in a measurable way? We intentionally limit ourselves to TF-IDF representations and linear models, since they are inexpensive, repeatable, fully interpretable, and suitable for execution on a no-cost CPU machine.
+
+ECHO is a research platform designed around these issues. It begins by determining the script for each character, then assigns language labels to the full sentence and to individual words, quantifies the degree of mixing, and then outputs sentiment for three Dravidian languages using publicly labelled resources. Its latest release, ECHO 2.0, adds a calibrated sentence model that answers ``uncertain'' instead of guessing when the evidence is weak, and a refiner for native scripts that two languages share. Each stage relies on classical models trained in this study, and every output can be linked back to the triggering words, which is important when data are messy and mistakes can slip by. We run everything on public datasets with held-out evaluations and confidence intervals, and we disclose setbacks and recognized breakdowns alongside improvements.
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{a script-agnostic LID approach} that distinguishes English from twelve Latin-written South Asian languages at both sentence and token granularity, benchmarked against a ready-made identifier and examined by input length;
+\item \textbf{word labeling driven by sentence context}, where an ambiguous shared token is assigned to match the sentence's language;
+\item \textbf{a calculation of the extent of mixing} within DravidianCodeMix, using CMI, M-index, and I-index;
+\item \textbf{a calibrated, abstaining LID model (ECHO 2.0)}, compared with the first system on a cleaned 129,548-sentence benchmark, and a native-script refiner for Hindi/Marathi and Urdu/Sindhi;
+\item \textbf{ablations under controlled conditions} for character-level features, language-conditioned normalisation, features derived from LID, and language-based routing in three-way sentiment, including significance testing;
+\item \textbf{fully transparent rationales} for every decision, provided through an open web tool (ECHO NLP Lab).
+\end{itemize}
+What remains of the paper is arranged in this manner. Section~\ref{sec:related} surveys prior research, Section~\ref{sec:method} lays out the approach, Section~\ref{sec:setup} details the experimental design, and Section~\ref{sec:results} presents findings. Section~\ref{sec:conclusion} provides the closing summary.
+
+\section{Related Work}\label{sec:related}
+\textit{Sentiment in code-switched data.} Collections of YouTube remarks were created to study sentiment in Tamil paired with English \cite{ta}, Malayalam alongside English \cite{ml}, and Kannada with English \cite{kancmd}, and these resources were subsequently merged into DravidianCodeMix. Researchers have also explored sentiment for Hindi combined with English and for Spanish mixed with English, including work such as SemEval-2020 Task 9 \cite{semeval} and approaches using sub-word modeling \cite{joshi}.
+
+\textit{Identifying languages in mixed writing.} An initial shared evaluation on language tagging for code-switched material \cite{solorio} established benchmarks at the word scale. Das and Gamb\"ack \cite{das} tagged word-level language labels in Indian code-mixed social-media content and introduced the Code-Mixing Index (CMI), while Bali et al.\ \cite{bali} examined English--Hindi mixing on Facebook. For South Asian languages written in Roman script, the Dakshina dataset \cite{dakshina} supplies observed romanizations together with human-produced romanized sentences spanning twelve languages. langid.py, commonly adopted as a Naive Bayes classifier using byte n-grams, lacks categories dedicated to Romanized Indic material.
+
+\textit{Quantifying mixing and assessing systems.} In addition to CMI, the M-index \cite{barnett} captures the degree of language balance, and the I-index \cite{guzman} captures the frequency of switching. For sentiment, linear approaches built on word and character n-grams continue to be competitive baselines \cite{wang}. We rely on scikit-learn \cite{sklearn} along with Koehn's paired bootstrap procedure \cite{koehn}. Temperature scaling is a simple way to make predicted probabilities match observed accuracy \cite{guo}, and selective classification lets a model decline inputs it is unsure about \cite{geifman}. Table~\ref{tab:related} places our contribution against the most closely related work.
+
+\begin{table}[!t]
+\caption{Related work compared with this paper}\label{tab:related}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.98in}p{0.66in}p{0.62in}p{0.78in}}
+\hline
+\textbf{Work} & \textbf{Languages} & \textbf{Task} & \textbf{Approach} \\
+\hline
+Chakravarthi et al., 2022 & ta, ml, kn + en & Sentiment corpora & Classical and neural baselines \\
+Hande et al., 2020 & kn + en & Sentiment, offensive & Classical and neural baselines \\
+Das \& Gamb\"ack, 2014 & bn, hi + en & Word LID, CMI & Word-level language tagger \\
+Roark et al., 2020 & 12 South Asian & Romanization data & Lexicons, sentences \\
+Lui \& Baldwin, 2012 & 97 languages & Sentence LID & Naive Bayes, byte n-grams \\
+\textbf{This paper} & 12 South Asian + en & LID, mixing, sentiment & Calibrated char n-gram models, ablations \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Method}\label{sec:method}
+\subsection{Data preparation}
+\textit{DravidianCodeMix} (CC BY 4.0) offers YouTube remarks from film-trailer uploads, along with official partitions for training, development, and testing. We convert the \textit{Positive} and \textit{Negative} labels as-is, treat \textit{unknown\_state} as neutral, and exclude the \textit{Mixed\_feelings} entries plus the \textit{not-$<$language$>$} lines. For each language, duplicates are filtered out inside each split, and we also discard any development or test example whose text is found in the training portion (Table~\ref{tab:data}).
+
+\textit{Dakshina} (CC BY-SA 4.0) provides 10,000 manually romanized Wikipedia sentences for each of the twelve languages, together with romanization lexicons for Kannada, Tamil, Malayalam, and Hindi (41,344 to 66,286 words for training). For the remaining eight languages, we derive word lists from the romanized development sentences (10,752 to 20,912 words for training) once English terms have been removed. \textit{Tatoeba} is used for the English category. Altogether, 27,037 training strings appear across multiple languages, which constrains accuracy at the word level.
+
+For ECHO 2.0 every corpus was rebuilt with row-level provenance, de-duplication on a normalised key and leakage removal across splits (training wins over validation, validation over test); keys carrying two language labels were dropped. The result is a cleaned test split of \textbf{129,548 sentences}.
+
+\begin{table}[!t]
+\caption{DravidianCodeMix sentiment data after cleaning}\label{tab:data}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\hline
+ & \textbf{Kannada} & \textbf{Tamil} & \textbf{Malayalam} \\
+\hline
+Raw rows & 7,671 & 44,020 & 19,616 \\
+Train / dev / test & 4,462 / 553 / 561 & 29,364 / 3,642 / 3,619 & 13,054 / 1,577 / 1,555 \\
+Test pos / neu / neg & 336 / 83 / 142 & 2,456 / 619 / 544 & 712 / 581 / 262 \\
+Romanized / native / mixed & 3,800 / 976 / 800 & 29,389 / 5,502 / 1,730 & 8,808 / 4,347 / 3,029 \\
+Code-mixed share$^\dagger$ & 65.4\% & 77.9\% & 65.4\% \\
+Mean CMI$^\dagger$ & 21.21 & 25.33 & 18.23 \\
+\hline
+\multicolumn{4}{l}{$^\dagger$Estimated with our word-level LID; it inherits that model's errors.}
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig1_pipeline.png}
+\caption{The ECHO NLP pipeline. Native-script words take the language of their script; Latin-script text goes through the sentence and word LID models. Colours mark the stages: script handling (blue), language identification (indigo), code-mixing analysis (teal), sentiment (orange) and output (green).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Script identification and tokenisation}
+Each character is mapped to its script from its Unicode block, covering Kannada, Tamil, Malayalam, Telugu, Devanagari, Bengali, Gurmukhi, Gujarati, Sinhala, Arabic and Latin (Fig.~\ref{fig:pipeline}). A native-script word needs no model: its script decides its language, except that Devanagari can be Hindi or Marathi and Arabic script Urdu or Sindhi, because script alone cannot separate them (Section~\ref{sec:refiner}). A regular expression keeps Indic words whole and separates URLs, mentions, punctuation and emoji, which are tagged language-independent.
+
+\subsection{Language identification (v1.1)}
+Two models handle Latin-script text, both using character n-gram TF-IDF (\textit{char\_wb}, sub-linear term frequency) with multinomial logistic regression over \textbf{13 classes}: English and the twelve Romanized languages. The \textit{sentence model} uses 1--4-grams (at most 300,000 features, $C \in \{3, 10, 30\}$); the \textit{word model} uses 1--5-grams (at most 400,000 features, $C \in \{1, 3, 10\}$). Character n-grams capture typical letter patterns, such as Kannada endings \textit{-ide} and \textit{-alli}, and still work for spellings never seen in training. For inputs of at most three Latin words, the system also fuses word evidence into the sentence decision:
+\begin{equation}
+\log p(c) = \log p_s(c) + \alpha \cdot \frac{1}{|T|}\sum_{t \in T} \log p_w(c \mid t).
+\end{equation}
+
+\subsection{Sentence-context word tagging}\label{sec:context}
+A word alone often cannot be assigned to one language, so \textbf{each word is tagged using its sentence}. The sentence's languages are the sentence model's best Indic language $L^{*}$ (or the native scripts present), plus any second language that another word is sure of (probability at least 0.8) and the sentence model also finds plausible (at least 0.05). A word that is itself sure keeps its language. Any other word picks, among the sentence's languages, the one it favours, and is English only if English beats that language and reaches a floor of 0.005. So \textbf{\textit{nan} is Kannada in Kannada--English text, and Tamil where a sentence also contains Tamil}, because Tamil is the likelier of the two for that spelling (Table~\ref{tab:nan}). Confidence below 0.6, or a word typed alone, is flagged as uncertain.
+
+\begin{table}[!t]
+\caption{The same word follows its sentence}\label{tab:nan}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.45in}lp{1.25in}}
+\hline
+\textbf{Input} & \textbf{Tag of nan} & \textbf{Other words} \\
+\hline
+nan office ge hogbeku today & Kannada & ge, hogbeku Kannada; office, today English \\
+nan hogbeku aadre neenga enna panringa & Tamil & hogbeku, aadre Kannada; others Tamil \\
+nan enna panren da & Tamil & enna, panren Tamil; da English \\
+nan (alone) & Uncertain & no sentence to decide from \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{ECHO 2.0: calibrated LID with abstention}\label{sec:lid2}
+ECHO 2.0 keeps the script rule but replaces the sentence model for Latin text. Its labels are English, Kannada, Tamil, Malayalam, Telugu and \textit{other Indic}, which groups the remaining seven languages. Word-bounded character 2--5 and 2--6-grams, word 1--2-grams and their combination were each paired with logistic regression, linear SVM and complement naive Bayes \cite{rennie}, and compared on validation data only by the mean macro-F1 on full sentences and on 1--3-word windows. The winner, \textbf{character 2--6-grams plus word 1--2-grams with complement naive Bayes}, is trained on clean sentences, augmented short windows and attested lexicon words. Its scores $z$ are calibrated by temperature scaling ($T = 1.51$), and it abstains when the calibrated top probability falls below a threshold $\tau$:
+\begin{equation}
+\hat{p} = \mathrm{softmax}(z / T), \qquad \text{abstain if } \max_c \hat{p}_c < \tau.
+\end{equation}
+$\tau$ is the smallest value that keeps validation error at or below 5\% among accepted inputs, set separately for inputs of up to three words (0.51) and longer ones (0.26). Word tags still come from the v1.1 decoder of Section~\ref{sec:context}, because ECHO 2.0's own token tagger scored lower (Section~\ref{sec:lid2res}).
+
+\subsection{Native-script refiner}\label{sec:refiner}
+To separate Hindi from Marathi (both Devanagari) and Urdu from Sindhi (both Arabic script), an opt-in refiner adds one binary classifier per script pair: character 1--5-gram TF-IDF with logistic regression, temperature calibration and abstention, trained on Dakshina native-script sentences after leakage removal.
+
+\subsection{Code-mixing indices}
+Let $n$ be the number of tokens, $u$ the language-independent tokens, $w_{\max}$ the tokens of the most frequent language, $p_j$ the share of language $j$ among the $k$ languages present, and $S$ the number of switches between consecutive language tokens. Following \cite{das}, \cite{barnett}, \cite{guzman}:
+\begin{align}
+\mathrm{CMI} &= 100 \left(1 - \frac{w_{\max}}{n - u}\right),\\
+M &= \frac{1 - \sum_j p_j^2}{(k - 1)\sum_j p_j^2},\\
+I &= \frac{S}{n - u - 1}.
+\end{align}
+\textbf{CMI} measures how much of the text is outside the main language (0 for monolingual text), the \textbf{M-index} how balanced the languages are (1 for an equal split), and the \textbf{I-index} how often the language switches (1 when every word switches). For \raisebox{-0.32ex}{\includegraphics[height=1.3em]{figures/kannada_example.png}} (three Kannada, two English words) ECHO reports CMI = 40, $M = 0.923$, $I = 1$ and four switch points.
+
+\subsection{Normalisation and sentiment features}
+\textit{Basic normalisation} applies Unicode NFC, lower-casing, placeholders for URLs, mentions and numbers, and reduces long character runs to two (\textit{superrrr} $\rightarrow$ \textit{superr}). \textit{Language-aware normalisation} replaces only tokens tagged as Romanized Indic by a spelling key: repeated letters are collapsed and ph$\rightarrow$f, w$\rightarrow$v, q$\rightarrow$k, ck$\rightarrow$k, z$\rightarrow$j. Six feature configurations are compared: word (uni- and bigram TF-IDF), char (2--5-gram TF-IDF), word+char, +norm (on normalised text), +lang (eight LID-derived features: shares of English, Romanized and native tokens, CMI, I-index, log switch points, script type and a code-mixed flag) and +norm+lang.
+
+\subsection{Classifiers and explanations}
+We train Logistic Regression (L2, $C \in \{0.3, 1, 3, 10\}$) and Linear SVM (squared hinge, $C \in \{0.03, 0.1, 0.3, 1\}$), both with balanced class weights, one model per language. Because both are linear, the score of class $k$ is exactly
+\begin{equation}
+s_k(x) = \sum_j x_j w_{kj} + b_k,
+\end{equation}
+so each active feature contributes $x_j w_{kj}$, and the explanation is \textbf{exact}. Word and character n-gram contributions are divided among the tokens they cover; token contributions, LID features and the bias add up exactly to the model score. A research version (opt-in, not the default) adds a fourth class for mixed feelings, temperature calibration and abstention, all chosen on development data.
+
+\subsection{System implementation}
+The pipeline is a Python package served by a FastAPI back end and a React and TypeScript front end, packaged with Docker (code at \url{https://github.com/arpreran/ECHO}; a public demo of v1.1 runs at \url{https://echo-q6ub.onrender.com}). The \textit{ECHO NLP Lab} exposes each stage as a page: a language detector with per-word confidences, code-mixing analysis, sentiment analysis, an explainability explorer and, in version 2.0, transliteration and experimental text-mining tools. It calls no external AI service. The full verification suite of 351 automated checks passes, including a 471-request API regression test against the previous release, and LID 2.0 needs about 0.24 ms per text in batch on a CPU.
+
+\section{Experimental Setup}\label{sec:setup}
+\textit{Hardware and software.} Training for every model was carried out on a laptop CPU using Python 3.11 together with scikit-learn; fitting the v1.1 LID systems requires roughly 13 minutes, and running the complete sentiment study takes around 15. A random seed of 42 is used for all runs, and all values reported in this paper are taken directly from stored JSON output files.
+
+\textit{LID v1.1.} To fit the sentence-level model, we use Dakshina romanized development sentences, Latin-script DravidianCodeMix training comments, and English from Tatoeba, limiting each (source, language) subset to at most 8,000 sentences. Evaluation is done with Dakshina test sentences, DravidianCodeMix test comments, plus 3,000 reserved Tatoeba sentences, totaling 67,021. As a baseline, we rely on langid.py 1.1.6 exactly as provided. In the fusion method described in (1), $\alpha$ is set using 841 brief validation inputs by averaging accuracy across sources so that formal Wikipedia writing does not dominate informal comments, and then it is measured a single time on 6,764 short test items.
+
+\textit{LID 2.0.} Every choice (features, classifier, smoothing, temperature and thresholds) was fixed on validation data, and the 129,548-sentence test split was then used once. We report accuracy, expected calibration error (ECE, 10 equal-width bins), the share of inputs the model abstains on, and its accuracy on the inputs it accepts. For comparison, v1.1's 13 classes are merged into the same six. Robustness to short inputs is also measured on 1--3-word windows cut from test sentences; these are augmented, not natural messages.
+
+\textit{Word tagging.} Since there is no publicly available dataset with gold word-level labels for code-mixed Romanized material, we created tagged sentences from held-out Dakshina sentences by swapping in English words held out from training for 30\% of the tokens and selecting one or two Indic languages in each sentence. One half was used to pick the three cutoffs referenced in Section~\ref{sec:context}; the remaining half (18,000 sentences, 190,741 tokens) received a one-time evaluation.
+
+\textit{Sentiment.} For every one of the 36 settings formed from configuration, classifier, and language, we choose $C$ based on development macro-F1 and then run a single evaluation on the official test partition. For routing, using the combined three test sets (5,735 comments), we contrast a single pooled model with oracle routing based on source file and routing driven by LID's predicted language.
+
+\textit{Significance.} Because the class distribution is skewed, macro-F1 serves as the main measure. We test differences between system pairs using a paired bootstrap on test examples (1,000 resamples); a 95\% range that does not cross zero is treated as significant.
+
+\section{Results and Analysis}\label{sec:results}
+\subsection{Language identification (v1.1)}
+From Table~\ref{tab:lid}, the sentence model \textbf{accurately recognizes Romanized input over 13 languages}, whereas \textbf{langid.py breaks down entirely}: among 64,021 Romanized Indic test sentences it marked 9,518 as English and assigned nearly all the rest to unrelated languages, and it generated an Indic prediction only a single time, and that instance was incorrect. Fig.~\ref{fig:langs} provides F1 by language. The most common mistakes occur between very similar languages: Tamil$\rightarrow$Malayalam (141), Hindi$\rightarrow$Urdu (134), and Hindi$\rightarrow$Marathi (133).
+
+\begin{table}[!t]
+\caption{Sentence-level LID v1.1 accuracy on held-out test data}\label{tab:lid}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\hline
+\textbf{Test source} & \textbf{n} & \textbf{ECHO v1.1} & \textbf{langid.py} \\
+\hline
+Dakshina romanized (12 languages) & 59,385 & 93.44\% & 0.00\% \\
+DravidianCodeMix Romanized (kn, ta, ml) & 4,636 & 94.33\% & 0.00\% \\
+Tatoeba English & 3,000 & 99.27\% & 96.83\% \\
+Overall & 67,021 & \textbf{93.76\%} & 4.33\% \\
+Macro-F1 & & \textbf{0.938} & 0.027 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/fig4_languages.png}
+\caption{Sentence-level F1 of LID v1.1 for each of the 13 languages.}
+\label{fig:langs}
+\end{figure}
+
+Accuracy depends strongly on input length (Fig.~\ref{fig:length}): it is \textbf{at least 93.9\% from four words upward} but \textbf{only 58.26\% for one to three words}. Fusion with $\alpha = 0.5$ raises this to \textbf{61.71\%} (+3.44 points, 95\% CI [2.87, 4.04]). The word model reaches 60.11\% accuracy (macro-F1 0.566) on 41,870 isolated held-out words, the hardest setting; Kannada, Tamil and Malayalam reach F1 0.66--0.74, while Hindi, Urdu and Punjabi, which share much vocabulary, reach only 0.33--0.36.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig2_lid_length.png}
+\caption{Sentence-level LID v1.1 accuracy by input length. The orange segment is the gain from word-level fusion, used only in the deployed application.}
+\label{fig:length}
+\end{figure}
+
+Table~\ref{tab:context} shows that sentence-context tagging \textbf{matches the previous decoder on one-language sentences and clearly improves sentences that mix two Indic languages}. The numbers measure the decoder on synthetic text, not real social-media performance. Probes in Telugu (\textit{meeru ela unnaru}), Bengali (\textit{tumi kemon acho}) and Marathi (\textit{tu kasa aahes}) are identified correctly, but \textbf{informal text remains the weak point} (Table~\ref{tab:probes}): \textit{``Yeno hengidiyaa''} (Kannada) is labelled Gujarati, because neither word occurs in any training source, while the longer \textit{``Yeno maga hegiddiya''} is correct (0.934). The Hindi--English probe fails because the Hindi class is trained only on formal text. We did not hard-code any example.
+
+\begin{table}[!t]
+\caption{Word tagging on synthetic code-mixed sentences}\label{tab:context}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.25in}lrr}
+\hline
+\textbf{Sentences} & \textbf{Decoder} & \textbf{All words} & \textbf{Indic words} \\
+\hline
+One Indic language + English & Previous & 85.87\% & 82.36\% \\
+ & Sentence context & \textbf{86.12\%} & \textbf{82.73\%} \\
+Two Indic languages + English & Previous & 58.17\% & 42.72\% \\
+ & Sentence context & \textbf{66.20\%} & \textbf{54.54\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Example predictions on informal text (not scored)}\label{tab:probes}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\hline
+\textbf{Input} & \textbf{Prediction (probability)} & \textbf{Result} \\
+\hline
+Neenga epdi irukeenga & Tamil (0.998) & Correct \\
+meeru ela unnaru & Telugu (0.964) & Correct \\
+tumi kemon acho & Bengali (0.667) & Correct \\
+tu kasa aahes & Marathi (0.786) & Correct \\
+How are you? & English (0.999) & Correct \\
+Yeno hengidiyaa & Gujarati (0.654) & Wrong: Kannada \\
+Bro, kal college jaana hai & Kannada (0.809) & Wrong: Hindi \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{ECHO 2.0 language identification}\label{sec:lid2res}
+Table~\ref{tab:lid2} compares the two systems on the cleaned benchmark. LID 2.0 \textbf{matches v1.1 overall (98.2\% vs 98.3\%)} and on native script, is better on English (99.9\% vs 98.4\%), and is slightly worse on informal DravidianCodeMix comments (92.2\% vs 94.2\%). Its probabilities are \textbf{better calibrated: ECE falls from 0.0116 to 0.0054} on romanized text. It abstains on 8.7\% of sentences, mostly Arabic-script ones that it flags by design, and is \textbf{right on 98.7\% of the inputs it accepts}. On augmented 1--3-word windows accuracy \textbf{rises from 87.7\% to 91.6\%} (single words: 80.4\% to 87.3\%). Its token tagger, however, scored below the v1.1 decoder on synthetic code-mixed tokens (85.4\% vs 93.8\%), so word tags still come from v1.1. The native-script refiner separates \textbf{Hindi from Marathi with 96.7\%} accuracy on 9,777 held-out sentences and \textbf{Urdu from Sindhi with 99.5\%} on 9,683, so with it enabled all 13 languages are identified in native script, against 11 with script rules alone.
+
+\begin{table}[!t]
+\caption{LID on the cleaned ECHO 2.0 test split (accuracy over six classes; abstention and accuracy on accepted inputs for LID 2.0)}\label{tab:lid2}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\hline
+\textbf{Slice} & \textbf{n} & \textbf{v1.1} & \textbf{langid} & \textbf{v2.0} & \textbf{Abstains} & \textbf{Accepted} \\
+\hline
+All test sentences & 129,548 & 98.3\% & 49.1\% & 98.2\% & 8.7\% & \textbf{98.7\%} \\
+Native script & 59,333 & 100.0\% & 97.1\% & 100.0\% & 16.1\% & 100.0\% \\
+Romanized formal (Dakshina) & 59,261 & 96.8\% & 0.0\% & 96.6\% & 2.5\% & 97.9\% \\
+Romanized informal (DCM) & 4,571 & 94.2\% & 0.0\% & 92.2\% & 0.7\% & 92.6\% \\
+English (Tatoeba) & 4,497 & 98.4\% & 91.5\% & \textbf{99.9\%} & 0.2\% & 100.0\% \\
+1--3-word sentences & 6,245 & 85.9\% & 21.3\% & 86.7\% & 14.0\% & 92.9\% \\
+8+ words & 44,973 & 99.6\% & 2.5\% & 99.5\% & 0.0\% & 99.5\% \\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsection{Sentiment: features and classifiers}
+Table~\ref{tab:config} lists test macro-F1 for every configuration. All models are far above the majority baseline (0.21--0.27). The best results are \textbf{0.702 for Kannada, 0.624 for Tamil and 0.774 for Malayalam}. The neutral class is the hardest for Kannada and Tamil (Table~\ref{tab:perclass}).
+
+\begin{table}[!t]
+\caption{Test macro-F1 per configuration (LR = Logistic Regression, SVM = Linear SVM)}\label{tab:config}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Configuration} & \textbf{kn LR} & \textbf{kn SVM} & \textbf{ta LR} & \textbf{ta SVM} & \textbf{ml LR} & \textbf{ml SVM} \\
+\hline
+Majority class & 0.250 & 0.250 & 0.270 & 0.270 & 0.209 & 0.209 \\
+word & 0.659 & 0.667 & 0.609 & \textbf{0.624} & 0.726 & 0.734 \\
+char & 0.680 & 0.693 & 0.602 & 0.622 & \textbf{0.774} & 0.765 \\
+word+char & 0.690 & 0.678 & 0.609 & 0.622 & 0.761 & 0.767 \\
+word+char+norm & 0.695 & 0.693 & 0.615 & 0.623 & 0.772 & 0.771 \\
+word+char+lang & 0.683 & 0.693 & 0.611 & 0.619 & 0.759 & 0.761 \\
+word+char+norm+lang & 0.702 & \textbf{0.702} & 0.618 & 0.615 & 0.772 & 0.757 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[!t]
+\caption{Per-class test F1 (word+char, Logistic Regression)}\label{tab:perclass}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{Language} & \textbf{Positive} & \textbf{Neutral} & \textbf{Negative} \\
+\hline
+Kannada & 0.817 & 0.580 & 0.673 \\
+Tamil & 0.790 & 0.510 & 0.527 \\
+Malayalam & 0.820 & 0.777 & 0.686 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:boot} gives the paired bootstrap differences. \textbf{Character n-grams help Malayalam significantly} with both classifiers, whether they replace or are added to word features. For Kannada the estimates favour character features but the 561-comment test set is too small for significance, and Tamil shows no effect. Language-aware normalisation, LID features and their combination \textbf{never produce a significant gain}; two small Malayalam changes with Linear SVM are significantly negative. Linear SVM beats LR significantly only for Tamil (+1.3).
+
+\begin{table}[!t]
+\caption{Paired bootstrap $\Delta$ macro-F1 [95\% CI]; $\dagger$ = interval excludes 0. Additions are measured against word+char}\label{tab:boot}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\hline
+\textbf{Comparison} & \textbf{Kannada} & \textbf{Tamil} & \textbf{Malayalam} \\
+\hline
+char $-$ word (LR) & +.022 [$-$.021, .062] & $-$.007 [$-$.022, .009] & +.048 [.025, .070]$^\dagger$ \\
+char $-$ word (SVM) & +.026 [$-$.015, .061] & $-$.002 [$-$.016, .014] & +.031 [.010, .053]$^\dagger$ \\
++norm (SVM) & +.015 [$-$.006, .035] & +.002 [$-$.004, .008] & +.003 [$-$.009, .017] \\
++lang (SVM) & +.014 [$-$.014, .042] & $-$.003 [$-$.009, .003] & $-$.007 [$-$.013, $-$.001]$^\dagger$ \\
++norm+lang (LR) & +.012 [$-$.018, .042] & +.009 [$-$.001, .018] & +.011 [$-$.003, .026] \\
++norm+lang (SVM) & +.024 [$-$.003, .051] & $-$.006 [$-$.014, .001] & $-$.010 [$-$.019, $-$.001]$^\dagger$ \\
+SVM $-$ LR & $-$.012 [$-$.039, .015] & +.013 [.001, .025]$^\dagger$ & +.006 [$-$.009, .020] \\
+\hline
+\end{tabular}}
+\end{table}
+
+The research sentiment model, read as three classes on the test split, loses no quality in any language and gives \textbf{small significant gains with Linear SVM for Tamil} (+0.015, 95\% CI [0.003, 0.026]) \textbf{and Malayalam} (+0.011 [0.003, 0.020]), with calibration error between 0.018 and 0.047. Kannada test gains are not claimed because that split was used during its development, and \textbf{factual Kannada sentences are still read as positive or negative 95--99\% of the time}, so the model stays opt-in.
+
+\subsection{Script type and code-mixing}
+Fig.~\ref{fig:script} breaks results down by script type. \textbf{Native-script Kannada comments are much harder (0.458)} because they are only 17.5\% of the Kannada data; Malayalam, which has substantial native and mixed-script data, performs as well or better on them. There is \textbf{no consistent penalty for code-mixed comments} (Kannada 0.677 vs 0.686 monolingual, Tamil 0.611 vs 0.596, Malayalam 0.772 vs 0.743).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig3_script_type.png}
+\caption{Test macro-F1 by script type (word+char, Logistic Regression).}
+\label{fig:script}
+\end{figure}
+
+\subsection{Pooled versus routed models}
+Our LID chose the source language for 95.85\% of comments. Table~\ref{tab:route} shows that routing to language-specific models gives \textbf{no significant difference from one pooled model} (LR $-0.005$ [$-0.014$, 0.004]; SVM $-0.002$ [$-0.010$, 0.008]). Routing with LID 2.0 is not better either (0.666 and 0.668 against 0.667 and 0.671 with v1.1 for the deployed models), mainly because some Kannada-thread comments are entirely English and LID 2.0 correctly calls them English, which has no sentiment model; v1.1 therefore remains the default router.
+
+\begin{table}[!t]
+\caption{Macro-F1 on the combined test set (n = 5,735, word+char)}\label{tab:route}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{Classifier} & \textbf{Pooled} & \textbf{Oracle routing} & \textbf{LID routing} \\
+\hline
+Logistic Regression & 0.671 & 0.669 & 0.666 \\
+Linear SVM & 0.682 & 0.684 & 0.680 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+\textbf{\textit{A script-agnostic approach to LID is required, and doing it at the sentence scale is straightforward.}} The total breakdown of langid.py demonstrates that a standard identifier cannot serve as the pipeline's opening step for this dataset, whereas character n-gram approaches address it once inputs reach roughly four tokens, even when spanning 13 languages. Very brief snippets are still challenging since numerous languages overlap in short terms and the bulk of training material comes from formal Wikipedia pages. Fusing word-level evidence offers a small benefit, yet it cannot reconstruct patterns missing from all training sources, so what persists is \textbf{a data issue rather than a modelling one}.
+
+\textbf{\textit{Knowing when to say ``unsure'' matters as much as accuracy.}} LID 2.0 is no more accurate than v1.1 on full sentences, but its probabilities can be trusted and it declines the inputs it would most likely get wrong, which is what an application needs. The same lesson came from its token tagger: a newer model is not automatically better, so each component was kept or replaced only on measured evidence.
+
+\textbf{\textit{Using character-based cues is beneficial in places where orthography shifts the most.}} In Malayalam, words are lengthy and agglutinative and appear in many Latin-script spellings, and character n-grams generalize across those alternatives. Adding explicit language knowledge contributes little beyond that: character n-grams already represent much of what the folding rules and LID indicators would otherwise supply. Training one combined model matches the performance of routing because the three datasets share a domain and a large amount of English vocabulary; routing remains valuable for the application since it supports language-specific models and explanations with minimal overhead.
+
+\textbf{\textit{The explanations are precise rather than approximate.}} Since each classifier is linear, what the explainability explorer displays is the model's real calculation, not an after-the-fact approximation. For each token, the signed contribution to the predicted label is displayed, letting a user see exactly why a comment received a positive, neutral, or negative tag. The only simplification is that when a character n-gram appears across multiple tokens, its effect is divided among them, which is exact in aggregate though only approximate for each token.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+We created and assessed an entirely classical, reproducible workflow for Romanized and code-mixed text, and deployed it in the ECHO NLP Lab web app. With character n-grams, script-agnostic LID distinguishes English from twelve Romanized South Asian languages at \textbf{roughly 94\% sentence accuracy} where an off-the-shelf tool fails entirely, and \textbf{sentence-context word tagging allows an ambiguous token like \textit{nan} to align with its sentence}. ECHO 2.0 keeps that accuracy while making the model \textbf{calibrated and able to abstain}, improves short inputs, and with an opt-in refiner \textbf{identifies all 13 languages in native script}. \textbf{Character-level cues significantly boost Malayalam sentiment results}, while language-aware normalization, code-mixing features and LID-based routing produced no meaningful improvement. For classical methods, the most helpful kind of language awareness seems to come from \textbf{subword representations rather than explicit language labels}.
+
+There are constraints on these results. The sentiment datasets consist of movie-trailer comments and include only three languages; Telugu and the other added languages have only formal training text; extremely short inputs are still weak; word-level tagging was evaluated on synthetic sentences; no human-annotated gold set exists yet; and we used one seed and did not apply multiple-comparison correction. Next steps include completing the gold annotation, collecting informal Telugu and Kannada data, retraining sentiment on LID 2.0 features, and benchmarking against transformer systems such as IndicBERT and MuRIL.
+
+\begin{thebibliography}{00}
+\bibitem{langid} M. Lui and T. Baldwin, ``langid.py: An off-the-shelf language identification tool,'' in \textit{Proc. ACL 2012 System Demonstrations}, Jeju Island, Korea, 2012, pp. 25--30.
+\bibitem{dcm} B. R. Chakravarthi, R. Priyadharshini, V. Muralidaran, N. Jose, S. Suryawanshi, E. Sherly, and J. P. McCrae, ``DravidianCodeMix: Sentiment analysis and offensive language identification dataset for Dravidian languages in code-mixed text,'' \textit{Language Resources and Evaluation}, vol. 56, no. 3, pp. 765--806, 2022.
+\bibitem{ta} B. R. Chakravarthi, V. Muralidaran, R. Priyadharshini, and J. P. McCrae, ``Corpus creation for sentiment analysis in code-mixed Tamil-English text,'' in \textit{Proc. SLTU-CCURL}, Marseille, France, 2020, pp. 202--210.
+\bibitem{ml} B. R. Chakravarthi, N. Jose, S. Suryawanshi, E. Sherly, and J. P. McCrae, ``A sentiment analysis dataset for code-mixed Malayalam-English,'' in \textit{Proc. SLTU-CCURL}, Marseille, France, 2020, pp. 177--184.
+\bibitem{kancmd} A. Hande, R. Priyadharshini, and B. R. Chakravarthi, ``KanCMD: Kannada CodeMixed dataset for sentiment analysis and offensive language detection,'' in \textit{Proc. 3rd Workshop on Computational Modeling of People's Opinions, Personality, and Emotions in Social Media}, 2020, pp. 54--63.
+\bibitem{semeval} P. Patwa \textit{et al.}, ``SemEval-2020 Task 9: Overview of sentiment analysis of code-mixed tweets,'' in \textit{Proc. 14th Workshop on Semantic Evaluation}, 2020, pp. 774--790.
+\bibitem{joshi} A. Joshi, A. Prabhu, M. Shrivastava, and V. Varma, ``Towards sub-word level compositions for sentiment analysis of Hindi-English code mixed text,'' in \textit{Proc. COLING}, Osaka, Japan, 2016, pp. 2482--2491.
+\bibitem{solorio} T. Solorio \textit{et al.}, ``Overview for the first shared task on language identification in code-switched data,'' in \textit{Proc. 1st Workshop on Computational Approaches to Code Switching}, Doha, Qatar, 2014, pp. 62--72.
+\bibitem{das} A. Das and B. Gamb\"ack, ``Identifying languages at the word level in code-mixed Indian social media text,'' in \textit{Proc. 11th Int. Conf. Natural Language Processing (ICON)}, Goa, India, 2014, pp. 378--387.
+\bibitem{bali} K. Bali, J. Sharma, M. Choudhury, and Y. Vyas, ```I am borrowing ya mixing?' An analysis of English-Hindi code mixing in Facebook,'' in \textit{Proc. 1st Workshop on Computational Approaches to Code Switching}, Doha, Qatar, 2014, pp. 116--126.
+\bibitem{dakshina} B. Roark \textit{et al.}, ``Processing South Asian languages written in the Latin script: The Dakshina dataset,'' in \textit{Proc. 12th Language Resources and Evaluation Conf. (LREC)}, Marseille, France, 2020, pp. 2413--2423.
+\bibitem{barnett} R. Barnett \textit{et al.}, ``The LIDES coding manual,'' \textit{International Journal of Bilingualism}, vol. 4, no. 2, pp. 131--132, 2000.
+\bibitem{guzman} G. Guzm\'an, J. Ricard, J. Serigos, B. E. Bullock, and A. J. Toribio, ``Metrics for modeling code-switching across corpora,'' in \textit{Proc. Interspeech}, 2017, pp. 67--71.
+\bibitem{wang} S. Wang and C. Manning, ``Baselines and bigrams: Simple, good sentiment and topic classification,'' in \textit{Proc. 50th Annu. Meeting of the ACL (Short Papers)}, Jeju Island, Korea, 2012, pp. 90--94.
+\bibitem{sklearn} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{koehn} P. Koehn, ``Statistical significance tests for machine translation evaluation,'' in \textit{Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)}, Barcelona, Spain, 2004, pp. 388--395.
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \textit{Proc. 34th Int. Conf. Machine Learning (ICML)}, Sydney, Australia, 2017, pp. 1321--1330.
+\bibitem{geifman} Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 30, 2017, pp. 4878--4887.
+\bibitem{rennie} J. D. M. Rennie, L. Shih, J. Teevan, and D. R. Karger, ``Tackling the poor assumptions of naive Bayes text classifiers,'' in \textit{Proc. 20th Int. Conf. Machine Learning (ICML)}, Washington, DC, USA, 2003, pp. 616--623.
+\end{thebibliography}
+
+\end{document}
